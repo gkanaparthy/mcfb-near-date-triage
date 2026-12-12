@@ -41,6 +41,8 @@ One pass in `run()`:
 
 Tunable assumptions are module constants at the top (`TODAY_MIN_START`, `TRUCK_MIN_WINDOW_START`, `LBS_PER_HOUSEHOLD_MAX`, etc.). They are listed in the README as assumptions to confirm with MCFB staff; update the README if you change them.
 
+9. **Texting** (`sms.py`): `Engine` reads a partner's text with `parse_pickup()` (rules, no LLM), appends rows to a working `field_pickups.csv` under `out/sms/field/`, reruns `triage.run()` into `out/sms/run/`, and turns each share's choices #1-3 into a sequence of texts with `REPLY_MIN` deadlines (`tick()` handles them earliest first). Replies `YES n` / `NO n` / `STOP n` move shares. Simulated inbox: `sms/inbox_sample.csv`; contacts: `sms/contacts.csv` (made-up 555 numbers). Outputs in `out/sms/`.
+
 ## Data
 
 `data/` holds byte-for-byte copies of the organizers' invented sample files (upstream: `github.com/Houston-Claude-Community/impact-labs-december-2026`, `data/`). Don't edit them; `data/README.md` documents every column. Don't invent field names; check headers first. Notable quirks:
@@ -53,7 +55,7 @@ Tunable assumptions are module constants at the top (`TODAY_MIN_START`, `TRUCK_M
 
 ## Hard constraints (set by MCFB; do not violate)
 
-- Read-only: nothing writes to Primarius, the portal, or any system; exports in, files out. Nothing is sent to partners; the tool only drafts.
+- Read-only: nothing writes to Primarius, the portal, or any system; exports in, files out. `triage.py` only drafts. `sms.py` is the one exception: it texts partners, simulated by default, only within staff-approved standing rules (first-call heads-ups, timed offers to choices #1-3), with `--require-approval` to queue every text for a staff tap. Live Twilio mode is untested and needs the food bank's sign-off.
 - A human approves every match and makes every food-safety call (Inspect pallets are never offered).
 - IDs, not names: never output the partner `label` column; name owners by role (Retail Sourcing Coordinator), never by person.
 - Never silently drop a pallet; the reconciliation check must stay.

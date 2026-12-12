@@ -5,3 +5,4 @@ __pycache__/
 .env.*
 *.key
 .claude/settings.local.json
+out/sms/run/

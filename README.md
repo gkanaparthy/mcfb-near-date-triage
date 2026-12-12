@@ -83,6 +83,26 @@ When a partner texts something like *"Picked up 4 pallets at the warehouse club:
 
 Then rerun `python3 triage.py`. Claude only fills in the rows; the matching is the same rule-based code.
 
+### Automatic texting for in-field pickups (`sms.py`)
+
+Copying partner texts into a sheet by hand is the pain point, so `sms.py` does the texting:
+
+```bash
+python3 sms.py simulate                      # sample day of texts in, transcript out, no account needed
+python3 sms.py simulate --require-approval   # same, but every outgoing text waits for a staff tap
+```
+
+1. **A partner texts the food bank's number** after a pickup, e.g. *"Picked up at S-57: bread 900 keep 450, produce 900 cold, yogurt and milk 900 cold, plus 30 pool noodles and 6 patio chairs"*.
+2. **Rules read the text** (store ID, food words, pounds or pallets, "cold"/"frozen", "keep") and add the load to the in-field file. No LLM is used. Anything unreadable gets an automatic "staff will call you" reply and goes on the staff list.
+3. **`triage.py`'s matcher runs at once** on the new load.
+4. **Texts go out within rules staff approved ahead of time.** First-call partners get a heads-up ("reply STOP 3 if you can't"; no STOP in 30 minutes means yes). Others get an offer ("reply YES 4 or NO 4 by 2:55 PM"). NO or no reply moves the share to the next choice automatically. When no choice is left, it goes to staff, with the next move (usually an MCFB refrigerated truck).
+5. **The partner who picked up gets the plan**, then a text as each partner confirms. Replies without a number get "which one?" when a partner has several offers.
+6. **Staff only see exceptions**: `out/sms/needs_a_person.csv` (non-food, unreadable texts, unknown numbers, shares nobody took).
+
+On the sample day: 23 texts in, 59 sent by the system, 4 loads, 18 shares. 13 were confirmed with no staff action, 5 went to staff, and the 11-pallet load was settled 55 minutes after the text. Open `out/sms/transcript.html` to see every conversation.
+
+**Live mode (Twilio) is written but NOT yet tested.** `python3 sms.py live` checks for new texts every minute and sends replies through Twilio. It reads `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_FROM_NUMBER` from the environment; never put them in a file here. Texting the public in the US also needs a carrier registration (A2P 10DLC), which usually takes days; a Twilio trial account can only text phone numbers you verify.
+
 ### Outputs (`out/`)
 
 | File | Who uses it |
@@ -96,6 +116,7 @@ Then rerun `python3 triage.py`. Claude only fills in the rows; the matching is t
 | `field_pickups.csv` | Retail Sourcing Coordinator: every line of every partner-reported load, its top 3 partners (first-call marked), next move, and blank approval columns |
 | `offers/FIELD_*.txt` | Staff send them: heads-ups for first-call partners, offers for others, and one draft back to the collecting partner with the plan |
 | `daily_loads_report.csv` | Staff enter it into Primarius themselves: store, category, pounds, where it went, "picked up 100%", non-food kept out of food pounds |
+| `sms/transcript.html`, `sms/sms_log.csv`, `sms/assignments.csv`, `sms/needs_a_person.csv` | From `sms.py`: every simulated text in and out, where each share ended up, and the short list staff still handle |
 | `inspect.csv` / `no_match.csv` | Staff: food-safety checks, and pallets with a suggested next move |
 | `demo.html` | Everyone: input row → decision, for every pallet and store |
 | `approved_actions.csv` (after `--print-approved`) | Retail Sourcing Coordinator: the approved actions in one short list, ready to copy into Primarius by hand |
@@ -111,6 +132,10 @@ Then rerun `python3 triage.py`. Claude only fills in the rows; the matching is t
 - **Tested by hand:** a no-match test (all coolers removed: 20 pallets went to no-match, each with a next move, and the counts still added up) and the approval → printout path.
 
 **Faked, assumed, or stubbed:**
+
+- **Texting is simulated.** Partner phone numbers (`sms/contacts.csv`) are made-up 555 numbers and the sample day of texts (`sms/inbox_sample.csv`) is invented. Live Twilio mode is written but untested.
+- **Automatic sending changes rule 4.** The food bank's rule is that staff approve anything before it reaches a partner. `sms.py` treats staff approving the first-call list and offer rules ahead of time as that approval; `--require-approval` restores a tap per text. The food bank needs to agree to this.
+- **The text reader is rule-based**, so unusual wording goes to staff instead of being guessed.
 
 - **In-field pickups are made-up examples** (`field/field_pickups.csv`: 3 loads, including an 11-pallet day and non-food). Weights are partner estimates. The first-call list and its daily amounts (`field/first_call.csv`) are examples for staff to replace.
 - **In-field shelf life** by category (deli same day, meat 1 day, bread and produce 2, dairy 3) is our assumption, like `est_days_left`.

@@ -1,0 +1,83 @@
+time,direction,partner,phone,body,action,status
+11:40,in,P-027,+19365550126,"S-68: 160 lbs bread and bagels, we keep 60",,received
+11:40,out,P-027,+19365550126,MCFB: No partner could take F1 (bakery ~100 lbs) in time. Please hold it: an MCFB truck will collect it.,F1 no taker,sent
+11:40,out,P-027,+19365550126,MCFB: Thanks for taking all of it at S-68! Load L-1211-027-01. Plan: bakery ~100 lbs: MCFB truck will collect. We'll text you as partners confirm.,plan to collecting partner,sent
+14:10,in,P-026,+19365550125,"Picked up at S-57: bread 900 keep 450, produce 900 cold can't see the bottom boxes, yogurt and milk 900 cold, plus 30 pool noodles and 6 patio chairs",,received
+14:10,out,P-049,+19365550148,"MCFB: Offer F2: bakery ~450 lbs (dry), pick up from P-026 (Conroe) after 3:10 PM, hand out by Sun Dec 13. Reply YES 2 or NO 2 by 2:40 PM.",F2 offer to choice #1,sent
+14:10,out,P-049,+19365550148,"MCFB: Heads-up F3: produce ~900 lbs (refrigerated) set aside for you under your standing yes. Pick up from P-026 (Conroe) after 3:10 PM, hand out by Sun Dec 13. Reply STOP 3 by 2:40 PM if you can't take it.",F3 first-call heads-up,sent
+14:10,out,P-016,+19365550115,"MCFB: Offer F4: dairy ~900 lbs (refrigerated), pick up from P-026 (Conroe) after 3:10 PM, hand out by Mon Dec 14. Reply YES 4 or NO 4 by 2:40 PM.",F4 offer to choice #1,sent
+14:10,out,P-026,+19365550125,MCFB: Thanks for taking all of it at S-57! Load L-1211-026-01. Plan: non-food: staff will call you; bakery ~450 lbs -> P-049 (asked); produce ~900 lbs -> P-049 (heads-up); dairy ~900 lbs -> P-016 (asked). We'll text you as partners confirm.,plan to collecting partner,sent
+14:16,in,P-049,+19365550148,YES 2,,received
+14:16,out,P-049,+19365550148,"MCFB: Confirmed F2, it's yours. P-026 (Conroe) expects you after 3:10 PM. Text us if plans change.",F2 confirmed,sent
+14:16,out,P-026,+19365550125,MCFB: P-049 is taking F2 (bakery ~450 lbs). Coming after 3:10 PM.,F2 update to collecting partner,sent
+14:22,in,P-041,+19365550140,hey we got a bunch of stuff from the store what do we do,,received
+14:22,out,P-041,+19365550140,"MCFB: Thanks! We couldn't read that one automatically, so a staff member will call you shortly. Tip: text the store ID, food and pounds, e.g. ""S-57: bread 900 keep 450, produce 900 cold"".",unreadable text,sent
+14:25,in,P-016,+19365550115,NO 4,,received
+14:25,out,P-016,+19365550115,"MCFB: Got it, thanks! We'll find another home for F4.",F4 declined,sent
+14:25,out,P-023,+19365550122,"MCFB: Offer F4: dairy ~900 lbs (refrigerated), pick up from P-026 (Conroe) after 3:10 PM, hand out by Mon Dec 14. Reply YES 4 or NO 4 by 2:55 PM.",F4 offer to choice #2,sent
+14:31,in,P-023,+19365550122,yes 4,,received
+14:31,out,P-023,+19365550122,"MCFB: Confirmed F4, it's yours. P-026 (Conroe) expects you after 3:10 PM. Text us if plans change.",F4 confirmed,sent
+14:31,out,P-026,+19365550125,MCFB: P-023 is taking F4 (dairy ~900 lbs). Coming after 3:10 PM.,F4 update to collecting partner,sent
+14:33,in,P-041,+19365550140,"S-12: 300 lbs produce cold, 200 bread",,received
+14:33,out,P-041,+19365550140,MCFB: No partner could take F5 (produce ~300 lbs) in time. Please hold it: an MCFB truck will collect it.,F5 no taker,sent
+14:33,out,P-051,+19365550150,"MCFB: Offer F6: bakery ~200 lbs (dry), pick up from P-041 (Magnolia) after 3:33 PM, hand out by Sun Dec 13. Reply YES 6 or NO 6 by 3:03 PM.",F6 offer to choice #1,sent
+14:33,out,P-041,+19365550140,MCFB: Thanks for taking all of it at S-12! Load L-1211-041-01. Plan: produce ~300 lbs: MCFB truck will collect; bakery ~200 lbs -> P-051 (asked). We'll text you as partners confirm.,plan to collecting partner,sent
+14:40,out,P-026,+19365550125,MCFB: P-049 is taking F3 (produce ~900 lbs). Coming after 3:10 PM.,F3 update to collecting partner,sent
+14:41,in,P-051,+19365550150,yes 6,,received
+14:41,out,P-051,+19365550150,"MCFB: Confirmed F6, it's yours. P-041 (Magnolia) expects you after 3:33 PM. Text us if plans change.",F6 confirmed,sent
+14:41,out,P-041,+19365550140,MCFB: P-051 is taking F6 (bakery ~200 lbs). Coming after 3:33 PM.,F6 update to collecting partner,sent
+15:30,in,P-031,+19365550130,"S-15 big one: produce 4400 keep 900, dairy 2700, deli trays 900, bread 2000 keep 300, frozen meat 1000",,received
+15:30,out,P-031,+19365550130,MCFB: No partner could take F7 (deli / prepared ~900 lbs) in time. Please hold it: an MCFB truck will collect it.,F7 no taker,sent
+15:30,out,P-004,+19365550103,"MCFB: Offer F8: meat / protein ~500 lbs (frozen), pick up from P-031 (Conroe) after 4:30 PM, hand out by tomorrow (Sat). Reply YES 8 or NO 8 by 4:00 PM.",F8 offer to choice #1,sent
+15:30,out,P-006,+19365550105,"MCFB: Offer F9: meat / protein ~500 lbs (frozen), pick up from P-031 (Conroe) after 4:30 PM, hand out by tomorrow (Sat). Reply YES 9 or NO 9 by 4:00 PM.",F9 offer to choice #1,sent
+15:30,out,P-023,+19365550122,"MCFB: Offer F10: produce ~875 lbs (refrigerated), pick up from P-031 (Conroe) after 4:30 PM, hand out by Sun Dec 13. Reply YES 10 or NO 10 by 4:00 PM.",F10 offer to choice #1,sent
+15:30,out,P-007,+19365550106,"MCFB: Offer F11: produce ~875 lbs (refrigerated), pick up from P-031 (Conroe) after 4:30 PM, hand out by Sun Dec 13. Reply YES 11 or NO 11 by 4:00 PM.",F11 offer to choice #1,sent
+15:30,out,P-023,+19365550122,"MCFB: Offer F12: produce ~875 lbs (refrigerated), pick up from P-031 (Conroe) after 4:30 PM, hand out by Sun Dec 13. Reply YES 12 or NO 12 by 4:00 PM.",F12 offer to choice #1,sent
+15:30,out,P-023,+19365550122,"MCFB: Offer F13: produce ~875 lbs (refrigerated), pick up from P-031 (Conroe) after 4:30 PM, hand out by Sun Dec 13. Reply YES 13 or NO 13 by 4:00 PM.",F13 offer to choice #1,sent
+15:30,out,P-009,+19365550108,"MCFB: Offer F14: bakery ~850 lbs (dry), pick up from P-031 (Conroe) after 4:30 PM, hand out by Sun Dec 13. Reply YES 14 or NO 14 by 4:00 PM.",F14 offer to choice #1,sent
+15:30,out,P-088,+19365550187,"MCFB: Offer F15: bakery ~850 lbs (dry), pick up from P-031 (Conroe) after 4:30 PM, hand out by Sun Dec 13. Reply YES 15 or NO 15 by 4:00 PM.",F15 offer to choice #1,sent
+15:30,out,P-001,+19365550100,"MCFB: Offer F16: dairy ~900 lbs (refrigerated), pick up from P-031 (Conroe) after 4:30 PM, hand out by Mon Dec 14. Reply YES 16 or NO 16 by 4:00 PM.",F16 offer to choice #1,sent
+15:30,out,P-034,+19365550133,"MCFB: Offer F17: dairy ~900 lbs (refrigerated), pick up from P-031 (Conroe) after 4:30 PM, hand out by Mon Dec 14. Reply YES 17 or NO 17 by 4:00 PM.",F17 offer to choice #1,sent
+15:30,out,P-034,+19365550133,"MCFB: Offer F18: dairy ~900 lbs (refrigerated), pick up from P-031 (Conroe) after 4:30 PM, hand out by Mon Dec 14. Reply YES 18 or NO 18 by 4:00 PM.",F18 offer to choice #1,sent
+15:30,out,P-031,+19365550130,MCFB: Thanks for taking all of it at S-15! Load L-1211-031-01. Plan: deli / prepared ~900 lbs: MCFB truck will collect; meat / protein ~500 lbs -> P-004 (asked); meat / protein ~500 lbs -> P-006 (asked); produce ~875 lbs -> P-023 (asked); produce ~875 lbs -> P-007 (asked); bakery ~850 lbs -> P-009 (asked); bakery ~850 lbs -> P-088 (asked); dairy ~900 lbs -> P-001 (asked); dairy ~900 lbs -> P-034 (asked). We'll text you as partners confirm.,plan to collecting partner,sent
+15:34,in,P-004,+19365550103,YES 8,,received
+15:34,out,P-004,+19365550103,"MCFB: Confirmed F8, it's yours. P-031 (Conroe) expects you after 4:30 PM. Text us if plans change.",F8 confirmed,sent
+15:34,out,P-031,+19365550130,MCFB: P-004 is taking F8 (meat / protein ~500 lbs). Coming after 4:30 PM.,F8 update to collecting partner,sent
+15:36,in,P-023,+19365550122,YES,,received
+15:36,out,P-023,+19365550122,"MCFB: You have more than one open offer (10, 12, 13). Please reply with the number, e.g. YES 10.",ask which offer,sent
+15:38,in,P-023,+19365550122,YES 10,,received
+15:38,out,P-023,+19365550122,"MCFB: Confirmed F10, it's yours. P-031 (Conroe) expects you after 4:30 PM. Text us if plans change.",F10 confirmed,sent
+15:38,out,P-031,+19365550130,MCFB: P-023 is taking F10 (produce ~875 lbs). Coming after 4:30 PM.,F10 update to collecting partner,sent
+15:39,in,P-023,+19365550122,NO 12,,received
+15:39,out,P-023,+19365550122,"MCFB: Got it, thanks! We'll find another home for F12.",F12 declined,sent
+15:39,out,P-031,+19365550130,MCFB: No partner could take F12 (produce ~875 lbs) in time. Please hold it: an MCFB truck will collect it.,F12 no taker,sent
+15:40,in,P-006,+19365550105,yes,,received
+15:40,out,P-006,+19365550105,"MCFB: Confirmed F9, it's yours. P-031 (Conroe) expects you after 4:30 PM. Text us if plans change.",F9 confirmed,sent
+15:40,out,P-031,+19365550130,MCFB: P-006 is taking F9 (meat / protein ~500 lbs). Coming after 4:30 PM.,F9 update to collecting partner,sent
+15:40,in,P-023,+19365550122,NO 13,,received
+15:40,out,P-023,+19365550122,"MCFB: Got it, thanks! We'll find another home for F13.",F13 declined,sent
+15:40,out,P-031,+19365550130,MCFB: No partner could take F13 (produce ~875 lbs) in time. Please hold it: an MCFB truck will collect it.,F13 no taker,sent
+15:42,in,P-001,+19365550100,YES 16,,received
+15:42,out,P-001,+19365550100,"MCFB: Confirmed F16, it's yours. P-031 (Conroe) expects you after 4:30 PM. Text us if plans change.",F16 confirmed,sent
+15:42,out,P-031,+19365550130,MCFB: P-001 is taking F16 (dairy ~900 lbs). Coming after 4:30 PM.,F16 update to collecting partner,sent
+15:45,in,P-007,+19365550106,YES 11,,received
+15:45,out,P-007,+19365550106,"MCFB: Confirmed F11, it's yours. P-031 (Conroe) expects you after 4:30 PM. Text us if plans change.",F11 confirmed,sent
+15:45,out,P-031,+19365550130,MCFB: P-007 is taking F11 (produce ~875 lbs). Coming after 4:30 PM.,F11 update to collecting partner,sent
+15:48,in,P-034,+19365550133,YES 17,,received
+15:48,out,P-034,+19365550133,"MCFB: Confirmed F17, it's yours. P-031 (Conroe) expects you after 4:30 PM. Text us if plans change.",F17 confirmed,sent
+15:48,out,P-031,+19365550130,MCFB: P-034 is taking F17 (dairy ~900 lbs). Coming after 4:30 PM.,F17 update to collecting partner,sent
+15:49,in,P-034,+19365550133,NO 18,,received
+15:49,out,P-034,+19365550133,"MCFB: Got it, thanks! We'll find another home for F18.",F18 declined,sent
+15:49,out,P-035,+19365550134,"MCFB: Offer F18: dairy ~900 lbs (refrigerated), pick up from P-031 (Conroe) after 4:30 PM, hand out by Mon Dec 14. Reply YES 18 or NO 18 by 4:19 PM.",F18 offer to choice #2,sent
+15:50,in,P-009,+19365550108,yes 14,,received
+15:50,out,P-009,+19365550108,"MCFB: Confirmed F14, it's yours. P-031 (Conroe) expects you after 4:30 PM. Text us if plans change.",F14 confirmed,sent
+15:50,out,P-031,+19365550130,MCFB: P-009 is taking F14 (bakery ~850 lbs). Coming after 4:30 PM.,F14 update to collecting partner,sent
+16:00,out,P-062,+19365550161,"MCFB: Offer F15: bakery ~850 lbs (dry), pick up from P-031 (Conroe) after 4:30 PM, hand out by Sun Dec 13. Reply YES 15 or NO 15 by 4:30 PM.",F15 offer to choice #2,sent
+16:05,in,unknown,+12815550199,Is this the food bank? I have extra bread,,received
+16:12,in,P-062,+19365550161,YES 15,,received
+16:12,out,P-062,+19365550161,"MCFB: Confirmed F15, it's yours. P-031 (Conroe) expects you after 4:30 PM. Text us if plans change.",F15 confirmed,sent
+16:12,out,P-031,+19365550130,MCFB: P-062 is taking F15 (bakery ~850 lbs). Coming after 4:30 PM.,F15 update to collecting partner,sent
+16:19,out,P-001,+19365550100,"MCFB: Offer F18: dairy ~900 lbs (refrigerated), pick up from P-031 (Conroe) after 4:30 PM, hand out by Mon Dec 14. Reply YES 18 or NO 18 by 4:49 PM.",F18 offer to choice #3,sent
+16:25,in,P-001,+19365550100,YES 18,,received
+16:25,out,P-001,+19365550100,"MCFB: Confirmed F18, it's yours. P-031 (Conroe) expects you after 4:30 PM. Text us if plans change.",F18 confirmed,sent
+16:25,out,P-031,+19365550130,MCFB: P-001 is taking F18 (dairy ~900 lbs). Coming after 4:30 PM.,F18 update to collecting partner,sent

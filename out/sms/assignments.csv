@@ -1,0 +1,19 @@
+code,load_id,collected_by,what,final_partner,state,history,choices
+F1,L-1211-027-01,P-027,bakery ~100 lbs,,needs a person,,
+F2,L-1211-026-01,P-026,bakery ~450 lbs,P-049,confirmed,14:16 P-049 YES,P-049 > P-016 > P-023
+F3,L-1211-026-01,P-026,produce ~900 lbs,P-049,confirmed,14:40 P-049 standing yes (no STOP),P-049 > P-016 > P-023
+F4,L-1211-026-01,P-026,dairy ~900 lbs,P-023,confirmed,14:25 P-016 NO | 14:31 P-023 YES,P-016 > P-023 > P-001
+F5,L-1211-041-01,P-041,produce ~300 lbs,,needs a person,,
+F6,L-1211-041-01,P-041,bakery ~200 lbs,P-051,confirmed,14:41 P-051 YES,P-051 > P-060
+F7,L-1211-031-01,P-031,deli / prepared ~900 lbs,,needs a person,,
+F8,L-1211-031-01,P-031,meat / protein ~500 lbs,P-004,confirmed,15:34 P-004 YES,P-004 > P-006 > P-007
+F9,L-1211-031-01,P-031,meat / protein ~500 lbs,P-006,confirmed,15:40 P-006 YES,P-006 > P-007
+F10,L-1211-031-01,P-031,produce ~875 lbs,P-023,confirmed,15:38 P-023 YES,P-023 > P-007
+F11,L-1211-031-01,P-031,produce ~875 lbs,P-007,confirmed,15:45 P-007 YES,P-007 > P-023
+F12,L-1211-031-01,P-031,produce ~875 lbs,,needs a person,15:39 P-023 NO,P-023
+F13,L-1211-031-01,P-031,produce ~875 lbs,,needs a person,15:40 P-023 NO,P-023
+F14,L-1211-031-01,P-031,bakery ~850 lbs,P-009,confirmed,15:50 P-009 YES,P-009 > P-088 > P-062
+F15,L-1211-031-01,P-031,bakery ~850 lbs,P-062,confirmed,16:00 P-088 no reply | 16:12 P-062 YES,P-088 > P-062 > P-009
+F16,L-1211-031-01,P-031,dairy ~900 lbs,P-001,confirmed,15:42 P-001 YES,P-001 > P-034 > P-035
+F17,L-1211-031-01,P-031,dairy ~900 lbs,P-034,confirmed,15:48 P-034 YES,P-034 > P-035 > P-001
+F18,L-1211-031-01,P-031,dairy ~900 lbs,P-001,confirmed,15:49 P-034 NO | 16:19 P-035 no reply | 16:25 P-001 YES,P-034 > P-035 > P-001

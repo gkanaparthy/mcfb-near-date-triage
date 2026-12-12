@@ -69,6 +69,8 @@
    - Reconciliation: first-call + matched + no-match + needs a person + kept lines = lines, and kept + placed + moved lbs = reported lbs.
 10. **First-call partners** (`field/first_call.csv`: partner, categories, max lbs a day). Applies to every way in. If every category fits and today's lbs stay under the cap: +40 and the reason says "First-call partner (standing yes ...)". Their drafts are heads-ups ("reply STOP if you can't"), not questions.
 
+11. **Automatic texting** (`sms.py`, simulated by default). Incoming texts are read by rules into in-field rows; unreadable ones get a "staff will call you" reply and go to staff. Each share is texted to choice #1: first-call partners get a heads-up (no STOP within 30 minutes = yes), others an offer (YES/NO within 30 minutes). NO or no reply → next choice; none left → staff list with the next move. The collecting partner gets the plan and each confirmation. `--require-approval` queues every text for a staff tap.
+
 ## Outputs (`out/`)
 - `triage.csv`: one row per urgent pallet. Columns: group, pallet ID, item, lbs to place, days left, date flag, top-3 partner IDs + reasons, and blank `approved_partner` / `response` columns staff fill in.
 - `offers/<pallet>_<partner>.txt`: a draft per #1 match. It ends with *"Reply YES PID… or NO PID… by 11:00 AM."* If the reply is NO or there's no answer, staff offer it to #2. Nothing is sent by the tool.

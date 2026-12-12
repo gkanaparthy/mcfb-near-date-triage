@@ -1,0 +1,14 @@
+load_id,reported_at,collected_by,how_reported,store_id,store_type,store_zip,line,category,storage,est_lbs,kept_by_collector,weight_basis,contents_checked,took_all,note
+L-1211-027-01,2026-12-11 11:40,P-027,text (read automatically),S-68,Bakery-cafe,77381,1,Bakery,Dry,160,60,estimated,yes,yes,160 lbs bread and bagels
+L-1211-026-01,2026-12-11 14:10,P-026,text (read automatically),S-57,Warehouse club,77303,1,Bakery,Dry,900,450,estimated,yes,yes,bread 900 keep 450
+L-1211-026-01,2026-12-11 14:10,P-026,text (read automatically),S-57,Warehouse club,77303,2,Produce,Refrigerated,900,0,estimated,partial,yes,produce 900 cold can't see the bottom boxes
+L-1211-026-01,2026-12-11 14:10,P-026,text (read automatically),S-57,Warehouse club,77303,3,Dairy,Refrigerated,900,0,estimated,yes,yes,yogurt and milk 900 cold
+L-1211-026-01,2026-12-11 14:10,P-026,text (read automatically),S-57,Warehouse club,77303,4,Non-food,Non-food,0,0,not weighed,yes,yes,30 pool noodles
+L-1211-026-01,2026-12-11 14:10,P-026,text (read automatically),S-57,Warehouse club,77303,5,Non-food,Non-food,0,0,not weighed,yes,yes,6 patio chairs
+L-1211-041-01,2026-12-11 14:33,P-041,text (read automatically),S-12,Large grocery,77301,1,Produce,Refrigerated,300,0,estimated,yes,yes,300 lbs produce cold
+L-1211-041-01,2026-12-11 14:33,P-041,text (read automatically),S-12,Large grocery,77301,2,Bakery,Dry,200,0,estimated,yes,yes,200 bread
+L-1211-031-01,2026-12-11 15:30,P-031,text (read automatically),S-15,Large grocery,77378,1,Produce,Refrigerated,4400,900,estimated,yes,yes,big one: produce 4400 keep 900
+L-1211-031-01,2026-12-11 15:30,P-031,text (read automatically),S-15,Large grocery,77378,2,Dairy,Refrigerated,2700,0,estimated,yes,yes,dairy 2700
+L-1211-031-01,2026-12-11 15:30,P-031,text (read automatically),S-15,Large grocery,77378,3,Deli / prepared,Refrigerated,900,0,estimated,yes,yes,deli trays 900
+L-1211-031-01,2026-12-11 15:30,P-031,text (read automatically),S-15,Large grocery,77378,4,Bakery,Dry,2000,300,estimated,yes,yes,bread 2000 keep 300
+L-1211-031-01,2026-12-11 15:30,P-031,text (read automatically),S-15,Large grocery,77378,5,Meat / protein,Frozen,1000,0,estimated,yes,yes,frozen meat 1000
