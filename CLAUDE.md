@@ -32,7 +32,7 @@ One pass in `run()`:
 3. **Shared run state** lives in `ctx` (`given`, `used`, `given_lbs` Counters). Warehouse pallets are matched first, then store loads, so fairness and capacity span both. The caller, not `candidates_for`, increments the counters for the #1 pick.
 4. **No-match**: `next_move()` falls through mobile market (capped by `MOBILE_MARKET_EXTRA`) → phone push (partners that failed only on logistics) → Houston Food Bank.
 5. **Store-direct**: `build_store_loads()` estimates today's perishables per store from the same weekday last week in `p1_store_pickups_week.csv`. Deli means it must go to a distribution today.
-6. **Outputs**: `triage.csv`, `store_direct.csv`, `no_match.csv`, `inspect.csv`, `offers/*.txt` (only for Matched #1; the folder is wiped each run), `warehouse_pull.html`, `demo.html`.
+6. **Outputs**: `triage.csv`, `store_direct.csv`, `no_match.csv`, `inspect.csv`, `offers/*.txt` and `store_offers/*.txt` (only for each #1 match; both folders are wiped each run), `warehouse_pull.html` and `store_direct_today.html` (each must print on one landscape page), `demo.html`.
 
 Tunable assumptions are module constants at the top (`TODAY_MIN_START`, `TRUCK_MIN_WINDOW_START`, `LBS_PER_HOUSEHOLD_MAX`, etc.). They are listed in the README as assumptions to confirm with MCFB staff; update the README if you change them.
 

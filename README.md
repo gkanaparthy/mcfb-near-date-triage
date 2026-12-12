@@ -62,6 +62,8 @@ Options: `--data DIR`, `--out DIR`, and `--reply-by "11:00 AM"` (the cutoff prin
 | `offers/<pallet>_<partner>.txt` | Staff send it themselves. Ends with "Reply YES PID… or NO PID…"; if the answer is NO or there's no reply, offer to #2. The staff-only footer shows the score breakdown |
 | `warehouse_pull.html` | Warehouse lead, printed: one page with pull order, pallet ID, rack location, cases, lbs, partner, and checkboxes |
 | `store_direct.csv` | Retail Sourcing Coordinator: which stores' perishables a nearby partner could collect directly |
+| `store_offers/<store>_<partner>.txt` | Staff send it themselves: which store, expected pounds and mix, what vehicle to bring, "Reply YES S-07 / NO S-07", and a request to report pounds collected so MCFB keeps the poundage credit. Staff fill in the store address, pickup time and contact, which aren't in the data |
+| `store_direct_today.html` | Retail Sourcing Coordinator and dispatch, printed: each proposed store → partner pair, backups, and which MCFB retail-truck stops to drop, with checkboxes for partner YES, store told, and lbs reported |
 | `inspect.csv` / `no_match.csv` | Staff: food-safety checks, and pallets with a suggested next move |
 | `demo.html` | Everyone: input row → decision, for every pallet and store |
 
@@ -107,7 +109,7 @@ Options: `--data DIR`, `--out DIR`, and `--reply-by "11:00 AM"` (the cutoff prin
 ## What we'd build next
 
 1. **Keep the YES/NO replies as an offer history.** That gives real fairness ("took produce last week") and shows which partners actually flip food fast.
-2. **A store-direct morning text to partners.** It would draw on store pickup logs and MCFB's shelf-life guide, so fresh deli and bakery food goes store → pantry the same day and skips the dock entirely.
+2. **Finish the store-direct loop.** Add MCFB's store list (addresses, pickup windows, contacts) so drafts are complete, use today's actual pickups instead of last week's, and log the pounds partners report back. Fresh deli and bakery food would then go store → pantry the same day and skip the dock entirely.
 3. **Map the full agency list to county locations**, so quick-flip routing and truck routes can be planned together. Today the tool only knows ZIP codes and towns.
 
 ## Team

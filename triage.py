@@ -334,6 +334,94 @@ STORE_COLUMNS = [
 ]
 
 
+def store_offer_text(load, c, as_of, reply_by):
+    dist = c["dist"]
+    sid = load["store_id"]
+    mix = ", ".join(f"{cat.lower()} ~{n:,} lbs" for cat, n in load["cats"].most_common())
+    lines = [
+        f"Subject: Fresh food to collect from store {sid} today for your {dist['distribution_type'].lower()}",
+        "",
+        f"Hello {c['partner_id']} team,",
+        "",
+        f"Store {sid} ({load['store_type']}, {load['town']} {load['store_zip']}) usually donates about "
+        f"{load['lbs_free']:,} lbs of fresh food on {as_of:%A}s: {mix}.",
+        f"It would go straight from the store to your {dist['distribution_type'].lower()} "
+        f"{fmt_day(d(dist['date']), as_of)} at {fmt_time(dist['start_time'])}, without coming through our warehouse.",
+        "",
+        "Pickup details:",
+        "   Address:      [staff: store address]",
+        "   Pickup time:  [staff: pickup window agreed with the store]",
+        "   Ask for:      [staff: store contact / department]",
+        "   Bring:        " + ("a cooler or refrigerated vehicle" if load["storage"] == "Refrigerated" else "a vehicle with room for the load")
+        + (", and keep the meat frozen" if load["needs_freezer"] else ""),
+    ]
+    if load["last_good"] == as_of:
+        lines.append("   Note:         includes deli/prepared food, so please hand it out today.")
+    lines += [
+        "",
+        "Can you collect it? Just reply:",
+        f"   YES {sid}   to collect it",
+        f"   NO {sid}    if you can't",
+        f"Please reply by {reply_by}.",
+        "",
+        f"After pickup, please text or email the pounds you collected by category (e.g. \"{sid}: produce 600, bakery 450\")",
+        "so MCFB gets credit for the food.",
+        "",
+        "Thank you,",
+        "[Staff name], Retail Sourcing, Montgomery County Food Bank",
+        "",
+        "---- STAFF ONLY, delete before sending ----",
+        f"Why this partner: {c['reason']}",
+        f"Score: {c['score']} ({c['score_detail']})",
+        f"Pounds are an estimate from the same weekday last week ({load['ref_date']}).",
+        f"Currently collected by: {load['collected_by_now']}. If the partner says YES, tell the store who is coming"
+        + (" and take this stop off today's MCFB retail truck sheet." if not load["collector"] else "."),
+        "If NO or no reply, offer to choice #2 in store_direct.csv.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def store_sheet_html(store_results, as_of):
+    """One page for the Retail Sourcing Coordinator and dispatch: proposed store -> partner pairs."""
+    esc = lambda x: html.escape(str(x))
+    rows = []
+    for load, top in store_results:
+        if not top:
+            continue
+        c = top[0]
+        dist = c["dist"]
+        truck = ("Drop from MCFB retail truck" if not load["collector"]
+                 else ("Same partner as now" if load["collector"] == c["partner_id"]
+                       else f"Tell {load['collector']} (collects now)"))
+        rows.append(
+            f"<tr><td><b>{esc(load['store_id'])}</b></td><td>{esc(load['store_type'])}</td>"
+            f"<td>{esc(load['town'])} {esc(load['store_zip'])}</td><td class=r>{load['lbs_free']:,}</td>"
+            f"<td>{'cooler' if load['storage'] == 'Refrigerated' else 'dry'}{' + freezer' if load['needs_freezer'] else ''}</td>"
+            f"<td><b>{esc(c['partner_id'])}</b></td>"
+            f"<td class=s>{', '.join(esc(x['partner_id']) for x in top[1:]) or '-'}</td>"
+            f"<td>{esc(fmt_day(d(dist['date']), as_of))} {fmt_time(dist['start_time'])}</td>"
+            f"<td>{esc(truck)}</td><td class=box></td><td class=box></td><td class=box></td></tr>")
+    total = sum(l["lbs_free"] for l, t in store_results if t)
+    return f"""<!doctype html><html><head><meta charset="utf-8"><title>Store-direct today</title>
+<style>
+@page {{ size: letter landscape; margin: 0.3in; }}
+body {{ font: 11px/1.3 Arial, Helvetica, sans-serif; color: #000; margin: 16px; }}
+@media print {{ body {{ margin: 0; font-size: 9.5px; line-height: 1.15; }} th, td {{ padding: 2px 4px !important; }} h1 {{ font-size: 15px; }} }}
+h1 {{ font-size: 18px; margin: 0; }} .meta {{ margin: 2px 0 8px; }} .s {{ color: #444; }}
+.banner {{ border: 2px solid #000; padding: 4px 8px; font-weight: bold; margin-bottom: 8px; display: inline-block; }}
+table {{ border-collapse: collapse; width: 100%; }}
+th, td {{ border: 1px solid #000; padding: 4px 5px; text-align: left; vertical-align: top; }}
+th {{ background: #ddd; }} td.r {{ text-align: right; }} td.box {{ width: 52px; }}
+</style></head><body>
+<h1>Store-direct today: DRAFT</h1>
+<div class="meta">As of {as_of:%a %b} {as_of.day}, {as_of.year} · {len(rows)} stores · ~{total:,} lbs (estimated from the same weekday last week) · Food goes store → partner and skips the dock. MCFB still gets the poundage credit.</div>
+<div class="banner">DRAFT: proposed partners only. Confirm each YES, tell the store who is coming, and update the retail truck sheet.</div>
+<table><thead><tr><th>Store</th><th>Type</th><th>Town / ZIP</th><th>~Lbs</th><th>Needs</th><th>Proposed partner</th><th>Backups</th><th>Hands out</th>
+<th>Truck / current collector</th><th>Partner YES</th><th>Store told</th><th>Lbs reported</th></tr></thead>
+<tbody>{''.join(rows)}</tbody></table>
+</body></html>"""
+
+
 # ---------------------------------------------------------------- step 4: outputs
 
 def offer_text(p, c, as_of, reply_by):
@@ -675,6 +763,17 @@ def run(args):
                 row[f"choice{i}_score"] = c["score"]
             store_rows.append(row)
         write_csv(os.path.join(out, "store_direct.csv"), STORE_COLUMNS, store_rows)
+        so_dir = os.path.join(out, "store_offers")
+        os.makedirs(so_dir, exist_ok=True)
+        for f in os.listdir(so_dir):
+            if f.endswith(".txt"):
+                os.remove(os.path.join(so_dir, f))
+        for load, top in store_results:
+            if top:
+                with open(os.path.join(so_dir, f"{load['store_id']}_{top[0]['partner_id']}.txt"), "w", encoding="utf-8") as f:
+                    f.write(store_offer_text(load, top[0], as_of, args.reply_by))
+        with open(os.path.join(out, "store_direct_today.html"), "w", encoding="utf-8") as f:
+            f.write(store_sheet_html(store_results, as_of))
     label = f"As of {as_of:%a %b} {as_of.day}, {as_of.year}"
     with open(os.path.join(out, "warehouse_pull.html"), "w", encoding="utf-8") as f:
         f.write(pull_sheet_html(pull_rows, "Near-date pull sheet: DRAFT",
@@ -700,7 +799,8 @@ def run(args):
         print(f"  store-direct (expected today, from last {as_of:%a} {store_rows and store_results[0][0]['ref_date']}): "
               f"{len(store_rows)} stores, {sum(r['expected_lbs'] for r in store_rows):,} lbs perishables")
         print(f"    a nearby partner could collect at the store: {len(sm)} stores, "
-              f"{sum(r['expected_lbs'] for r in sm):,} lbs (skips the dock) -> store_direct.csv")
+              f"{sum(r['expected_lbs'] for r in sm):,} lbs (skips the dock) -> store_direct.csv, "
+              f"store_offers/ ({len(sm)} drafts), store_direct_today.html")
     print("  Nothing was sent. Staff approve in triage.csv / store_direct.csv (approved_partner, response).")
 
 

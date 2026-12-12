@@ -1,0 +1,30 @@
+Subject: Fresh food to collect from store S-70 today for your pantry day
+
+Hello P-049 team,
+
+Store S-70 (Bakery-cafe, Conroe 77303) usually donates about 118 lbs of fresh food on Fridays: bakery ~118 lbs.
+It would go straight from the store to your pantry day today at 4:00 PM, without coming through our warehouse.
+
+Pickup details:
+   Address:      [staff: store address]
+   Pickup time:  [staff: pickup window agreed with the store]
+   Ask for:      [staff: store contact / department]
+   Bring:        a vehicle with room for the load
+
+Can you collect it? Just reply:
+   YES S-70   to collect it
+   NO S-70    if you can't
+Please reply by 11:00 AM.
+
+After pickup, please text or email the pounds you collected by category (e.g. "S-70: produce 600, bakery 450")
+so MCFB gets credit for the food.
+
+Thank you,
+[Staff name], Retail Sourcing, Montgomery County Food Bank
+
+---- STAFF ONLY, delete before sending ----
+Why this partner: Distributes today 4:00 PM (Pantry day, 29 households), dry space for 3 pallet(s), collects at store S-70 today, same-day: yes, distributes 5x this week, same town (Conroe), large for this site (~94 lbs/household), already offered 2 pallet(s) today.
+Score: 50 (distribution today +30; same-day 'yes' +20; size 94 lbs/household +0; room for 2+ pallets +5; distributes 5x this week +15; same town as store +10; already offered 2 today -30)
+Pounds are an estimate from the same weekday last week (2026-12-04).
+Currently collected by: MCFB retail route. If the partner says YES, tell the store who is coming and take this stop off today's MCFB retail truck sheet.
+If NO or no reply, offer to choice #2 in store_direct.csv.
