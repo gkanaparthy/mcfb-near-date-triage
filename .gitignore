@@ -6,3 +6,7 @@ __pycache__/
 *.key
 .claude/settings.local.json
 out/sms/run/
+
+# local app: staff exports and run results stay on this computer
+inbox/*.csv
+results/

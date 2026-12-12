@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FEFO · Morning Triage</title>
+<style>
+:root {
+  --blue:#257de0; --blue-d:#1559b0; --blue-l:#e8f1fd; --orange:#f47230; --orange-l:#fff1e8;
+  --green:#0a9f22; --green-d:#077a1a; --green-l:#e7f7ea; --amber:#e19a00; --amber-l:#fff6df;
+  --red:#dc3c3d; --red-l:#fdecec; --ink:#0d1526; --ink2:#2b3547; --mute:#647087; --faint:#97a0b2;
+  --line:rgba(13,21,38,.08); --glass:rgba(255,255,255,.74); --r:22px;
+  --sh:0 1px 1px rgba(13,21,38,.04), 0 6px 16px -4px rgba(13,21,38,.08), 0 24px 48px -16px rgba(13,21,38,.12);
+  --sh-lg:0 2px 4px rgba(13,21,38,.04), 0 16px 32px -8px rgba(13,21,38,.12), 0 40px 80px -24px rgba(37,125,224,.22);
+  --font:"Inter var","Inter",-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",Roboto,sans-serif;
+  --mono:"SF Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { font-family:var(--font); color:var(--ink); background:#f3f5fa; min-height:100vh; -webkit-font-smoothing:antialiased; font-feature-settings:"cv11","ss01"; overflow-x:hidden; }
+button, input, select { font:inherit; color:inherit; }
+button { cursor:pointer; border:0; background:none; }
+a { color:inherit; text-decoration:none; }
+
+/* ---------- living background ---------- */
+.bg { position:fixed; inset:0; z-index:-2; overflow:hidden; background:linear-gradient(180deg,#f7f9fd 0%,#eef2f9 100%); }
+.blob { position:absolute; border-radius:50%; filter:blur(80px); opacity:.55; animation:drift 26s ease-in-out infinite alternate; }
+.b1 { width:620px; height:620px; background:radial-gradient(circle,#9cc6ff 0%,rgba(156,198,255,0) 70%); top:-180px; left:-120px; }
+.b2 { width:560px; height:560px; background:radial-gradient(circle,#ffc29e 0%,rgba(255,194,158,0) 70%); top:-120px; right:-140px; animation-duration:32s; }
+.b3 { width:700px; height:700px; background:radial-gradient(circle,#b6f0c4 0%,rgba(182,240,196,0) 70%); bottom:-320px; left:30%; opacity:.35; animation-duration:38s; }
+@keyframes drift { 0% { transform:translate(0,0) scale(1); } 50% { transform:translate(60px,40px) scale(1.08); } 100% { transform:translate(-40px,80px) scale(.96); } }
+.grid { position:fixed; inset:0; z-index:-1; background-image:radial-gradient(rgba(13,21,38,.09) 1px, transparent 1px); background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 0%, transparent 75%); mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 0%, transparent 75%); }
+
+/* ---------- top bar ---------- */
+.top { position:sticky; top:0; z-index:50; backdrop-filter:blur(20px) saturate(1.6); -webkit-backdrop-filter:blur(20px) saturate(1.6);
+  background:rgba(247,249,253,.72); border-bottom:1px solid var(--line); }
+.top .in { max-width:1240px; margin:0 auto; padding:14px 28px; display:flex; align-items:center; gap:16px; }
+.mark { width:38px; height:38px; border-radius:11px; display:grid; place-items:center; color:#fff; font-weight:900; font-size:19px; letter-spacing:-.04em;
+  background:conic-gradient(from 210deg,#257de0,#4aa3ff,#f47230,#ff9a5c,#257de0); box-shadow:0 6px 16px -4px rgba(37,125,224,.55), inset 0 1px 0 rgba(255,255,255,.4); position:relative; }
+.mark::after { content:""; position:absolute; inset:2px; border-radius:9px; background:linear-gradient(160deg,#2b86ec,#1559b0); }
+.mark span { position:relative; z-index:1; }
+.word { font-weight:850; font-size:20px; letter-spacing:-.03em; }
+.word em { font-style:normal; color:var(--orange); }
+.sep { width:1px; height:22px; background:var(--line); }
+.prod { font-weight:600; color:var(--mute); font-size:15px; }
+.top .sp { flex:1; }
+.safe { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--green-d); background:var(--green-l); border:1px solid rgba(10,159,34,.18); padding:7px 12px; border-radius:99px; }
+.clock { font-variant-numeric:tabular-nums; font-weight:700; font-size:14px; color:var(--ink2); background:#fff; border:1px solid var(--line); padding:7px 12px; border-radius:99px; }
+
+main { max-width:1240px; margin:0 auto; padding:0 28px 80px; }
+
+/* ---------- hero ---------- */
+.hero { display:grid; grid-template-columns:1.35fr 1fr; gap:28px; padding:54px 0 34px; align-items:center; }
+.eyebrow { font-size:13px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--blue); display:flex; align-items:center; gap:10px; }
+.eyebrow::before { content:""; width:28px; height:2px; background:linear-gradient(90deg,var(--blue),var(--orange)); border-radius:2px; }
+.hello { font-size:64px; line-height:1.02; font-weight:850; letter-spacing:-.045em; margin:14px 0 16px;
+  background:linear-gradient(100deg,#0d1526 0%,#1d3d6e 45%,#257de0 75%,#f47230 105%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.lede { font-size:19px; line-height:1.55; color:var(--ink2); max-width:600px; }
+.lede b { color:var(--ink); }
+.flowchips { display:flex; gap:8px; margin-top:24px; flex-wrap:nowrap; }
+.fc { display:flex; align-items:center; gap:8px; padding:8px 13px 8px 8px; white-space:nowrap; font-size:13.5px !important; background:rgba(255,255,255,.8); border:1px solid var(--line); border-radius:99px; font-size:14px; font-weight:650; box-shadow:0 2px 6px rgba(13,21,38,.04); }
+.fc i { font-style:normal; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:800; color:#fff; background:var(--blue); }
+.fc:nth-child(2) i { background:var(--orange); } .fc:nth-child(3) i { background:var(--green); } .fc:nth-child(4) i { background:#7c5cff; }
+
+.ready { background:var(--glass); backdrop-filter:blur(18px) saturate(1.5); -webkit-backdrop-filter:blur(18px) saturate(1.5); border:1px solid rgba(255,255,255,.8);
+  border-radius:28px; box-shadow:var(--sh-lg); padding:28px; display:grid; grid-template-columns:150px 1fr; gap:24px; align-items:center; position:relative; overflow:hidden; }
+.ready::before { content:""; position:absolute; inset:-1px; border-radius:28px; padding:1px; background:linear-gradient(140deg,rgba(37,125,224,.5),rgba(255,255,255,0) 40%,rgba(244,114,48,.45));
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; }
+.ring { width:150px; height:150px; position:relative; }
+.ring svg { transform:rotate(-90deg); }
+.ring .c { position:absolute; inset:0; display:grid; place-items:center; text-align:center; }
+.ring .c b { font-size:38px; font-weight:850; letter-spacing:-.03em; line-height:1; display:block; }
+.ring .c small { font-size:12px; color:var(--mute); font-weight:650; }
+.ready h3 { font-size:22px; letter-spacing:-.02em; margin-bottom:6px; }
+.ready p { color:var(--mute); font-size:15px; line-height:1.45; }
+.ready .last { margin-top:14px; padding-top:14px; border-top:1px dashed var(--line); font-size:13px; color:var(--mute); }
+.ready .last b { color:var(--ink); }
+
+/* ---------- step cards ---------- */
+.card { background:var(--glass); backdrop-filter:blur(18px) saturate(1.5); -webkit-backdrop-filter:blur(18px) saturate(1.5); border:1px solid rgba(255,255,255,.85);
+  border-radius:var(--r); box-shadow:var(--sh); }
+.step { margin-top:26px; padding:30px; position:relative; }
+.shead { display:flex; align-items:flex-start; gap:16px; margin-bottom:22px; }
+.num { width:44px; height:44px; flex:none; border-radius:14px; display:grid; place-items:center; font-weight:850; font-size:19px; color:#fff;
+  background:linear-gradient(150deg,#3a92f2,#1559b0); box-shadow:0 8px 18px -6px rgba(37,125,224,.6), inset 0 1px 0 rgba(255,255,255,.35); }
+.num.o { background:linear-gradient(150deg,#ff8b4f,#d9541a); box-shadow:0 8px 18px -6px rgba(244,114,48,.6), inset 0 1px 0 rgba(255,255,255,.35); }
+.num.g { background:linear-gradient(150deg,#22bb3c,#077a1a); box-shadow:0 8px 18px -6px rgba(10,159,34,.55), inset 0 1px 0 rgba(255,255,255,.35); }
+.num.p { background:linear-gradient(150deg,#9179ff,#5a3be0); box-shadow:0 8px 18px -6px rgba(124,92,255,.55), inset 0 1px 0 rgba(255,255,255,.35); }
+.shead h2 { font-size:25px; letter-spacing:-.025em; line-height:1.15; }
+.shead p { color:var(--mute); font-size:15px; margin-top:4px; line-height:1.45; }
+.shead .sp { flex:1; }
+.watch { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:650; color:var(--mute); white-space:nowrap; padding-top:6px; }
+.dot { width:9px; height:9px; border-radius:50%; background:var(--green); position:relative; }
+.dot::after { content:""; position:absolute; inset:-5px; border-radius:50%; border:2px solid var(--green); opacity:0; animation:ping 2s ease-out infinite; }
+@keyframes ping { 0% { transform:scale(.4); opacity:.8; } 100% { transform:scale(1.4); opacity:0; } }
+
+.path { display:flex; align-items:center; gap:12px; background:linear-gradient(180deg,#0f1a2e,#16233b); color:#dfe7f5; border-radius:16px; padding:12px 12px 12px 18px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 10px 24px -12px rgba(13,21,38,.5); }
+.path .ic { font-size:20px; }
+.path .lbl { font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#8fb5ea; }
+.path code { font-family:var(--mono); font-size:14.5px; color:#fff; word-break:break-all; display:block; margin-top:2px; }
+.path .grow { flex:1; min-width:0; }
+.btn { display:inline-flex; align-items:center; gap:8px; padding:10px 15px; border-radius:12px; font-weight:700; font-size:14px; transition:transform .15s, box-shadow .2s, background .2s; white-space:nowrap; }
+.btn:active { transform:translateY(1px) scale(.98); }
+.btn.glass { background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.16); }
+.btn.glass:hover { background:rgba(255,255,255,.18); }
+.btn.light { background:#fff; border:1px solid var(--line); color:var(--ink); box-shadow:0 1px 2px rgba(13,21,38,.06); }
+.btn.light:hover { box-shadow:0 6px 14px -6px rgba(13,21,38,.2); transform:translateY(-1px); }
+.btn.ghost { color:var(--blue-d); background:var(--blue-l); }
+.btn.ghost:hover { background:#d9e8fc; }
+.btn.dark { background:var(--ink); color:#fff; }
+.btn.dark:hover { background:#1d2a44; }
+.btn.green { background:linear-gradient(180deg,#16b030,#0a8f1f); color:#fff; box-shadow:0 8px 18px -8px rgba(10,159,34,.7); }
+
+.files { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:18px; }
+.file { display:grid; grid-template-columns:46px 1fr auto; gap:14px; align-items:center; padding:14px 16px; border-radius:16px; background:rgba(255,255,255,.75);
+  border:1px solid var(--line); transition:border-color .3s, background .3s, transform .2s; position:relative; overflow:hidden; }
+.file:hover { transform:translateY(-1px); }
+.file .ib { width:46px; height:46px; border-radius:13px; display:grid; place-items:center; font-size:22px; background:#f1f4f9; transition:background .3s; }
+.file .t { font-weight:750; font-size:15.5px; display:flex; align-items:center; gap:8px; }
+.file .t .req { font-size:10.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--blue-d); background:var(--blue-l); padding:2px 7px; border-radius:6px; }
+.file .n { font-family:var(--mono); font-size:12px; color:var(--faint); margin-top:2px; }
+.file .d { font-size:13px; color:var(--mute); margin-top:3px; }
+.file .prob { grid-column:1 / -1; font-size:13px; color:#8a5a00; background:var(--amber-l); border-radius:10px; padding:8px 11px; margin-top:2px; }
+.file.ready { border-color:rgba(10,159,34,.28); background:linear-gradient(90deg,rgba(231,247,234,.9),rgba(255,255,255,.8) 60%); }
+.file.ready .ib { background:#d4f1da; }
+.file.missing.required { border-color:rgba(220,60,61,.25); border-style:dashed; }
+.file.missing:not(.required) { opacity:.72; }
+.file.problem { border-color:rgba(225,154,0,.4); }
+.file.flash::after { content:""; position:absolute; inset:0; background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.9) 50%,transparent 80%); transform:translateX(-100%); animation:sweep 1s ease forwards; }
+@keyframes sweep { to { transform:translateX(100%); } }
+.pill { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:750; padding:6px 11px; border-radius:99px; white-space:nowrap; }
+.pill.ok { background:var(--green); color:#fff; box-shadow:0 4px 10px -4px rgba(10,159,34,.6); }
+.pill.miss { color:var(--red); background:var(--red-l); }
+.pill.opt { color:var(--mute); background:#eef1f6; }
+.pill.warn { color:#8a5a00; background:var(--amber-l); border:1px solid rgba(225,154,0,.35); }
+.file .meta { font-size:11.5px; color:var(--mute); text-align:right; margin-top:5px; }
+.foot1 { display:flex; align-items:center; gap:14px; margin-top:18px; flex-wrap:wrap; }
+.foot1 .hint { font-size:13.5px; color:var(--mute); }
+.note { font-size:13px; color:var(--mute); display:flex; gap:8px; align-items:center; }
+
+/* ---------- run ---------- */
+.runrow { display:grid; grid-template-columns:1fr 1fr 1.25fr; gap:16px; align-items:stretch; }
+.field { background:rgba(255,255,255,.85); border:1px solid var(--line); border-radius:16px; padding:14px 16px; transition:border-color .2s, box-shadow .2s; }
+.field:focus-within { border-color:var(--blue); box-shadow:0 0 0 4px rgba(37,125,224,.12); }
+.field label { font-size:11.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); display:block; }
+.field input, .field select { border:0; outline:0; background:transparent; font-size:21px; font-weight:750; margin-top:6px; width:100%; letter-spacing:-.01em; }
+.field small { display:block; font-size:12.5px; color:var(--mute); margin-top:4px; }
+.field small b { color:var(--orange); }
+.go { position:relative; border-radius:18px; padding:0 26px; font-size:20px; font-weight:800; letter-spacing:-.01em; color:#fff; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:12px; min-height:92px;
+  background:radial-gradient(120% 140% at 100% 0%, rgba(255,140,80,.55) 0%, rgba(255,140,80,0) 45%), linear-gradient(135deg,#1559b0 0%,#257de0 55%,#3d97f5 100%); box-shadow:0 18px 36px -14px rgba(37,125,224,.75), inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .2s, box-shadow .2s, filter .2s; }
+.go:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 24px 44px -14px rgba(37,125,224,.85), 0 8px 18px -6px rgba(244,114,48,.55), inset 0 1px 0 rgba(255,255,255,.35); }
+.go::before { content:""; position:absolute; top:0; bottom:0; width:40%; left:-60%; background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent); transform:skewX(-20deg); animation:shine 3.6s ease-in-out infinite; }
+@keyframes shine { 0%,60% { left:-60%; } 100% { left:130%; } }
+.go:disabled { filter:grayscale(.85) brightness(1.1); cursor:not-allowed; box-shadow:none; }
+.go:disabled::before { display:none; }
+.go .arrow { width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.22); display:grid; place-items:center; font-size:18px; transition:transform .25s; }
+.go:hover:not(:disabled) .arrow { transform:translateX(4px); }
+.go small { display:block; font-size:13px; font-weight:600; opacity:.85; }
+.spin { width:24px; height:24px; border-radius:50%; border:3px solid rgba(255,255,255,.35); border-top-color:#fff; animation:rot .8s linear infinite; }
+@keyframes rot { to { transform:rotate(360deg); } }
+.stages { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:18px; }
+.stage { position:relative; padding:12px 14px; border-radius:14px; background:rgba(255,255,255,.65); border:1px solid var(--line); font-size:13.5px; font-weight:650; color:var(--faint); overflow:hidden; display:flex; align-items:center; gap:9px; transition:color .3s; }
+.stage .bar { position:absolute; left:0; bottom:0; height:3px; width:0; background:linear-gradient(90deg,var(--blue),var(--orange)); transition:width .45s ease; }
+.stage .s { width:20px; height:20px; border-radius:50%; border:2px solid #d4dae5; display:grid; place-items:center; font-size:11px; transition:all .3s; flex:none; }
+.stage.on { color:var(--ink); } .stage.on .bar { width:100%; }
+.stage.on .s { border-color:var(--blue); background:var(--blue); color:#fff; }
+.stage.on .s::before { content:"✓"; font-weight:900; }
+.stage.busy .s { border-color:var(--blue); border-top-color:transparent; animation:rot .7s linear infinite; }
+
+/* ---------- results ---------- */
+#results { display:none; }
+#results.on { display:block; animation:rise .7s cubic-bezier(.2,.8,.2,1); }
+@keyframes rise { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } }
+.rhead { display:flex; align-items:center; gap:16px; margin-top:44px; }
+.rhead h2 { font-size:34px; letter-spacing:-.035em; }
+.rhead .tag { font-size:13px; font-weight:750; color:var(--mute); background:#fff; border:1px solid var(--line); padding:6px 12px; border-radius:99px; }
+.rhead .tag.s { color:#8a5a00; background:var(--amber-l); border-color:rgba(225,154,0,.3); }
+.rhead .sp { flex:1; }
+.path.light { background:#fff; color:var(--ink); border:1px solid var(--line); box-shadow:var(--sh); margin-top:16px; }
+.path.light .lbl { color:var(--blue); } .path.light code { color:var(--ink); }
+.r1 { display:grid; grid-template-columns:1.05fr 1fr; gap:22px; margin-top:22px; }
+.recon { padding:28px; display:grid; grid-template-columns:200px 1fr; gap:26px; align-items:center; position:relative; overflow:hidden; }
+.donut { width:200px; height:200px; position:relative; }
+.donut svg { transform:rotate(-90deg); overflow:visible; }
+.donut .seg { transition:stroke-dasharray 1.2s cubic-bezier(.2,.8,.2,1), stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1); }
+.donut .c { position:absolute; inset:0; display:grid; place-items:center; text-align:center; }
+.donut .c b { font-size:46px; font-weight:850; letter-spacing:-.04em; line-height:1; display:block; }
+.donut .c small { font-size:12px; line-height:1.3; display:block; color:var(--mute); font-weight:650; }
+.recon h3 { font-size:14px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); margin-bottom:12px; }
+.legend { display:grid; gap:8px; }
+.lg { display:grid; grid-template-columns:14px 1fr auto; gap:10px; align-items:center; font-size:15px; font-weight:600; }
+.lg i { width:14px; height:14px; border-radius:4px; }
+.lg b { font-variant-numeric:tabular-nums; font-size:17px; }
+.eq { margin-top:16px; display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:14px; background:var(--green-l); color:var(--green-d); font-weight:750; font-size:15px; border:1px solid rgba(10,159,34,.2); }
+.eq .ck { width:26px; height:26px; border-radius:50%; background:var(--green); color:#fff; display:grid; place-items:center; font-size:14px; flex:none; animation:pop .5s cubic-bezier(.3,1.6,.5,1) .9s both; }
+@keyframes pop { from { transform:scale(0); } to { transform:scale(1); } }
+.eq.bad { background:var(--red-l); color:var(--red); border-color:rgba(220,60,61,.25); } .eq.bad .ck { background:var(--red); }
+.kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.kpi { padding:20px; border-radius:20px; position:relative; overflow:hidden; }
+.kpi .ico { width:38px; height:38px; border-radius:11px; display:grid; place-items:center; font-size:19px; margin-bottom:14px; }
+.kpi b { display:block; font-size:30px; font-weight:850; letter-spacing:-.035em; line-height:1; font-variant-numeric:tabular-nums; }
+.kpi b small { font-size:15px; font-weight:700; color:var(--mute); letter-spacing:0; margin-left:3px; }
+.kpi span { display:block; font-size:13.5px; color:var(--mute); margin-top:6px; line-height:1.35; }
+.kpi.hl { background:linear-gradient(150deg,#1d6fd6,#1559b0 60%,#123f80); color:#fff; border:0; box-shadow:0 18px 36px -16px rgba(21,89,176,.7); }
+.kpi.hl span, .kpi.hl b small { color:rgba(255,255,255,.78); }
+.kpi.hl .ico { background:rgba(255,255,255,.16); }
+.kpi.hl::after { content:""; position:absolute; width:180px; height:180px; right:-60px; top:-70px; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%); }
+
+.r2 { display:grid; grid-template-columns:1.35fr 1fr; gap:22px; margin-top:22px; }
+.panel { padding:24px; }
+.panel h3 { font-size:19px; letter-spacing:-.02em; display:flex; align-items:center; gap:10px; }
+.panel h3 .sub { font-size:13px; font-weight:600; color:var(--mute); margin-left:auto; letter-spacing:0; }
+table.u { width:100%; border-collapse:separate; border-spacing:0 6px; margin-top:12px; }
+table.u th { text-align:left; font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); padding:0 10px 4px; }
+table.u td { background:rgba(255,255,255,.8); padding:11px 10px; font-size:14.5px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+table.u td:first-child { border-left:1px solid var(--line); border-radius:12px 0 0 12px; }
+table.u td:last-child { border-right:1px solid var(--line); border-radius:0 12px 12px 0; }
+table.u tr { animation:rise .5s cubic-bezier(.2,.8,.2,1) both; }
+table.u .id { font-family:var(--mono); font-size:12.5px; color:var(--mute); }
+table.u .it { font-weight:700; }
+table.u .it small { display:block; font-weight:500; font-size:12px; color:var(--mute); }
+table.u .r { text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
+.days { display:inline-block; font-size:12px; font-weight:800; padding:4px 9px; border-radius:99px; background:var(--orange-l); color:#b4500f; white-space:nowrap; }
+.days.d2 { background:#fff6df; color:#8a6200; } .days.d3 { background:#eef6ff; color:var(--blue-d); }
+.to { display:inline-flex; align-items:center; gap:6px; font-weight:800; color:var(--blue-d); }
+.to::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--blue); }
+.to.cov { color:var(--mute); } .to.cov::before { background:var(--faint); }
+.to.nm { color:#8a5a00; } .to.nm::before { background:var(--amber); }
+
+.outs { display:grid; gap:8px; margin-top:14px; }
+.out { display:grid; grid-template-columns:38px 1fr auto; gap:12px; align-items:center; padding:9px 10px 9px 12px; border-radius:16px; background:rgba(255,255,255,.82); border:1px solid var(--line); transition:transform .2s, box-shadow .2s; animation:rise .5s cubic-bezier(.2,.8,.2,1) both; }
+.out:hover { transform:translateY(-2px); box-shadow:0 12px 24px -14px rgba(13,21,38,.35); }
+.out .ib { width:38px; height:38px; border-radius:11px; display:grid; place-items:center; font-size:18px; }
+.out .t { font-weight:750; font-size:15px; }
+.out .d { font-size:12.5px; color:var(--mute); margin-top:2px; }
+.out .acts { display:flex; gap:6px; }
+.out .btn { padding:8px 11px; font-size:13px; border-radius:10px; }
+.out.primary { background:linear-gradient(120deg,#ffffff,#f0f6ff); border-color:rgba(37,125,224,.3); }
+
+.approve { margin-top:22px; padding:28px; display:grid; grid-template-columns:1.2fr 1fr; gap:26px; align-items:center; }
+.how { display:grid; gap:10px; margin-top:14px; }
+.how div { display:flex; gap:12px; align-items:flex-start; font-size:15px; color:var(--ink2); line-height:1.45; }
+.how i { font-style:normal; flex:none; width:26px; height:26px; border-radius:8px; background:#f0edff; color:#5a3be0; font-weight:800; font-size:13px; display:grid; place-items:center; }
+.how code { white-space:nowrap; font-family:var(--mono); font-size:13px; background:#f1f4f9; padding:2px 6px; border-radius:6px; }
+.abox { border-radius:20px; padding:22px; background:linear-gradient(160deg,#f6f3ff,#ffffff); border:1px solid rgba(124,92,255,.22); }
+.abox .btn { width:100%; justify-content:center; padding:15px; font-size:16px; border-radius:14px; }
+.abtn { background:linear-gradient(120deg,#7c5cff,#5a3be0); color:#fff; box-shadow:0 14px 28px -12px rgba(90,59,224,.7); }
+.abtn:hover { transform:translateY(-1px); }
+.ares { margin-top:14px; font-size:14px; line-height:1.5; }
+.ares .warnbox { background:var(--amber-l); color:#7a5000; border-radius:12px; padding:12px 14px; border:1px solid rgba(225,154,0,.3); }
+.ares .okbox { background:var(--green-l); color:var(--green-d); border-radius:12px; padding:12px 14px; border:1px solid rgba(10,159,34,.22); font-weight:650; }
+.ares .acts { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+.ares .acts .btn { width:auto; padding:9px 13px; font-size:13.5px; }
+
+.err { margin-top:44px; padding:30px; border-radius:var(--r); background:linear-gradient(160deg,#fff5f5,#ffffff); border:1px solid rgba(220,60,61,.3); box-shadow:var(--sh); display:grid; grid-template-columns:56px 1fr; gap:18px; }
+.err .x { width:56px; height:56px; border-radius:16px; background:var(--red); color:#fff; display:grid; place-items:center; font-size:26px; font-weight:900; box-shadow:0 12px 24px -10px rgba(220,60,61,.7); }
+.err h2 { font-size:24px; letter-spacing:-.02em; }
+.err pre { margin-top:12px; white-space:pre-wrap; font-family:var(--mono); font-size:13.5px; line-height:1.6; background:#fff; border:1px solid rgba(220,60,61,.18); border-radius:12px; padding:14px 16px; color:#7a1f20; }
+.err p { margin-top:10px; color:var(--mute); font-size:14.5px; }
+
+details.log { margin-top:22px; }
+details.log summary { cursor:pointer; list-style:none; display:inline-flex; align-items:center; gap:8px; font-weight:700; font-size:14px; color:var(--mute); padding:8px 12px; border-radius:10px; }
+details.log summary:hover { background:rgba(255,255,255,.7); }
+details.log summary::before { content:"▸"; transition:transform .2s; }
+details.log[open] summary::before { transform:rotate(90deg); }
+details.log pre { margin-top:8px; background:linear-gradient(180deg,#0f1a2e,#16233b); color:#cfe0f7; font-family:var(--mono); font-size:12.5px; line-height:1.65; padding:18px 20px; border-radius:16px; overflow:auto; max-height:380px; }
+details.log pre .okl { color:#86efac; font-weight:700; }
+
+/* ---------- history ---------- */
+.hist { margin-top:44px; }
+.hist h2 { font-size:22px; letter-spacing:-.02em; display:flex; align-items:center; gap:12px; }
+.hist h2 .btn { margin-left:auto; }
+.hrow { display:flex; gap:12px; overflow-x:auto; padding:14px 2px 10px; scroll-snap-type:x mandatory; }
+.hrow::-webkit-scrollbar { height:8px; } .hrow::-webkit-scrollbar-thumb { background:rgba(13,21,38,.12); border-radius:8px; }
+.hc { flex:none; width:230px; padding:16px; border-radius:18px; scroll-snap-align:start; text-align:left; transition:transform .2s, box-shadow .2s, border-color .2s; }
+.hc:hover { transform:translateY(-2px); box-shadow:var(--sh-lg); }
+.hc.cur { border-color:var(--blue); box-shadow:0 0 0 3px rgba(37,125,224,.15), var(--sh); }
+.hc .d1 { font-weight:800; font-size:15px; }
+.hc .d2 { font-size:12.5px; color:var(--mute); margin-top:2px; }
+.hc .b { display:flex; gap:6px; margin-top:12px; flex-wrap:wrap; }
+.mini { font-size:11.5px; font-weight:750; padding:4px 8px; border-radius:8px; background:#f1f4f9; color:var(--ink2); }
+.mini.g { background:var(--green-l); color:var(--green-d); } .mini.p { background:#f0edff; color:#5a3be0; } .mini.r { background:var(--red-l); color:var(--red); } .mini.s { background:var(--amber-l); color:#8a5a00; }
+.empty { color:var(--mute); font-size:14.5px; padding:18px; }
+
+/* ---------- guardrails + footer ---------- */
+.guard { margin-top:44px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.g1 { padding:20px; border-radius:20px; }
+.g1 .ico { font-size:22px; width:42px; height:42px; border-radius:12px; display:grid; place-items:center; background:#fff; border:1px solid var(--line); margin-bottom:12px; }
+.g1 b { display:block; font-size:15.5px; margin-bottom:4px; }
+.g1 span { font-size:13.5px; color:var(--mute); line-height:1.45; }
+footer { text-align:center; color:var(--faint); font-size:13px; margin-top:40px; }
+footer b { color:var(--mute); }
+
+/* ---------- toast ---------- */
+.toasts { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); z-index:100; display:grid; gap:8px; justify-items:center; }
+.toast { background:rgba(13,21,38,.92); color:#fff; padding:12px 18px; border-radius:14px; font-size:14px; font-weight:650; box-shadow:0 16px 32px -12px rgba(0,0,0,.5);
+  display:flex; align-items:center; gap:10px; animation:tin .35s cubic-bezier(.2,.9,.3,1.2); backdrop-filter:blur(10px); }
+.toast.out2 { animation:tout .3s ease forwards; }
+@keyframes tin { from { opacity:0; transform:translateY(16px) scale(.96); } }
+@keyframes tout { to { opacity:0; transform:translateY(10px); } }
+
+.reveal { opacity:0; transform:translateY(18px); animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards; }
+.d1s { animation-delay:.05s; } .d2s { animation-delay:.15s; } .d3s { animation-delay:.25s; } .d4s { animation-delay:.35s; }
+
+@media (max-width:1000px) {
+  .hero, .r1, .r2, .approve { grid-template-columns:1fr; }
+  .files, .runrow, .guard, .kpis { grid-template-columns:1fr 1fr; }
+  .hello { font-size:46px; }
+}
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="grid"></div>
+
+<header class="top"><div class="in">
+  <div class="mark"><span>F</span></div>
+  <div class="word">FE<em>FO</em></div>
+  <div class="sep"></div>
+  <div class="prod">Morning Triage · Montgomery County Food Bank</div>
+  <div class="sp"></div>
+  <div class="safe">🔒 Runs on this computer · nothing is sent</div>
+  <div class="clock" id="clock">--:--</div>
+</div></header>
+
+<main>
+  <section class="hero">
+    <div class="reveal d1s">
+      <div class="eyebrow" id="today">Today</div>
+      <h1 class="hello" id="hello">Good morning.</h1>
+      <p class="lede">Save this morning's exports, press <b>Run</b>, and see <b>which food spoils first</b> and <b>which pantry can take it today</b>, with a plain reason for every suggestion. You approve every match.</p>
+      <div class="flowchips">
+        <div class="fc"><i>1</i>Save the exports</div>
+        <div class="fc"><i>2</i>Run triage</div>
+        <div class="fc"><i>3</i>Review the picks</div>
+        <div class="fc"><i>4</i>Approve &amp; print</div>
+      </div>
+    </div>
+    <div class="ready reveal d2s">
+      <div class="ring">
+        <svg width="150" height="150" viewBox="0 0 150 150">
+          <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#257de0"/><stop offset="1" stop-color="#0a9f22"/></linearGradient></defs>
+          <circle cx="75" cy="75" r="62" fill="none" stroke="#e8edf5" stroke-width="12"/>
+          <circle id="ringArc" cx="75" cy="75" r="62" fill="none" stroke="url(#rg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 999" style="transition:stroke-dasharray 1s cubic-bezier(.2,.8,.2,1)"/>
+        </svg>
+        <div class="c"><div><b id="ringNum">0/3</b><small>required files</small></div></div>
+      </div>
+      <div>
+        <h3 id="readyTitle">Checking the input folder…</h3>
+        <p id="readyText">One moment.</p>
+        <div class="last" id="lastRun"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 1 -->
+  <section class="card step reveal d2s" id="step1">
+    <div class="shead">
+      <div class="num">1</div>
+      <div><h2>Save the morning exports here</h2><p>Use exactly these file names. The page checks each file and its columns as soon as it lands.</p></div>
+      <div class="sp"></div>
+      <div class="watch"><span class="dot"></span>Watching the folder</div>
+    </div>
+    <div class="path">
+      <span class="ic">📂</span>
+      <div class="grow"><div class="lbl">Input folder</div><code id="inboxPath">…</code></div>
+      <button class="btn glass" onclick="copyText(S.inbox,'Input folder path copied')">⧉ Copy</button>
+      <button class="btn glass" onclick="openWhat({what:'inbox'})">↗ Open folder</button>
+    </div>
+    <div class="files" id="files"></div>
+    <div class="foot1">
+      <button class="btn ghost" onclick="loadSample()">✨ Load sample exports</button>
+      <span class="hint">For a demo: copies the organizers' invented sample files into the input folder. Never overwrites a file that's already there.</span>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="card step reveal d3s" id="step2">
+    <div class="shead">
+      <div class="num o">2</div>
+      <div><h2>Run the morning triage</h2><p>Takes about a second. Reads the exports, changes nothing in any system, and writes the results to a new dated folder.</p></div>
+    </div>
+    <div class="runrow">
+      <div class="field"><label for="asof">Morning of</label><input type="date" id="asof"><small id="asofHint">The date the exports were pulled</small></div>
+      <div class="field"><label for="reply">Partners reply by</label>
+        <select id="reply"><option>10:00 AM</option><option>10:30 AM</option><option selected>11:00 AM</option><option>11:30 AM</option><option>12:00 PM</option></select>
+        <small>Printed in every offer draft</small></div>
+      <button class="go" id="go" onclick="runTriage()" disabled>
+        <span id="goInner"><span>Run morning triage<small id="goSub">Waiting for the required files</small></span></span><span class="arrow" id="goArrow">→</span>
+      </button>
+    </div>
+    <div class="stages" id="stages">
+      <div class="stage"><span class="s"></span>Reading exports<span class="bar"></span></div>
+      <div class="stage"><span class="s"></span>Ranking by days left<span class="bar"></span></div>
+      <div class="stage"><span class="s"></span>Matching pantries<span class="bar"></span></div>
+      <div class="stage"><span class="s"></span>Writing sheets &amp; drafts<span class="bar"></span></div>
+    </div>
+  </section>
+
+  <div id="errorBox"></div>
+
+  <!-- RESULTS -->
+  <section id="results">
+    <div class="rhead">
+      <div class="num g">3</div>
+      <h2 id="rTitle">This morning's triage</h2>
+      <span class="tag" id="rWhen"></span>
+      <span class="tag s" id="rSample" style="display:none">Sample data</span>
+      <div class="sp"></div>
+      <a class="btn dark" id="rOpenMain" target="_blank">Open the morning page ↗</a>
+    </div>
+    <div class="path light">
+      <span class="ic">🗂️</span>
+      <div class="grow"><div class="lbl">Results saved in</div><code id="rFolder"></code></div>
+      <button class="btn light" onclick="copyText(R.folder,'Results folder path copied')">⧉ Copy</button>
+      <button class="btn light" onclick="openWhat({id:R.id,file:''})">↗ Open folder</button>
+    </div>
+
+    <div class="r1">
+      <div class="card recon">
+        <div class="donut">
+          <svg width="200" height="200" viewBox="0 0 200 200" id="donut"></svg>
+          <div class="c"><div><b id="dNum">0</b><small>urgent pallets<br>(3 days or less)</small></div></div>
+        </div>
+        <div>
+          <h3>Every pallet accounted for</h3>
+          <div class="legend" id="legend"></div>
+          <div class="eq" id="eq"><span class="ck">✓</span><span id="eqText"></span></div>
+        </div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+    </div>
+
+    <div class="r2">
+      <div class="card panel">
+        <h3>🔥 Spoils first <span class="sub">Top of the morning list · full list on the morning page</span></h3>
+        <table class="u"><thead><tr><th>Pallet</th><th>Food</th><th>Left</th><th style="text-align:right">Lbs</th><th>Best pantry</th></tr></thead><tbody id="top"></tbody></table>
+      </div>
+      <div class="card panel">
+        <h3>📄 Your files <span class="sub">In the results folder</span></h3>
+        <div class="outs" id="outs"></div>
+      </div>
+    </div>
+
+    <div class="card approve">
+      <div>
+        <div class="shead" style="margin-bottom:6px"><div class="num p">4</div><div><h2>Approve, then print the final sheet</h2><p>Nothing goes to a pantry or the warehouse floor until you say so.</p></div></div>
+        <div class="how">
+          <div><i>1</i><span>Open <b>the approval sheet</b> (<code>triage.csv</code>) in Excel.</span></div>
+          <div><i>2</i><span>For each pallet you're sending, type the pantry ID in <code>approved_partner</code> (e.g. <code>P-044</code>), and their reply in <code>response</code>. Save as CSV.</span></div>
+          <div><i>3</i><span>Press the button. You get the approved pull sheet for the warehouse and a list of actions to copy into Primarius by hand.</span></div>
+        </div>
+      </div>
+      <div class="abox">
+        <button class="btn light" style="margin-bottom:10px" onclick="openWhat({id:R.id,file:'triage.csv'})">📊 Open the approval sheet in Excel</button>
+        <button class="btn abtn" id="abtn" onclick="approve()">🖨️ Build the approved pull sheet</button>
+        <div class="ares" id="ares"></div>
+      </div>
+    </div>
+
+    <details class="log"><summary>Run log (what the tool printed)</summary><pre id="log"></pre></details>
+  </section>
+
+  <section class="hist">
+    <h2>🕘 Recent runs <button class="btn light" onclick="openWhat({what:'results'})">↗ Open all results</button></h2>
+    <div class="hrow" id="hist"></div>
+  </section>
+
+  <section class="guard">
+    <div class="card g1"><div class="ico">👤</div><b>People decide</b><span>Staff approve every match and make every food-safety call. Inspect pallets are never offered.</span></div>
+    <div class="card g1"><div class="ico">🔒</div><b>Changes nothing</b><span>Reads the exports and writes files. Nothing is written into Primarius or sent to anyone.</span></div>
+    <div class="card g1"><div class="ico">🔍</div><b>No black box</b><span>Simple rules, and a plain reason next to every suggestion.</span></div>
+    <div class="card g1"><div class="ico">✅</div><b>Nothing dropped</b><span>Every urgent pallet is matched, covered, or flagged. If the counts don't add up, the run stops.</span></div>
+  </section>
+
+  <footer><b>FEFO · First Expiry, First Out</b> · Built with Claude Code at the Houston Claude Code Impact Lab · Sample data is invented</footer>
+</main>
+<div class="toasts" id="toasts"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (n) => Number(n || 0).toLocaleString();
+let S = {}, R = null, prevStates = {}, asofTouched = false;
+
+/* ---------- clock + greeting ---------- */
+function tick() {
+  const n = new Date();
+  $("clock").textContent = n.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  $("today").textContent = n.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" });
+  const h = n.getHours();
+  $("hello").textContent = h < 12 ? "Good morning." : h < 17 ? "Good afternoon." : "Good evening.";
+}
+tick(); setInterval(tick, 15000);
+
+/* ---------- toasts ---------- */
+function toast(msg, icon = "✓") {
+  const t = document.createElement("div");
+  t.className = "toast"; t.innerHTML = `<span>${icon}</span>${esc(msg)}`;
+  $("toasts").appendChild(t);
+  setTimeout(() => { t.classList.add("out2"); setTimeout(() => t.remove(), 300); }, 2600);
+}
+async function copyText(s, msg) {
+  try { await navigator.clipboard.writeText(s); toast(msg); } catch { toast("Couldn't copy. Select the path and copy it by hand.", "!"); }
+}
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || `Error ${r.status}`);
+  return j;
+}
+async function openWhat(b) {
+  try { await api("/api/open", b); toast(b.file ? "Opening on this computer…" : "Opening the folder…", "↗"); }
+  catch (e) { toast(e.message, "!"); }
+}
+
+/* ---------- count-up ---------- */
+function countUp(el, to, suffix = "", dur = 1100) {
+  const t0 = performance.now();
+  const step = (t) => {
+    const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    el.innerHTML = fmt(Math.round(to * e)) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* ---------- status / input folder ---------- */
+async function refresh(first) {
+  try { S = await api("/api/status"); } catch { return; }
+  $("inboxPath").textContent = S.inbox;
+  const req = S.files.filter((f) => f.required), ok = req.filter((f) => f.state === "ready").length;
+  const C = 2 * Math.PI * 62;
+  $("ringArc").setAttribute("stroke-dasharray", `${(ok / req.length) * C} ${C}`);
+  $("ringNum").textContent = `${ok}/${req.length}`;
+  const probs = S.files.filter((f) => f.state === "problem" && f.required);
+  if (ok === req.length) { $("readyTitle").textContent = "Ready to run"; $("readyText").textContent = `All ${req.length} required exports are in the input folder${S.sample ? " (sample data)" : ""}.`; }
+  else if (probs.length) { $("readyTitle").textContent = "A file needs a look"; $("readyText").textContent = `${probs[0].label}: ${probs[0].problem}`; }
+  else { const miss = req.length - ok; $("readyTitle").textContent = `Waiting for ${miss} file${miss > 1 ? "s" : ""}`; $("readyText").textContent = "Save the morning exports into the input folder below. This updates by itself."; }
+  const last = S.runs[0];
+  $("lastRun").innerHTML = last ? `Last run: <b>${esc(last.created)}</b> · ${last.ok ? `${last.urgent} urgent, ${last.matched} matched` : "stopped with a message"}` : "No runs yet today.";
+
+  $("files").innerHTML = S.files.map((f) => {
+    const flash = prevStates[f.name] && prevStates[f.name] !== f.state && f.state === "ready" ? " flash" : "";
+    const pill = f.state === "ready" ? `<span class="pill ok">✓ ${fmt(f.rows)} rows</span>`
+      : f.state === "problem" ? `<span class="pill warn">⚠ Needs a look</span>`
+      : f.required ? `<span class="pill miss">✕ Missing</span>` : `<span class="pill opt">Optional · skipped</span>`;
+    const fieldNote = (f.name === "field_pickups.csv" || f.name === "first_call.csv") && f.state === "missing" && S.field_from_sample ? `<div class="meta">using the sample in field/</div>` : "";
+    return `<div class="file ${f.state}${f.required ? " required" : ""}${flash}">
+      <div class="ib">${f.icon}</div>
+      <div><div class="t">${esc(f.label)}${f.required ? '<span class="req">Required</span>' : ""}</div><div class="n">${esc(f.name)}</div><div class="d">${esc(f.desc)}</div></div>
+      <div style="text-align:right">${pill}${f.modified ? `<div class="meta">saved ${esc(f.modified)}</div>` : ""}${fieldNote}</div>
+      ${f.problem ? `<div class="prob">⚠ ${esc(f.problem)}</div>` : ""}</div>`;
+  }).join("");
+  S.files.forEach((f) => (prevStates[f.name] = f.state));
+
+  if (!asofTouched) {
+    $("asof").value = S.sample ? S.sample_as_of : S.today;
+    $("asofHint").innerHTML = S.sample ? `Sample data is from <b>Fri Dec 11, 2026</b>` : "The date the exports were pulled";
+  }
+  const can = ok === req.length;
+  if (!busy) { $("go").disabled = !can; $("goSub").textContent = can ? "Results go to a new dated folder" : probs.length ? "Fix the file marked ⚠ above first" : "Waiting for the required files"; }
+  renderHist();
+  const good = (S.runs || []).find((x) => x.ok);
+  if (first && good && !R) loadRun(good.id, false);
+}
+$("asof").addEventListener("change", () => (asofTouched = true));
+
+async function loadSample() {
+  try {
+    const j = await api("/api/load-sample", {});
+    toast(j.copied.length ? `Copied ${j.copied.length} sample file${j.copied.length > 1 ? "s" : ""} into the input folder` : "The input folder already has every file", "✨");
+    asofTouched = false; refresh();
+  } catch (e) { toast(e.message, "!"); }
+}
+
+/* ---------- run ---------- */
+let busy = false;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function runTriage() {
+  if (busy) return; busy = true;
+  $("errorBox").innerHTML = "";
+  const go = $("go"); go.disabled = true;
+  $("goInner").innerHTML = `<span style="display:flex;align-items:center;gap:12px"><span class="spin"></span>Running…</span>`; $("goArrow").style.display = "none";
+  const st = [...document.querySelectorAll(".stage")]; st.forEach((s) => s.classList.remove("on", "busy"));
+  const req = api("/api/run", { as_of: $("asof").value, reply_by: $("reply").value });
+  for (let i = 0; i < st.length; i++) { st[i].classList.add("busy"); await sleep(380); st[i].classList.remove("busy"); st[i].classList.add("on"); }
+  let res;
+  try { res = await req; } catch (e) { res = { ok: false, error: e.message }; }
+  busy = false;
+  $("goInner").innerHTML = `<span>Run again<small id="goSub">Results go to a new dated folder</small></span>`; $("goArrow").style.display = "";
+  go.disabled = false;
+  if (!res.ok) { st.forEach((s) => s.classList.remove("on")); showError(res); refresh(); return; }
+  toast("Done. Every pallet is accounted for.", "✅");
+  showRun(res, true);
+  refresh();
+}
+
+function showError(res) {
+  $("results").classList.remove("on");
+  const msg = (res.error || "Something went wrong.").replace(/^STOPPED:\s*/, "");
+  $("errorBox").innerHTML = `<div class="err reveal"><div class="x">!</div><div><h2>The run stopped before writing anything</h2>
+    <pre>${esc(msg)}</pre><p>Fix the file in the input folder (its status above shows what's wrong), then press <b>Run</b> again. Nothing was changed or sent.</p></div></div>`;
+  $("errorBox").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+async function loadRun(id, scroll) {
+  try { const r = await api(`/api/run/${encodeURIComponent(id)}`); r.ok ? showRun(r, scroll) : showError(r); } catch (e) { toast(e.message, "!"); }
+}
+
+/* ---------- results ---------- */
+const OUTS = [
+  { f: "demo.html", t: "Morning page", d: "Every pallet, its top 3 pantries and why", ic: "🌅", bg: "#e8f1fd", primary: true, open: true },
+  { f: "warehouse_pull.html", t: "Warehouse pull sheet", d: "One page, landscape · print for the floor", ic: "🖨️", bg: "#fff1e8", open: true, print: true },
+  { f: "triage.csv", t: "Approval sheet", d: "Fill approved_partner here", ic: "📊", bg: "#e7f7ea", excel: true },
+  { f: "offers", t: "Offer drafts", d: "One message per pallet, YES / NO reply", ic: "✉️", bg: "#f0edff", folder: true, count: "offers" },
+  { f: "store_direct_today.html", t: "Store-direct sheet", d: "Store → pantry pickups · print", ic: "🏪", bg: "#fff6df", open: true, print: true },
+  { f: "store_offers", t: "Store offer drafts", d: "Messages for store pickups", ic: "📨", bg: "#f0edff", folder: true, count: "store_offers" },
+  { f: "no_match.csv", t: "No-match list", d: "Next move for anything unplaced", ic: "🧭", bg: "#fdecec", excel: true },
+  { f: "inspect.csv", t: "Inspect list", d: "At or past date · a person checks", ic: "🔎", bg: "#fdecec", excel: true },
+  { f: "field_pickups.csv", t: "In-field shares", d: "Partner-reported loads, split up", ic: "📞", bg: "#e8f1fd", excel: true },
+  { f: "warehouse_pull_APPROVED.html", t: "APPROVED pull sheet", d: "Only what staff approved · print", ic: "✅", bg: "#e7f7ea", open: true, print: true },
+  { f: "approved_actions.csv", t: "Approved actions", d: "Copy into Primarius by hand", ic: "📝", bg: "#e7f7ea", excel: true },
+];
+
+function showRun(r, scroll) {
+  R = r;
+  $("errorBox").innerHTML = "";
+  const res = $("results"); res.classList.remove("on"); void res.offsetWidth; res.classList.add("on");
+  const d = r.as_of ? new Date(r.as_of + "T12:00:00") : null;
+  $("rTitle").textContent = d ? `Morning of ${d.toLocaleDateString([], { weekday: "long", month: "short", day: "numeric" })}` : "Triage results";
+  $("rWhen").textContent = `Run ${r.created || ""} · replies by ${r.reply_by || ""}`;
+  $("rSample").style.display = r.sample ? "" : "none";
+  $("rFolder").textContent = r.folder;
+  $("rOpenMain").href = `/results/${encodeURIComponent(r.id)}/demo.html`;
+  $("log").innerHTML = esc(r.log + (r.approved && r.approved.log ? "\n\n" + r.approved.log : "")).replace(/(.*\bOK\b.*)/g, '<span class="okl">$1</span>');
+
+  const w = r.warehouse || {};
+  const segs = [
+    { k: "matched", l: "Matched to a pantry", c: "#0a9f22" },
+    { k: "covered", l: "Already on open orders", c: "#257de0" },
+    { k: "no_match", l: "No match · next move given", c: "#e19a00" },
+    { k: "inspect", l: "Inspect · at or past date", c: "#dc3c3d" },
+  ];
+  const total = w.urgent || 0, Rr = 80, C = 2 * Math.PI * Rr, gap = total ? 3 : 0;
+  let off = 0, svg = `<circle cx="100" cy="100" r="${Rr}" fill="none" stroke="#edf1f7" stroke-width="20"/>`;
+  segs.forEach((s) => {
+    const v = w[s.k] || 0; if (!v) return;
+    const len = Math.max(0, (v / total) * C - gap);
+    svg += `<circle class="seg" cx="100" cy="100" r="${Rr}" fill="none" stroke="${s.c}" stroke-width="20" stroke-dasharray="0 ${C}" stroke-dashoffset="${-off}" data-len="${len}" data-c="${C}"><title>${s.l}: ${v}</title></circle>`;
+    off += (v / total) * C;
+  });
+  $("donut").innerHTML = svg;
+  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll("#donut .seg").forEach((c) => c.setAttribute("stroke-dasharray", `${c.dataset.len} ${c.dataset.c}`))));
+  countUp($("dNum"), total);
+  $("legend").innerHTML = segs.map((s) => `<div class="lg"><i style="background:${s.c}"></i><span>${s.l}</span><b>${w[s.k] || 0}</b></div>`).join("");
+  const sum = (w.matched || 0) + (w.covered || 0) + (w.no_match || 0) + (w.inspect || 0);
+  const okRecon = sum === total && w.recon;
+  $("eq").className = "eq" + (okRecon ? "" : " bad");
+  $("eqText").textContent = okRecon ? `${w.matched} + ${w.covered} + ${w.no_match} + ${w.inspect} = ${total}. Nothing silently dropped.` : "Counts don't add up. Check the run log.";
+
+  const k = [];
+  k.push({ hl: true, ic: "⚖️", v: w.lbs_matched || 0, sfx: "<small>lbs</small>", l: `matched to pantries today, across ${w.matched || 0} pallets` });
+  k.push({ ic: "⏱️", bg: "#fff1e8", v: w.same_day || 0, l: "pallets must go today or tomorrow (same-day)" });
+  k.push({ ic: "✉️", bg: "#f0edff", v: (r.offers || 0) + (r.store_offers || 0), l: "offer drafts written, ready for your OK" });
+  if (r.store) k.push({ ic: "🏪", bg: "#fff6df", v: r.store.lbs, sfx: "<small>lbs</small>", l: `could go store → pantry directly (${r.store.matched} stores)` });
+  if (r.field) k.push({ ic: "📞", bg: "#e8f1fd", v: r.field.lbs, sfx: "<small>lbs</small>", l: `reported by partners in the field (${r.field.loads} loads)` });
+  k.push({ ic: "📅", bg: "#fdecec", v: w.date_trap || 0, l: "date-trap flags: sorted boxes keep old dates" });
+  $("kpis").innerHTML = k.slice(0, 6).map((x, i) => `<div class="card kpi ${x.hl ? "hl" : ""}" style="animation:rise .6s cubic-bezier(.2,.8,.2,1) ${0.08 * i}s both"><div class="ico" style="${x.bg ? `background:${x.bg}` : ""}">${x.ic}</div><b data-v="${x.v}" data-s="${esc(x.sfx || "")}">0</b><span>${esc(x.l)}</span></div>`).join("");
+  document.querySelectorAll("#kpis b").forEach((b) => countUp(b, +b.dataset.v, b.dataset.s ? " " + b.dataset.s : ""));
+
+  const title = (s) => s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+  $("top").innerHTML = (w.top || []).map((t, i) => {
+    const dl = +t.days, dc = dl <= 1 ? "" : dl === 2 ? "d2" : "d3";
+    const to = t.status === "Matched" ? `<span class="to">${esc(t.partner)}</span>` : t.status === "Covered by orders" ? `<span class="to cov">On orders</span>` : `<span class="to nm">Next move</span>`;
+    return `<tr style="animation-delay:${0.06 * i}s"><td class="id">${esc(t.id)}</td><td class="it">${esc(title(t.item))}<small>${esc(t.storage)} · ${esc(t.loc)}</small></td><td><span class="days ${dc}">${dl} day${dl === 1 ? "" : "s"}</span></td><td class="r">${fmt(t.lbs)}</td><td>${to}</td></tr>`;
+  }).join("") || `<tr><td colspan="5" class="empty">No urgent pallets this morning.</td></tr>`;
+
+  const have = new Set(r.files);
+  $("outs").innerHTML = OUTS.filter((o) => have.has(o.f)).map((o, i) => {
+    const url = `/results/${encodeURIComponent(r.id)}/${o.f}`;
+    const n = o.count ? ` · ${r[o.count]} files` : "";
+    const acts = [];
+    if (o.open) acts.push(`<a class="btn ${o.primary ? "dark" : "light"}" href="${url}" target="_blank">${o.print ? "Open & print" : "Open"} ↗</a>`);
+    if (o.excel) acts.push(`<button class="btn light" onclick="openWhat({id:R.id,file:'${o.f}'})">Open in Excel</button>`);
+    if (o.folder) acts.push(`<button class="btn light" onclick="openWhat({id:R.id,file:'${o.f}'})">Open folder</button>`);
+    return `<div class="out ${o.primary ? "primary" : ""}" style="animation-delay:${0.05 * i}s"><div class="ib" style="background:${o.bg}">${o.ic}</div><div><div class="t">${o.t}</div><div class="d">${o.d}${n}</div></div><div class="acts">${acts.join("")}</div></div>`;
+  }).join("");
+
+  renderApproved(r);
+  renderHist();
+  if (scroll) setTimeout(() => $("results").scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+}
+
+function renderApproved(r) {
+  const a = r.approved;
+  if (!a) { $("ares").innerHTML = ""; return; }
+  const url = `/results/${encodeURIComponent(r.id)}/warehouse_pull_APPROVED.html`;
+  $("ares").innerHTML = a.rows
+    ? `<div class="okbox">✓ ${a.rows} approved action${a.rows > 1 ? "s" : ""} ready.</div><div class="acts"><a class="btn dark" href="${url}" target="_blank">Open & print the APPROVED sheet ↗</a><button class="btn light" onclick="openWhat({id:R.id,file:'approved_actions.csv'})">Approved actions in Excel</button></div>`
+    : `<div class="warnbox"><b>Nothing approved yet.</b> Fill in <code>approved_partner</code> in the approval sheet, save it, then press the button again.</div>`;
+}
+
+async function approve() {
+  if (!R) return;
+  const b = $("abtn"); b.disabled = true; b.innerHTML = `<span class="spin" style="border-color:rgba(255,255,255,.35);border-top-color:#fff"></span> Building…`;
+  try { const r = await api("/api/approve", { id: R.id }); showRunKeep(r); toast(r.approved && r.approved.rows ? "Approved pull sheet is ready" : "No approvals found yet", r.approved && r.approved.rows ? "🖨️" : "!"); }
+  catch (e) { toast(e.message, "!"); }
+  b.disabled = false; b.innerHTML = "🖨️ Build the approved pull sheet";
+}
+function showRunKeep(r) {
+  R = r; renderApproved(r);
+  const have = new Set(r.files);
+  if (have.has("warehouse_pull_APPROVED.html")) showRun(r, false), $("ares").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+/* ---------- history ---------- */
+function renderHist() {
+  const runs = S.runs || [];
+  $("hist").innerHTML = runs.length ? runs.map((h) => {
+    const d = h.as_of ? new Date(h.as_of + "T12:00:00").toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" }) : h.id;
+    return `<button class="card hc ${R && R.id === h.id ? "cur" : ""}" onclick="loadRun('${esc(h.id)}', true)"><div class="d1">Morning of ${esc(d)}</div><div class="d2">Run ${esc(h.created || "")}</div>
+      <div class="b">${h.ok ? `<span class="mini">${h.urgent} urgent</span><span class="mini g">${h.matched} matched</span>` : `<span class="mini r">Stopped</span>`}${h.approved ? '<span class="mini p">Approved</span>' : ""}${h.sample ? '<span class="mini s">Sample</span>' : ""}</div></button>`;
+  }).join("") : `<div class="empty">Runs will appear here. Each one is kept in its own dated folder.</div>`;
+}
+
+refresh(true);
+setInterval(refresh, 2500);
+</script>
+</body>
+</html>

@@ -14,7 +14,10 @@ No dependencies, no build, no API key; plain Python 3.9+ standard library.
 python3 triage.py                                  # default --as-of 2026-12-11, reads data/, writes out/
 python3 triage.py --as-of 2026-12-11 --data DIR --out DIR --reply-by "11:00 AM"
 python3 triage.py --print-approved out/triage.csv  # pull sheet from rows staff filled in approved_partner
+python3 app.py                                     # local web page (127.0.0.1:8765): inbox/ in, results/<date>_<time>/ out
 ```
+
+`app.py` + `app_page.html` are a front end only: they run `triage.py` as a subprocess (`--data inbox --out results/<id> --field inbox-or-field/`) and summarize from the output CSVs and the console's reconciliation lines. If you change `triage.py`'s CSV columns, status names, or the `reconciliation:` console lines, update `summarize()` in `app.py`. `inbox/*.csv` and `results/` are gitignored.
 
 There is no test suite. Verify changes by rerunning and checking:
 - the console reconciliation line (`matched + covered + no-match + inspect == urgent`). The run calls `sys.exit` before writing outputs if it fails;

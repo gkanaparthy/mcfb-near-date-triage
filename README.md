@@ -43,6 +43,19 @@ Nothing is sent and nothing is written to Primarius. Staff approve every match.
 
 You need Python 3.9 or later. Nothing to install, no API key, no internet.
 
+### The easy way: the morning page (no terminal)
+
+Double-click **`Start FEFO.command`** (Mac) or **`Start FEFO.bat`** (Windows), or run `python3 app.py`. A page opens in the browser:
+
+1. **Save the morning exports** into the `inbox/` folder (the page shows the full path, with Copy and Open folder buttons). Each file lights up green as it lands, and the page checks its columns right away. For a demo, press **Load sample exports**.
+2. **Run the morning triage**: pick the date and reply-by time, press the button.
+3. **Review**: the page shows the reconciliation donut (48 = 32 + 1 + 0 + 15), what spoils first, and every output file. Results go to a new dated folder, `results/<date>_<time>/`, shown on the page.
+4. **Approve and print**: open the approval sheet in Excel, fill in `approved_partner`, save, and press **Build the approved pull sheet**.
+
+The page runs `triage.py` unchanged, so the rules, counts and error messages are the same as on the command line. It listens on this computer only (127.0.0.1) and refuses requests from other websites. Exports in `inbox/` and everything in `results/` stay on the computer and are never committed.
+
+### The command line
+
 1. `git clone <this repo> && cd <repo>`
 2. `python3 triage.py --as-of 2026-12-11`
 3. Open `out/demo.html` to see input and output side by side, and `out/warehouse_pull.html` for the printout.
@@ -173,7 +186,7 @@ Text the Twilio number a pickup from your phone. Every reply comes back to the s
 
 ## What the food bank would need to use this
 
-- **Python 3 on the Coordinator's PC**, installed once by IT. Or the Coordinator, who already has Claude, gives it the exports and asks it to run `triage.py`.
+- **Python 3 on the Coordinator's PC**, installed once by IT. After that, the Coordinator double-clicks `Start FEFO` and never sees a terminal. Or the Coordinator, who already has Claude, gives it the exports and asks it to run `triage.py`.
 - **Every morning, from Primarius:** an inventory-on-hand export with the same columns as `p1_inventory_on_hand.csv`. A real best-by/use-by date field would make it much stronger.
 - **From Airtable:** the partner list and distribution calendar exports, refreshed weekly.
 - **Today's delivery sheet** as a CSV, from Transportation.
