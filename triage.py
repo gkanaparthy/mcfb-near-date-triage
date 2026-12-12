@@ -19,6 +19,7 @@ import argparse
 import csv
 import html
 import os
+import re
 import sys
 from collections import Counter, defaultdict
 from datetime import date, timedelta
@@ -496,34 +497,24 @@ def store_sheet_html(store_results, as_of):
                  else ("Same partner as now" if load["collector"] == c["partner_id"]
                        else f"Tell {load['collector']} after confirm"))
         rows.append(
-            f"<tr><td><b>{esc(load['store_id'])}</b></td><td>{esc(load['store_type'])}</td>"
+            f"<tr><td class=id>{esc(load['store_id'])}</td><td>{esc(load['store_type'])}</td>"
             f"<td>{esc(load['town'])} {esc(load['store_zip'])}</td><td class=r>{load['lbs_free']:,}</td>"
             f"<td>{'cooler' if load['storage'] == 'Refrigerated' else 'dry'}{'+freezer' if load['needs_freezer'] else ''}</td>"
             f"<td><b>{esc(c['partner_id'])}</b></td>"
             f"<td class=s>{', '.join(esc(x['partner_id']) for x in top[1:]) or '-'}</td>"
             f"<td>{esc(fmt_day(d(dist['date']), as_of))} {fmt_time(dist['start_time'])}</td>"
-            f"<td>{esc(truck)}</td><td class=box></td><td class=box></td><td class=box></td><td class=box></td><td class=box></td></tr>")
+            f"<td class=s>{esc(truck)}</td><td class=box></td><td class=wr></td><td class=box></td><td class=box></td><td class=wr></td></tr>")
     total = sum(l["lbs_free"] for l, t in store_results if t)
-    return f"""<!doctype html><html><head><meta charset="utf-8"><title>Store-direct today</title>
-<style>
-@page {{ size: letter landscape; margin: 0.3in; }}
-body {{ font: 11px/1.3 Arial, Helvetica, sans-serif; color: #000; margin: 16px; }}
-@media print {{ body {{ margin: 0; font-size: 9.5px; line-height: 1.15; }} th, td {{ padding: 2px 4px !important; }} h1 {{ font-size: 15px; }} }}
-h1 {{ font-size: 18px; margin: 0; }} .meta {{ margin: 2px 0 8px; }} .s {{ color: #444; }}
-.banner {{ border: 2px solid #000; padding: 4px 8px; font-weight: bold; margin-bottom: 8px; display: inline-block; }}
-table {{ border-collapse: collapse; width: 100%; }}
-th, td {{ border: 1px solid #000; padding: 4px 5px; text-align: left; vertical-align: top; }}
-th {{ background: #ddd; }} td.r {{ text-align: right; }} td.box {{ width: 40px; }}
-td:not(.box) {{ white-space: nowrap; }}
-</style></head><body>
-<h1>Store-direct today: DRAFT</h1>
-<div class="meta">As of {as_of:%a %b} {as_of.day}, {as_of.year} · {len(rows)} stores · ~{total:,} lbs (estimated from the same weekday last week) · Food goes store → partner and skips the dock. MCFB still gets the poundage credit.</div>
-<div class="banner">DRAFT: proposed partners only. Confirm each YES and a pickup time, tell the store who is coming, and only then drop the truck stop.<br>
-NO-SHOW CHECK: no pickup time by 12:00 noon, or a pickup time passes without "Picked up" ticked → call the partner; no answer → send the MCFB truck.</div>
-<table><thead><tr><th>Store</th><th>Type</th><th>Town / ZIP</th><th>~Lbs</th><th>Needs</th><th>Proposed partner</th><th>Backups</th><th>Hands out</th>
-<th>Truck / current collector</th><th>Partner YES</th><th>Pickup time</th><th>Store told</th><th>Picked up ✓</th><th>Lbs reported</th></tr></thead>
-<tbody>{''.join(rows)}</tbody></table>
-</body></html>"""
+    table = ("<table><thead><tr><th>Store</th><th>Type</th><th>Town / ZIP</th><th>~Lbs</th><th>Needs</th><th>Partner</th>"
+             "<th>Backups</th><th>Hands out</th><th>Truck / current collector</th><th>YES</th><th>Pickup time</th>"
+             f"<th>Store told</th><th>Picked up</th><th>Lbs reported</th></tr></thead><tbody>{''.join(rows)}</tbody></table>")
+    return print_shell(
+        "Store-direct today: DRAFT", f"<b>{as_of:%a %b} {as_of.day}, {as_of.year}</b>",
+        [f"{len(rows)} stores", f"~{total:,} lbs (estimated from the same weekday last week)", "Store → partner, skips the dock",
+         "MCFB keeps the poundage credit"],
+        "DRAFT: proposed partners only. Confirm each YES and a pickup time, tell the store who is coming, then drop the truck stop.<br>"
+        "NO-SHOW CHECK: no pickup time by 12:00 noon, or a pickup time passes without pickup → call the partner; no answer → send the MCFB truck.",
+        table, "Write the pounds each partner reports in the last column, so MCFB gets credit for the food.")
 
 
 # ---------------------------------------------------------------- step 4: outputs
@@ -734,39 +725,145 @@ TRIAGE_COLUMNS = [
 ]
 
 
+# ---------------------------------------------------------------- page design (screen)
+
+UI_CSS = """
+:root { --blue:#257de0; --ink:#16181d; --mute:#5b6270; --line:#e4e6ea; --bg:#f6f7f9; --orange:#f47230;
+  --green:#0a9f22; --amber:#b07800; --red:#c83232; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+a { color:var(--blue); text-decoration:none; }
+.topbar { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+.topbar .in { max-width:1180px; margin:0 auto; padding:12px 28px; display:flex; align-items:center; gap:22px; }
+.logo { font-weight:900; font-size:22px; letter-spacing:-.03em; color:var(--blue); } .logo span { color:var(--orange); }
+.logo small { font-size:12px; font-weight:600; color:var(--mute); letter-spacing:0; margin-left:8px; }
+.tabs { display:flex; gap:6px; margin-left:auto; } .tabs a { padding:7px 14px; border-radius:99px; font-weight:600; font-size:14px; color:var(--mute); }
+.tabs a:hover { background:#eef4fd; color:var(--blue); }
+main { max-width:1180px; margin:0 auto; padding:26px 28px 60px; }
+.hero h1 { font-size:30px; letter-spacing:-.02em; margin:0 0 4px; }
+.sub { color:var(--mute); font-size:14px; }
+section { margin-top:34px; scroll-margin-top:70px; }
+section > h1, section > h2 { font-size:24px; letter-spacing:-.01em; margin:0 0 4px !important; }
+.m { color:var(--mute); font-size:13px; }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:18px 0 14px; }
+.k { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px; color:var(--mute); font-size:13.5px; box-shadow:0 2px 10px rgba(20,30,50,.04); }
+.k b { display:block; font-size:28px; color:var(--ink); letter-spacing:-.02em; line-height:1.15; }
+.k.eq, .eq { grid-column:1/-1; background:#eefaf0; border:1.5px solid #9fdcaa; color:#0a5c18; font-weight:700; font-size:15px; padding:12px 16px; border-radius:14px; }
+.filters { display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 4px; }
+.filters button { font:600 13.5px inherit; font-family:inherit; padding:7px 14px; border-radius:99px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
+.filters button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+table { border-collapse:separate; border-spacing:0 10px; width:100%; }
+th { text-align:left; font-size:11.5px; color:var(--mute); text-transform:uppercase; letter-spacing:.08em; padding:6px 14px 0; }
+td { background:#fff; vertical-align:top; padding:14px 16px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+td:first-child { width:31%; border-left:1px solid var(--line); border-radius:14px 0 0 14px; background:#fbfbfc; }
+td:last-child { border-right:1px solid var(--line); border-radius:0 14px 14px 0; }
+td.arrow { width:26px; color:#b3b8c2; font-size:18px; text-align:center; padding:14px 0; background:#fff; }
+tr.grp td { background:none; border:none; padding:18px 4px 0; font-size:13px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); }
+.b { display:inline-block; font-weight:700; font-size:12.5px; padding:3px 10px; border-radius:99px; border:1px solid; }
+.ok { background:#e9f8ec; border-color:#9fdcaa; color:#0a6b1a; } .warn { background:#fff6dc; border-color:#f3cd6b; color:#7a5500; }
+.crit { background:#fdecec; border-color:#f0b4b4; color:#9b1c1c; }
+.picks { display:flex; flex-direction:column; gap:8px; margin:10px 0 6px; padding:0; list-style:none; }
+.pick { display:grid; grid-template-columns:30px 1fr; gap:2px 10px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+.pick:first-child { border-color:#9cc3f2; background:#f6faff; }
+.pick .rk { grid-row:span 2; width:26px; height:26px; border-radius:50%; background:var(--blue); color:#fff; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; }
+.pick:not(:first-child) .rk { background:#c9d3e0; }
+.pick .who { font-weight:800; font-size:15px; } .pick .who .sc { font-size:12px; font-weight:700; color:var(--mute); background:#f0f2f5; border-radius:99px; padding:1px 8px; margin-left:6px; }
+.chips { display:flex; flex-wrap:wrap; gap:5px; }
+.chip { font-size:12.5px; padding:3px 9px; border-radius:99px; background:#f0f2f5; color:#3b4250; }
+.chip.g { background:#e9f8ec; color:#0a6b1a; } .chip.a { background:#fff3d6; color:#7a5500; }
+.f { margin-top:8px; font-size:12.5px; color:#7a5500; background:#fffaf0; border:1px solid #f6e3b4; border-radius:10px; padding:7px 10px; }
+.src b { font-size:15px; } .src .lbl { font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#9aa1ad; margin-bottom:4px; }
+ol { margin:8px 0; padding-left:20px; }
+footer { margin-top:30px; color:var(--mute); font-size:12.5px; }
+"""
+
+GOOD_CHIP = ("Distributes today", "Distributes tomorrow", "has cooler", "has freezer", "dry space", "picks up at dock",
+             "truck already", "same-day: yes", "First-call", "distributes", "same ZIP", "same town", "already collects",
+             "collects at store", "collects from")
+WARN_CHIP = ("large for this site", "already offered", "call first", "unknown", "needs a delivery stop", "cooler holds only")
+
+
+def reason_chips(reason):
+    parts = [x.strip().rstrip(".") for x in re.split(r",\s*(?![^()]*\))", reason) if x.strip()]
+    out = []
+    for x in parts:
+        cls = "a" if any(w in x for w in WARN_CHIP) else ("g" if any(w in x for w in GOOD_CHIP) else "")
+        out.append(f"<span class='chip {cls}'>{html.escape(x)}</span>")
+    return "<div class=chips>" + "".join(out) + "</div>"
+
+
+def picks_html(choices):
+    """Top-3 partner suggestions as cards: rank, partner ID, score, reason chips."""
+    if not choices:
+        return ""
+    return "<ul class=picks>" + "".join(
+        f"<li class=pick><div class=rk>{i}</div><div class=who>{html.escape(c['partner_id'])}"
+        f"<span class=sc>score {c['score']}</span></div>{reason_chips(c['reason'])}</li>"
+        for i, c in enumerate(choices, 1)) + "</ul>"
+
+
+def page_shell(title, body, tabs=()):
+    nav = "".join(f"<a href='#{a}'>{html.escape(t)}</a>" for a, t in tabs)
+    return (f"<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
+            f"<title>{html.escape(title)}</title><style>{UI_CSS}</style></head><body>"
+            f"<div class=topbar><div class=in><div class=logo>FE<span>FO</span><small>First Expiry, First Out</small></div>"
+            f"<nav class=tabs>{nav}</nav></div></div><main>{body}</main></body></html>")
+
+
+# ---------------------------------------------------------------- printouts
+
+PRINT_CSS = """
+@page { size: letter landscape; margin: 0.3in; }
+* { box-sizing: border-box; }
+body { font: 11px/1.3 "Helvetica Neue", Arial, sans-serif; color: #000; margin: 16px; }
+.head { display: flex; align-items: flex-end; justify-content: space-between; border-bottom: 2.5px solid #000; padding-bottom: 6px; margin-bottom: 6px; }
+.head .brand { font-weight: 900; font-size: 13px; letter-spacing: .04em; }
+.head h1 { font-size: 19px; margin: 1px 0 0; letter-spacing: -.01em; }
+.head .when { text-align: right; font-size: 11px; } .head .when b { font-size: 13px; }
+.meta { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+.meta span { border: 1px solid #000; border-radius: 99px; padding: 1px 8px; font-size: 10.5px; }
+.banner { border: 2px solid #000; border-left-width: 7px; padding: 4px 9px; font-weight: bold; margin: 6px 0 8px; }
+table { border-collapse: collapse; width: 100%; }
+th { background: #000; color: #fff; font-size: 10px; text-transform: uppercase; letter-spacing: .05em; text-align: left; padding: 4px 5px; }
+td { border-bottom: 1px solid #999; padding: 4px 5px; text-align: left; vertical-align: middle; }
+tbody tr:nth-child(even) td { background: #f1f1f1; }
+td.r { text-align: right; font-variant-numeric: tabular-nums; } td.n { text-align: center; font-weight: bold; }
+td.id { font-family: Menlo, Consolas, monospace; font-weight: bold; }
+td.wr { width: 64px; border-left: 1px dotted #999; }
+td.box { width: 46px; text-align: center; } td.box::before { content: ""; display: inline-block; width: 12px; height: 12px; border: 1.5px solid #000; }
+td.s { color: #333; }
+td:not(.box) { white-space: nowrap; }
+.foot { display: flex; justify-content: space-between; gap: 20px; margin-top: 8px; font-size: 10.5px; }
+.sign { white-space: nowrap; } .sign i { display: inline-block; width: 130px; border-bottom: 1px solid #000; margin-left: 4px; }
+@media print { body { margin: 0; font-size: 9px; line-height: 1.1; } th, td { padding: 1.5px 4px !important; } td.box::before { width: 9px; height: 9px; } .head h1 { font-size: 15px; } .meta, .banner { margin: 3px 0; } }
+"""
+
+
+def print_shell(title, when, meta, banner, table, foot):
+    chips = "".join(f"<span>{html.escape(m)}</span>" for m in meta)
+    return (f"<!doctype html><html><head><meta charset='utf-8'><title>{html.escape(title)}</title><style>{PRINT_CSS}</style></head><body>"
+            f"<div class=head><div><div class=brand>FEFO · MONTGOMERY COUNTY FOOD BANK</div><h1>{html.escape(title)}</h1></div>"
+            f"<div class=when>{when}</div></div><div class=meta>{chips}</div><div class=banner>{banner}</div>{table}"
+            f"<div class=foot><div>{foot}</div><div class=sign>Checked by <i></i> &nbsp; Time <i style='width:60px'></i></div></div></body></html>")
+
+
 def pull_sheet_html(rows, title, banner, as_of_label):
     def zone(loc):
         return {"C": 1, "F": 2}.get(loc[:1], 3) if not loc.startswith("DOCK") else 0
     rows = sorted(rows, key=lambda r: (GROUP_ORDER.get(r["group"], 9), r.get("move_sort", ""),
                                        zone(r["location"]), r["location"]))
     body = "".join(
-        f"<tr><td class=n>{i}</td><td><b>{html.escape(r['pallet_id'])}</b></td><td>{html.escape(r['location'])}</td>"
+        f"<tr><td class=n>{i}</td><td class=id>{html.escape(r['pallet_id'])}</td><td><b>{html.escape(r['location'])}</b></td>"
         f"<td>{html.escape(r['item_description'])}</td><td class=r>{html.escape(str(r['cases']))}</td>"
         f"<td class=r>{int(r['lbs']):,}</td><td><b>{html.escape(r['partner'])}</b></td>"
-        f"<td>{html.escape(r['how'])}</td><td class=box></td><td class=box></td></tr>"
+        f"<td class=s>{html.escape(r['how'])}</td><td class=box></td><td class=box style='width:60px'></td></tr>"
         for i, r in enumerate(rows, 1))
     total = sum(int(r["lbs"]) for r in rows)
-    return f"""<!doctype html><html><head><meta charset="utf-8"><title>{html.escape(title)}</title>
-<style>
-@page {{ size: letter landscape; margin: 0.3in; }}
-body {{ font: 11px/1.3 Arial, Helvetica, sans-serif; color: #000; margin: 16px; }}
-@media print {{ body {{ margin: 0; font-size: 9.5px; line-height: 1.15; }} th, td {{ padding: 2px 4px !important; }} h1 {{ font-size: 15px; }} }}
-h1 {{ font-size: 18px; margin: 0; }} .meta {{ margin: 2px 0 8px; }}
-.banner {{ border: 2px solid #000; padding: 4px 8px; font-weight: bold; margin-bottom: 8px; display: inline-block; }}
-table {{ border-collapse: collapse; width: 100%; }}
-th, td {{ border: 1px solid #000; padding: 4px 5px; text-align: left; vertical-align: top; }}
-th {{ background: #ddd; }} td.r {{ text-align: right; }} td.n {{ text-align: center; font-weight: bold; }}
-td.box {{ width: 46px; }}
-.foot {{ margin-top: 8px; }}
-</style></head><body>
-<h1>{html.escape(title)}</h1>
-<div class="meta">{html.escape(as_of_label)} &nbsp;·&nbsp; {len(rows)} pallets &nbsp;·&nbsp; {total:,} lbs &nbsp;·&nbsp; Pull in this order (shortest life first, cooler/freezer before dry).</div>
-<div class="banner">{html.escape(banner)}</div>
-<table><thead><tr><th>#</th><th>Pallet ID</th><th>Location</th><th>Item</th><th>Cases</th><th>Lbs</th>
-<th>To partner</th><th>How it goes</th><th>Pulled ✓</th><th>Initials</th></tr></thead>
-<tbody>{body}</tbody></table>
-<div class="foot">Pull only the cases not already promised to orders. Any pallet that looks or smells off: set aside and tell the office. Do not load.</div>
-</body></html>"""
+    table = ("<table><thead><tr><th>#</th><th>Pallet ID</th><th>Location</th><th>Item</th><th>Cases</th><th>Lbs</th>"
+             f"<th>To partner</th><th>How it goes</th><th>Pulled</th><th>Initials</th></tr></thead><tbody>{body}</tbody></table>")
+    return print_shell(title, html.escape(as_of_label), [f"{len(rows)} pallets", f"{total:,} lbs",
+                       "Pull order: shortest life first", "Cooler and freezer before dry"], html.escape(banner), table,
+                       "Pull only cases not already promised to orders. Anything that looks or smells off: set aside, tell the office, do not load.")
 
 
 def write_csv(path, columns, rows):
@@ -784,12 +881,12 @@ def store_section(store_results, as_of):
     rows = []
     for load, top in store_results:
         mix = ", ".join(f"{c} {n:,}" for c, n in load["cats"].most_common())
-        inp = (f"<b>Store {esc(load['store_id'])}</b> {esc(load['store_type'])}<br>"
+        inp = (f"<div class=src><div class=lbl>Store pickups, last week</div></div><b>Store {esc(load['store_id'])}</b> {esc(load['store_type'])}<br>"
                f"<span class=m>ZIP {esc(load['store_zip'])} · {esc(load['town'])} · now collected by {esc(load['collected_by_now'])}</span><br>"
                f"expected <b>{load['lbs_free']:,} lbs</b> (last {as_of:%a} {esc(load['ref_date'])})<br><span class=m>{esc(mix)}</span>")
         if top:
-            out = (f"<span class='b ok'>Collect direct</span> <span class=m>distribute by {esc(fmt_day(load['last_good'], as_of))}</span><ol>"
-                   + "".join(f"<li><b>{esc(c['partner_id'])}</b> ({c['score']}): {esc(c['reason'])}</li>" for c in top) + "</ol>")
+            out = (f"<span class='b ok'>✓ Collect direct</span> <span class=m>hand out by {esc(fmt_day(load['last_good'], as_of))}</span>"
+                   + picks_html(top))
         else:
             out = ("<span class='b warn'>Keep on MCFB route</span> No partner in this town can flip it in time."
                    if not load["collector"] else
@@ -816,7 +913,7 @@ def field_section(field_lines, fc, as_of):
              "Needs a person": "crit", "Kept by collector": "ok"}
     rows = []
     for ln in field_lines:
-        inp = (f"<b>{esc(ln['load_line'])}</b> {esc(ln['category'])} · {esc(ln['storage'])}<br>"
+        inp = (f"<div class=src><div class=lbl>Reported by the partner</div></div><b>{esc(ln['load_line'])}</b> {esc(ln['category'])} · {esc(ln['storage'])}<br>"
                f"<span class=m>{esc(ln['collected_by'])} picked up at store {esc(ln['store_id'])} "
                f"({esc(ln['store_type'])}) · reported {esc(ln['reported_at'][11:])} by {esc(ln['how_reported'])}</span><br>"
                f"{ln['est']:,} lbs reported · {ln['kept']:,} kept by {esc(ln['collected_by'])} · "
@@ -825,8 +922,7 @@ def field_section(field_lines, fc, as_of):
         if ln["category"] != "Non-food":
             out += f" <span class=m>hand out by {esc(fmt_day(ln['last_good'], as_of))}</span>"
         if ln["choices"]:
-            out += "<ol>" + "".join(f"<li><b>{esc(c['partner_id'])}</b> ({c['score']}): {esc(c['reason'])}</li>"
-                                    for c in ln["choices"]) + "</ol>"
+            out += picks_html(ln["choices"])
         if ln["next_move"]:
             out += f"<div><b>{esc(ln['next_move'][0])}:</b> {esc(ln['next_move'][1])}</div>"
         if ln["flags"]:
@@ -851,9 +947,16 @@ def demo_html(results, counts, as_of, inputs, store_results=(), field_html=""):
     def esc(x):
         return html.escape(str(x))
     rows = []
+    group_label = {"Same-day": "⏱ Same-day: 1–2 days left", "Soon": "◔ Soon: 3 days left",
+                   "Inspect": "✕ Inspect: at or past its date (never offered)"}
+    last_group = None
     for r in results:
         p = r["pallet"]
-        inp = (f"<b>{esc(p['pallet_id'])}</b> {esc(p['item_description'])}<br>"
+        if p["group"] != last_group:
+            last_group = p["group"]
+            n = sum(1 for x in results if x["pallet"]["group"] == last_group)
+            rows.append(f"<tr class=grp data-g='{esc(last_group)}'><td colspan=3>{esc(group_label.get(last_group, last_group))} · {n}</td></tr>")
+        inp = (f"<div class=src><div class=lbl>Warehouse export</div></div><b>{esc(p['pallet_id'])}</b> {esc(p['item_description'])}<br>"
                f"<span class=m>{esc(p['category'])} · {esc(p['storage'])} · {esc(p['location'])}</span><br>"
                f"est_days_left <b>{p['days']}</b> ({esc(p['est_basis'])})<br>"
                f"{p['lbs_int']:,} lbs · {p['cases']} cases · {p['promised']} on open orders<br>"
@@ -861,10 +964,9 @@ def demo_html(results, counts, as_of, inputs, store_results=(), field_html=""):
                f"{' · sorted ' + esc(p['sorted_on']) if p['sorted_on'] else ''}</span>")
         status = r["status"]
         badge = {"Matched": "ok", "Covered by orders": "ok", "No match": "warn", "Inspect": "crit"}[status]
-        out = f"<span class='b {badge}'>{esc(status)}</span> <span class=m>{esc(p['group'])}</span>"
-        if r["choices"]:
-            out += "<ol>" + "".join(f"<li><b>{esc(c['partner_id'])}</b> ({c['score']}): {esc(c['reason'])}</li>"
-                                    for c in r["choices"]) + "</ol>"
+        icon = {"Matched": "✓ ", "Covered by orders": "✓ ", "No match": "⚠ ", "Inspect": "✕ "}[status]
+        out = f"<span class='b {badge}'>{icon}{esc(status)}</span> <span class=m>{p['lbs_free']:,} lbs to place · last good day {esc(fmt_day(p['last_good'], as_of))}</span>"
+        out += picks_html(r["choices"])
         if r["next_move"]:
             out += f"<div><b>{esc(r['next_move'][0])}:</b> {esc(r['next_move'][1])}</div>"
         if r["status"] == "Covered by orders":
@@ -876,43 +978,45 @@ def demo_html(results, counts, as_of, inputs, store_results=(), field_html=""):
             out += "</div>"
         if p["flags"]:
             out += "<div class=f>" + "<br>".join("⚠ " + esc(f) for f in p["flags"]) + "</div>"
-        out += f"<div class=m>{p['lbs_free']:,} lbs to place · last good day {esc(fmt_day(p['last_good'], as_of))}</div>"
-        rows.append(f"<tr><td>{inp}</td><td class=arrow>→</td><td>{out}</td></tr>")
+        trap = "1" if any("Oldest-first" in f or "Sorted box" in f for f in p["flags"]) else "0"
+        rows.append(f"<tr data-g='{esc(p['group'])}' data-s='{esc(status)}' data-trap='{trap}'><td>{inp}</td><td class=arrow>→</td><td>{out}</td></tr>")
     c = counts
-    return f"""<!doctype html><html><head><meta charset="utf-8"><title>Triage demo {as_of}</title>
-<style>
-body {{ font: 14px/1.4 -apple-system, Segoe UI, Roboto, sans-serif; margin: 24px; color: #191919; background: #f6f6f4; }}
-h1 {{ margin: 0 0 4px; font-size: 22px; }} .m {{ color: #666; font-size: 12.5px; }}
-.kpis {{ display: flex; gap: 10px; margin: 14px 0; flex-wrap: wrap; }}
-.k {{ background: #fff; border: 1px solid #e2e2df; border-radius: 10px; padding: 10px 14px; }}
-.k b {{ display: block; font-size: 24px; }}
-.eq {{ background: #fff; border: 2px solid #0aac23; border-radius: 10px; padding: 10px 14px; font-weight: 600; }}
-table {{ border-collapse: separate; border-spacing: 0 8px; width: 100%; }}
-td {{ background: #fff; vertical-align: top; padding: 10px 12px; border-top: 1px solid #e2e2df; border-bottom: 1px solid #e2e2df; }}
-td:first-child {{ width: 32%; border-left: 1px solid #e2e2df; border-radius: 10px 0 0 10px; }}
-td:last-child {{ border-right: 1px solid #e2e2df; border-radius: 0 10px 10px 0; }}
-td.arrow {{ width: 20px; color: #999; font-size: 18px; text-align: center; }}
-th {{ text-align: left; font-size: 12px; color: #666; text-transform: uppercase; letter-spacing: .5px; }}
-ol {{ margin: 6px 0; padding-left: 20px; }} .f {{ margin-top: 6px; font-size: 12.5px; }}
-.b {{ font-weight: 700; font-size: 12px; padding: 1px 8px; border-radius: 99px; border: 1px solid; }}
-.ok {{ background: #e6f6e9; border-color: #0aac23; }} .warn {{ background: #fff4d6; border-color: #fbb315; }}
-.crit {{ background: #fdecec; border-color: #dc3c3d; }}
-</style></head><body>
-<h1>Morning triage: input → output</h1>
-<div class=m>As of {as_of:%a %b} {as_of.day}, {as_of.year} · inputs: {esc(', '.join(inputs))} · invented sample data · nothing has been sent</div>
+    tabs = [("warehouse", "Warehouse")] + ([("in-field", "In-field")] if field_html else []) + \
+           ([("store-direct", "Store-direct")] if store_results else [])
+    body = f"""
+<div class=hero><h1>Morning triage · {as_of:%a %b} {as_of.day}</h1>
+<div class=sub>Which food dies first, and who can take it today. Inputs: {esc(', '.join(inputs))}. Invented sample data. Nothing has been sent; staff decide every match.</div></div>
+<section id=warehouse>
 <div class=kpis>
 <div class=k><b>{c['urgent']}</b>urgent pallets (≤ {URGENT_DAYS} days)</div>
 <div class=k><b>{c['matched']}</b>matched with reasons</div>
 <div class=k><b>{c['covered']}</b>covered by open orders</div>
 <div class=k><b>{c['no_match']}</b>no match: next move given</div>
 <div class=k><b>{c['inspect']}</b>inspect (at/past date)</div>
-<div class="k eq">matched {c['matched']} + covered {c['covered']} + no-match {c['no_match']} + inspect {c['inspect']} = {c['urgent']} ✓</div>
+<div class="k eq">✓ Every pallet accounted for: matched {c['matched']} + covered {c['covered']} + no-match {c['no_match']} + inspect {c['inspect']} = {c['urgent']}</div>
 </div>
-<table><thead><tr><th>Input: pallet row from the warehouse export</th><th></th><th>Output: what the tool suggests (staff decide)</th></tr></thead>
-<tbody>{''.join(rows)}</tbody></table>
-{field_html}
-{store_section(store_results, as_of)}
-</body></html>"""
+<div class=filters id=flt><button class=on data-f=all>All</button><button data-f=Same-day>Same-day</button><button data-f=Soon>Soon</button>
+<button data-f=Inspect>Inspect</button><button data-f=nomatch>No match</button><button data-f=trap>Date-trap flags</button></div>
+<table id=wh><thead><tr><th>Input: pallet from the warehouse export</th><th></th><th>Output: what the tool suggests (staff decide)</th></tr></thead>
+<tbody>{''.join(rows)}</tbody></table></section>
+{f"<section id=in-field>{field_html}</section>" if field_html else ""}
+{f"<section id=store-direct>{store_section(store_results, as_of)}</section>" if store_results else ""}
+<footer>FEFO · First Expiry, First Out · Read-only: exports in, files out. Nothing is written to Primarius and nothing is sent.</footer>
+<script>
+document.getElementById('flt').addEventListener('click', e => {{
+  const f = e.target.dataset.f; if (!f) return;
+  document.querySelectorAll('#flt button').forEach(b => b.classList.toggle('on', b === e.target));
+  document.querySelectorAll('#wh tbody tr').forEach(tr => {{
+    const g = tr.dataset.g, st = tr.dataset.s, grp = tr.classList.contains('grp');
+    let show = f === 'all' || g === f;
+    if (f === 'nomatch') show = !grp && st === 'No match';
+    if (f === 'trap') show = !grp && tr.dataset.trap === '1';
+    if (grp && (f === 'nomatch' || f === 'trap')) show = false;
+    tr.style.display = show ? '' : 'none';
+  }});
+}});
+</script>"""
+    return page_shell(f"FEFO morning triage {as_of}", body, tabs)
 
 
 # ---------------------------------------------------------------- main
