@@ -6,7 +6,9 @@
 
 ▶ **[Watch the demo video (1:34)](https://cdn.jsdelivr.net/gh/gkanaparthy/mcfb-near-date-triage@91b74718f453d9ff15dc8d4b687ad8e6d7df0bbb/docs/demo-video.mp4)**
 
-![What we're building](docs/what-we-build.png)
+**Open the pages live, no install:** [Morning list](https://raw.githack.com/gkanaparthy/mcfb-near-date-triage/main/out/demo.html) · [Warehouse pull sheet](https://raw.githack.com/gkanaparthy/mcfb-near-date-triage/main/out/warehouse_pull.html) · [Store-direct sheet](https://raw.githack.com/gkanaparthy/mcfb-near-date-triage/main/out/store_direct_today.html) · [Texting log](https://raw.githack.com/gkanaparthy/mcfb-near-date-triage/main/out/sms/transcript.html)
+
+![The FEFO morning page: save the exports in a folder, press Run](docs/screenshots/app-morning-page.png)
 
 ## In one line
 
@@ -39,6 +41,32 @@ Matching short-life food isn't "who needs tortillas?" but "who has capacity to f
 
 Nothing is sent and nothing is written to Primarius. Staff approve every match.
 
+![What we're building](docs/what-we-build.png)
+
+## What staff see
+
+All screenshots are from the invented sample data (Friday, Dec 11, 2026). The links open the committed pages in your browser.
+
+**1. The morning page** (`app.py`). Staff save the exports into a folder and press **Run**. The page shows that every pallet is accounted for (48 = 32 + 1 + 0 + 15), what spoils first, and the main files it wrote (the rest under **More files**), with buttons to open, print or open in Excel.
+
+![Morning page results: reconciliation donut, key numbers, what spoils first, output files](docs/screenshots/app-results.png)
+
+**2. The morning list** ([open live](https://raw.githack.com/gkanaparthy/mcfb-near-date-triage/main/out/demo.html)). Every urgent pallet, input on the left and suggestion on the right: the top 3 pantries, each with its reasons as green (strength) and amber (caution) labels. Filters for same-day, inspect, no-match and date-trap flags; tabs for in-field and store-direct.
+
+![Morning list: each pallet with its top 3 pantries and plain reasons](docs/screenshots/demo-page.png)
+
+**3. The warehouse pull sheet** ([open live](https://raw.githack.com/gkanaparthy/mcfb-near-date-triage/main/out/warehouse_pull.html)). One landscape page for the warehouse lead, who has no screen: pull order, rack location, cases, pounds, pantry, and checkboxes.
+
+![Warehouse pull sheet: one printed page with checkboxes](docs/screenshots/warehouse-pull-sheet.png)
+
+**4. The store-direct sheet** ([open live](https://raw.githack.com/gkanaparthy/mcfb-near-date-triage/main/out/store_direct_today.html)). Fresh food that can go straight from a store to a nearby pantry, with backups, the no-show check, and boxes for YES, pickup time and pounds reported.
+
+![Store-direct sheet: store to pantry pickups with a no-show check](docs/screenshots/store-direct-sheet.png)
+
+**5. The texting log** ([open live](https://raw.githack.com/gkanaparthy/mcfb-near-date-triage/main/out/sms/transcript.html)). From `sms.py`, simulated: partners text in a pickup, the tool offers shares to nearby pantries, and staff only see the exceptions.
+
+![Texting log: simulated in-field pickup conversations](docs/screenshots/sms-transcript.png)
+
 ## How to try it
 
 You need Python 3.9 or later. Nothing to install, no API key, no internet.
@@ -49,7 +77,7 @@ Double-click **`Start FEFO.command`** (Mac) or **`Start FEFO.bat`** (Windows), o
 
 1. **Save the morning exports** into the `inbox/` folder (the page shows the full path, with Copy and Open folder buttons). Each file lights up green as it lands, and the page checks its columns right away. For a demo, press **Load sample exports**.
 2. **Run the morning triage**: pick the date and reply-by time, press the button.
-3. **Review**: the page shows the reconciliation donut (48 = 32 + 1 + 0 + 15), what spoils first, and every output file. Results go to a new dated folder, `results/<date>_<time>/`, shown on the page.
+3. **Review**: the page shows the reconciliation donut (48 = 32 + 1 + 0 + 15), what spoils first, and the output files. Results go to a new dated folder, `results/<date>_<time>/`, shown on the page.
 4. **Approve and print**: open the approval sheet in Excel, fill in `approved_partner`, save, and press **Build the approved pull sheet**.
 
 The page runs `triage.py` unchanged, so the rules, counts and error messages are the same as on the command line. It listens on this computer only (127.0.0.1) and refuses requests from other websites. Exports in `inbox/` and everything in `results/` stay on the computer and are never committed.
@@ -145,6 +173,8 @@ Text the Twilio number a pickup from your phone. Every reply comes back to the s
 | `demo.html` | Everyone: input row → decision, for every pallet and store |
 | `approved_actions.csv` (after `--print-approved`) | Retail Sourcing Coordinator: the approved actions in one short list, ready to copy into Primarius by hand |
 
+From the morning page, the same files go to `results/<date>_<time>/` instead of `out/`, one folder per run, so earlier mornings are kept.
+
 ## What's real and what's faked
 
 **Works today:**
@@ -154,6 +184,7 @@ Text the Twilio number a pickup from your phone. Every reply comes back to the s
 - **Date-trap flag:** 14 sorted boxes whose donation date is older than the box get flagged. The tool also names the pallet that "oldest first" would wrongly pull first (e.g. PID487170, donated Dec 7 with 5 days left, gets pulled before PID487154, donated Dec 9 with 1 day left).
 - Only the unpromised cases are offered (`cases_on_hand − cases_on_open_orders`).
 - **Tested by hand:** a no-match test (all coolers removed: 20 pallets went to no-match, each with a next move, and the counts still added up) and the approval → printout path.
+- **The morning page** (`app.py`), tested end to end in Chrome on a Mac: empty folder → files land → column check (a renamed column locks the Run button and names the column) → run → approve → APPROVED sheet. Its numbers match the command line exactly. The Windows launcher (`Start FEFO.bat`) is written but not yet tested on Windows.
 
 **Faked, assumed, or stubbed:**
 
@@ -182,7 +213,7 @@ Text the Twilio number a pickup from your phone. Every reply comes back to the s
 
 ## How it works
 
-`triage.py` is about 700 lines of plain Python with no dependencies. The ranking is a deliberate set of rules, not a model, so every suggestion can be explained and checked: each reason and score breakdown is printed. Claude's part is twofold. Claude Code built it with us, from interviewing us on the spec to testing its own output and catching bugs (for example, it first offered food to a pantry whose doors opened at 9 AM). And the Coordinator, who already has Claude, can open `triage.csv` and ask "why P-040 and not P-072?" or "draft this offer in Spanish." No API key is used anywhere.
+`triage.py` is about 1,400 lines of plain Python with no dependencies. `app.py` (about 400 lines, plus one HTML page) is a local web page on top of it: it runs `triage.py` unchanged and shows the results. The ranking is a deliberate set of rules, not a model, so every suggestion can be explained and checked: each reason and score breakdown is printed. Claude's part is twofold. Claude Code built it with us, from interviewing us on the spec to testing its own output and catching bugs (for example, it first offered food to a pantry whose doors opened at 9 AM). It also built the morning page, took these screenshots and made the demo video. And the Coordinator, who already has Claude, can open `triage.csv` and ask "why P-040 and not P-072?" or "draft this offer in Spanish." No API key is used anywhere.
 
 ## What the food bank would need to use this
 
