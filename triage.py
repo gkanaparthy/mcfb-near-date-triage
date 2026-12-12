@@ -407,11 +407,15 @@ def store_offer_text(load, c, as_of, reply_by):
     ]
     if load["last_good"] == as_of:
         lines.append("   Note:         includes deli/prepared food, so please hand it out today.")
-    lines += [""] + (reply_lines(sid, c, reply_by) if c.get("first_call") else [
+    lines += [""] + (reply_lines(sid, c, reply_by) + [
+        "If you're taking it, tell us the time you'll be at the store.",
+        "If anything changes and you can't make it, call or text us right away so we can send our own truck.",
+    ] if c.get("first_call") else [
         "Can you collect it? Just reply:",
         f"   YES {sid}   to collect it",
         f"   NO {sid}    if you can't",
-        f"Please reply by {reply_by}.",
+        f"Please reply by {reply_by}, and if YES, tell us the time you'll be at the store.",
+        "If anything changes and you can't make it, call or text us right away so we can send our own truck.",
     ]) + [
         "",
         f"After pickup, please text or email the pounds you collected by category (e.g. \"{sid}: produce 600, bakery 450\")",
@@ -424,8 +428,11 @@ def store_offer_text(load, c, as_of, reply_by):
         f"Why this partner: {c['reason']}",
         f"Score: {c['score']} ({c['score_detail']})",
         f"Pounds are an estimate from the same weekday last week ({load['ref_date']}).",
-        f"Currently collected by: {load['collected_by_now']}. If the partner says YES, tell the store who is coming"
-        + (" and take this stop off today's MCFB retail truck sheet." if not load["collector"] else "."),
+        f"Currently collected by: {load['collected_by_now']}. If the partner says YES, tell the store who is coming.",
+        ("Only take this stop off today's MCFB retail truck sheet once the partner has confirmed a pickup time."
+         if not load["collector"] else f"Tell {load['collector']} (who collects here now) only once the new partner has confirmed a pickup time."),
+        "NO-SHOW CHECK: no pickup time confirmed by 12:00 noon, or the confirmed time passes without pickup ->",
+        "call the partner; if there's no answer, send the MCFB truck.",
         "If NO or no reply, offer to choice #2 in store_direct.csv.",
     ]
     return "\n".join(lines) + "\n"
@@ -440,17 +447,17 @@ def store_sheet_html(store_results, as_of):
             continue
         c = top[0]
         dist = c["dist"]
-        truck = ("Drop from MCFB retail truck" if not load["collector"]
+        truck = ("MCFB truck: drop after confirm" if not load["collector"]
                  else ("Same partner as now" if load["collector"] == c["partner_id"]
-                       else f"Tell {load['collector']} (collects now)"))
+                       else f"Tell {load['collector']} after confirm"))
         rows.append(
             f"<tr><td><b>{esc(load['store_id'])}</b></td><td>{esc(load['store_type'])}</td>"
             f"<td>{esc(load['town'])} {esc(load['store_zip'])}</td><td class=r>{load['lbs_free']:,}</td>"
-            f"<td>{'cooler' if load['storage'] == 'Refrigerated' else 'dry'}{' + freezer' if load['needs_freezer'] else ''}</td>"
+            f"<td>{'cooler' if load['storage'] == 'Refrigerated' else 'dry'}{'+freezer' if load['needs_freezer'] else ''}</td>"
             f"<td><b>{esc(c['partner_id'])}</b></td>"
             f"<td class=s>{', '.join(esc(x['partner_id']) for x in top[1:]) or '-'}</td>"
             f"<td>{esc(fmt_day(d(dist['date']), as_of))} {fmt_time(dist['start_time'])}</td>"
-            f"<td>{esc(truck)}</td><td class=box></td><td class=box></td><td class=box></td></tr>")
+            f"<td>{esc(truck)}</td><td class=box></td><td class=box></td><td class=box></td><td class=box></td><td class=box></td></tr>")
     total = sum(l["lbs_free"] for l, t in store_results if t)
     return f"""<!doctype html><html><head><meta charset="utf-8"><title>Store-direct today</title>
 <style>
@@ -461,13 +468,15 @@ h1 {{ font-size: 18px; margin: 0; }} .meta {{ margin: 2px 0 8px; }} .s {{ color:
 .banner {{ border: 2px solid #000; padding: 4px 8px; font-weight: bold; margin-bottom: 8px; display: inline-block; }}
 table {{ border-collapse: collapse; width: 100%; }}
 th, td {{ border: 1px solid #000; padding: 4px 5px; text-align: left; vertical-align: top; }}
-th {{ background: #ddd; }} td.r {{ text-align: right; }} td.box {{ width: 52px; }}
+th {{ background: #ddd; }} td.r {{ text-align: right; }} td.box {{ width: 40px; }}
+td:not(.box) {{ white-space: nowrap; }}
 </style></head><body>
 <h1>Store-direct today: DRAFT</h1>
 <div class="meta">As of {as_of:%a %b} {as_of.day}, {as_of.year} · {len(rows)} stores · ~{total:,} lbs (estimated from the same weekday last week) · Food goes store → partner and skips the dock. MCFB still gets the poundage credit.</div>
-<div class="banner">DRAFT: proposed partners only. Confirm each YES, tell the store who is coming, and update the retail truck sheet.</div>
+<div class="banner">DRAFT: proposed partners only. Confirm each YES and a pickup time, tell the store who is coming, and only then drop the truck stop.<br>
+NO-SHOW CHECK: no pickup time by 12:00 noon, or a pickup time passes without "Picked up" ticked → call the partner; no answer → send the MCFB truck.</div>
 <table><thead><tr><th>Store</th><th>Type</th><th>Town / ZIP</th><th>~Lbs</th><th>Needs</th><th>Proposed partner</th><th>Backups</th><th>Hands out</th>
-<th>Truck / current collector</th><th>Partner YES</th><th>Store told</th><th>Lbs reported</th></tr></thead>
+<th>Truck / current collector</th><th>Partner YES</th><th>Pickup time</th><th>Store told</th><th>Picked up ✓</th><th>Lbs reported</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table>
 </body></html>"""
 
