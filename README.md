@@ -23,7 +23,9 @@ It reads the morning exports (pallets on hand, partners, distribution calendar, 
 1. **Ranks what dies first.** Pallets with 3 days or less are sorted by days left, then pounds. Same-day food (1–2 days) goes at the top. Food at or past its date goes to a staff food-safety check, never to a partner.
 2. **Suggests who can use it in time.** Partners are ruled out if they don't distribute before the food's last good day, lack the cooler or freezer it needs, said no to same-day loads, can't physically get it in time, or are already full. The rest are ranked on visible points. Example reason: *"Distributes today 4:00 PM (Pantry day, 29 households), has cooler (2 pallet(s)), picks up at dock today, same-day: yes, distributes 5x this week."*
 3. **Never drops a pallet silently.** Anything nobody can take gets a next move: a mobile market, a phone push, or Houston Food Bank. The counts must add up, or the run stops: **matched + covered + no-match + inspect = urgent**.
-4. **Store-direct.** Fresh deli, bakery and produce should skip the warehouse entirely. For each store, it estimates today's perishables from the same weekday last week. It then suggests partners in the same town who can collect at the store and hand the food out in time.
+4. **Store-direct.** Fresh deli, bakery and produce should skip the warehouse entirely. For each store, it estimates today's perishables from the same weekday last week. It then suggests partners in the same town who can collect at the store and hand the food out in time. MCFB still gets poundage credit when food goes store → agency and bypasses the dock, so the 12,034 lbs that store-direct places on the sample (18,067 without the in-field sample loads, which get partner space first) is credited volume with no warehouse handling.
+
+Matching short-life food isn't "who needs tortillas?" but "who has capacity to flip it today?" Many of the 95 agencies are volunteer-run, which is why a distribution before the food expires is a hard filter, and partners marked "no" to same-day offers are excluded ("call first" and unknown are ranked lower, not excluded).
 
 5. **In-field partner pickups.** Partners must take 100% of a store's donation or lose their spot, so they often end up with more than they can use: mixed boxes, a pallet of yogurt, even pool noodles and patio chairs. The partner texts, calls or sends a photo. Staff (with Claude) log it as rows in `field/field_pickups.csv`, and the same rules find who can collect the rest **from that partner's site**:
    - **First-call partners** (`field/first_call.csv`) have a standing yes for certain food up to a daily amount. They're suggested first (+40) and get a heads-up ("reply STOP if you can't") instead of a question.
@@ -56,7 +58,7 @@ Near-date triage · As of Fri Dec 11, 2026
     inspect (at/past date):  15
   reconciliation: 32 + 1 + 0 + 15 = 48 == 48  OK
   store-direct (expected today, from last Fri 2026-12-04): 48 stores, 41,552 lbs perishables
-    a nearby partner could collect at the store: 18 stores, 12,034 lbs (skips the dock) -> store_direct.csv
+    a nearby partner could collect at the store: 18 stores, 12,034 lbs (skips the dock) -> store_direct.csv, store_offers/ (18 drafts), store_direct_today.html
   in-field pickups: 3 loads, 17 lines, 13,860 lbs reported
     assigned to first-call partners:   1
     matched with reasons:             13
@@ -85,6 +87,8 @@ Then rerun `python3 triage.py`. Claude only fills in the rows; the matching is t
 | `offers/<pallet>_<partner>.txt` | Staff send it themselves. Ends with "Reply YES PID… or NO PID…"; if the answer is NO or there's no reply, offer to #2. The staff-only footer shows the score breakdown |
 | `warehouse_pull.html` | Warehouse lead, printed: one page with pull order, pallet ID, rack location, cases, lbs, partner, and checkboxes |
 | `store_direct.csv` | Retail Sourcing Coordinator: which stores' perishables a nearby partner could collect directly |
+| `store_offers/<store>_<partner>.txt` | Staff send it themselves: which store, expected pounds and mix, what vehicle to bring, "Reply YES S-07 / NO S-07", and a request to report pounds collected so MCFB keeps the poundage credit. Staff fill in the store address, pickup time and contact, which aren't in the data |
+| `store_direct_today.html` | Retail Sourcing Coordinator and dispatch, printed: each proposed store → partner pair, backups, and which MCFB retail-truck stops to drop, with checkboxes for partner YES, store told, and lbs reported |
 | `field_pickups.csv` | Retail Sourcing Coordinator: every line of every partner-reported load, its top 3 partners (first-call marked), next move, and blank approval columns |
 | `offers/FIELD_*.txt` | Staff send them: heads-ups for first-call partners, offers for others, and one draft back to the collecting partner with the plan |
 | `daily_loads_report.csv` | Staff enter it into Primarius themselves: store, category, pounds, where it went, "picked up 100%", non-food kept out of food pounds |
@@ -138,7 +142,8 @@ Then rerun `python3 triage.py`. Claude only fills in the rows; the matching is t
 ## What we'd build next
 
 1. **Keep the YES/NO replies as an offer history.** That gives real fairness ("took produce last week") and shows which partners actually flip food fast.
-2. **A store-direct morning text to partners.** It would draw on store pickup logs and MCFB's shelf-life guide, so fresh deli and bakery food goes store → pantry the same day and skips the dock entirely.
+2. **Finish the store-direct loop.** Add MCFB's store list (addresses, pickup windows, contacts) so drafts are complete, use today's actual pickups instead of last week's, and log the pounds partners report back. Fresh deli and bakery food would then go store → pantry the same day and skip the dock entirely.
+3. **Map the full agency list to county locations**, so quick-flip routing and truck routes can be planned together. Today the tool only knows ZIP codes and towns.
 
 ## Team
 

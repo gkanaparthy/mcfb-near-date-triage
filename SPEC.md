@@ -75,6 +75,8 @@
 - `warehouse_pull.html`: one printable page with pull order, pallet ID, location, item, lbs, partner ID, and pickup/truck. Ordered by group, then departure time, then location (C/F/D/DOCK).
 - After staff fill in `approved_partner`: `python3 triage.py --print-approved out/triage.csv` writes `warehouse_pull_APPROVED.html` (approved rows only).
 - `store_direct.csv`: one row per store, with expected lbs and mix, what storage is needed, top 3 nearby partners with reasons, and blank approval columns.
+- `store_offers/<store>_<partner>.txt`: a draft per store's #1 partner. It names the store ID, town and ZIP, expected lbs and mix, and the vehicle needed. It ends with *"Reply YES S-07 or NO S-07"* and asks the partner to report the pounds collected (for poundage credit). Staff fill in the address, pickup time and contact (not in the data). The staff-only footer says whether to drop the MCFB retail-truck stop or tell the current collector.
+- `store_direct_today.html`: one printable page for the Coordinator and dispatch, with proposed store → partner pairs, backups, truck stops to drop, and checkboxes for partner YES, store told, and lbs reported.
 - `field_pickups.csv` (one row per in-field share, top 3, next move, approval columns), `daily_loads_report.csv` (one row per store and category for staff to enter into Primarius; non-food kept out of food pounds), `offers/FIELD_*.txt` (in-field offers with a 30-minute reply window, plus one draft to the collecting partner).
 - `no_match.csv`, `inspect.csv`, and `demo.html`: input rows on the left, decisions on the right, plus the reconciliation counts.
 
@@ -91,8 +93,14 @@ Food-safety calls on the inspect list. Approving each match. Sending each messag
 - **The "Unsorted" category.** 7 pallets of unknown contents can't be matched on storage reliably.
 - **Owner and handoff.** Who runs this when the Coordinator is out?
 
+## Staff context (Dec 12, from MCFB staff in the room)
+- Shelf-stable food stays on the Primarius ordering portal, where agencies order it anytime. This tool only picks it up when a pallet is within 3 days of its date (2 dry-grocery pallets on the sample).
+- Perishable and prepared food needs same-day or next-day distribution.
+- Fresh H-E-B deli and bakery food should go store → agency directly, not through the warehouse dock. MCFB still gets poundage credit.
+- Truck routes are central to moving quick-flip food; mapping agencies to county locations is the next step.
+
 ## Out of scope
-Writing to Primarius or the portal. Sending messages. The Meal Connect entry step. Live store data: store-direct uses last week's pickups as an estimate. Truck routing and mapping. The open-pantry model. Offer drafts for store-direct (next step).
+Writing to Primarius or the portal. Sending messages. The Meal Connect entry step. Live store data: store-direct uses last week's pickups as an estimate. Truck routing and mapping. The open-pantry model. Store addresses, pickup windows and contacts (not in the data; staff fill them in).
 Owner (a role, not a person): Retail Sourcing Coordinator.
 Waiting on: MCFB's product shelf-life guide, which would replace the category estimates.
 

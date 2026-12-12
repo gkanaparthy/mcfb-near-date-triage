@@ -1,0 +1,31 @@
+Subject: Fresh food to collect from store S-07 today for your school pantry day
+
+Hello P-072 team,
+
+Store S-07 (Large grocery, The Woodlands 77381) usually donates about 1,789 lbs of fresh food on Fridays: produce ~671 lbs, bakery ~481 lbs, meat / protein ~254 lbs, dairy ~224 lbs, deli / prepared ~159 lbs.
+It would go straight from the store to your school pantry day today at 1:00 PM, without coming through our warehouse.
+
+Pickup details:
+   Address:      [staff: store address]
+   Pickup time:  [staff: pickup window agreed with the store]
+   Ask for:      [staff: store contact / department]
+   Bring:        a cooler or refrigerated vehicle, and keep the meat frozen
+   Note:         includes deli/prepared food, so please hand it out today.
+
+Can you collect it? Just reply:
+   YES S-07   to collect it
+   NO S-07    if you can't
+Please reply by 11:00 AM.
+
+After pickup, please text or email the pounds you collected by category (e.g. "S-07: produce 600, bakery 450")
+so MCFB gets credit for the food.
+
+Thank you,
+[Staff name], Retail Sourcing, Montgomery County Food Bank
+
+---- STAFF ONLY, delete before sending ----
+Why this partner: Distributes today 1:00 PM (School pantry day, 84 households), has cooler (4 pallet(s)) + freezer for the meat, collects at store S-07 today, same-day: call first, same ZIP as the store, already offered 3 pallet(s) today.
+Score: 35 (distribution today +30; same-day 'call first' +10; size 39 lbs/household +15; room for 2+ pallets +5; same ZIP as store +20; already offered 3 today -45)
+Pounds are an estimate from the same weekday last week (2026-12-04).
+Currently collected by: MCFB retail route. If the partner says YES, tell the store who is coming and take this stop off today's MCFB retail truck sheet.
+If NO or no reply, offer to choice #2 in store_direct.csv.
