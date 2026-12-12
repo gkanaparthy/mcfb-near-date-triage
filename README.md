@@ -1,6 +1,6 @@
 # Near-Date Morning Triage
 
-**Team:** [team name]
+**Team:** FEFO (First Expiry, First Out)
 **Problem:** Near-date food (Problem 1)
 **Built at:** Houston Claude Code Impact Lab, December 12, 2026
 
