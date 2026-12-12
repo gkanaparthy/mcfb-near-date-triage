@@ -113,6 +113,7 @@ main { max-width:1240px; margin:0 auto; padding:0 28px 80px; }
 .btn.dark:hover { background:#1d2a44; }
 .btn.green { background:linear-gradient(180deg,#16b030,#0a8f1f); color:#fff; box-shadow:0 8px 18px -8px rgba(10,159,34,.7); }
 
+.moreouts summary { cursor:pointer; font-size:13px; color:var(--muted,#667); padding:8px 2px; }
 .files { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:18px; }
 .file { display:grid; grid-template-columns:46px 1fr auto; gap:14px; align-items:center; padding:14px 16px; border-radius:16px; background:rgba(255,255,255,.75);
   border:1px solid var(--line); transition:border-color .3s, background .3s, transform .2s; position:relative; overflow:hidden; }
@@ -614,14 +615,14 @@ async function loadRun(id, scroll) {
 
 /* ---------- results ---------- */
 const OUTS = [
-  { f: "demo.html", t: "Morning page", d: "Every pallet, its top 3 pantries and why", ic: "🌅", bg: "#e8f1fd", primary: true, open: true },
+  { f: "demo.html", t: "Morning page", d: "Every pallet, its top 3 pantries and why", ic: "🌅", bg: "#e8f1fd", primary: true, open: true, main: true },
   { f: "warehouse_pull.html", t: "Warehouse pull sheet", d: "One page, landscape · print for the floor", ic: "🖨️", bg: "#fff1e8", open: true, print: true },
   { f: "triage.csv", t: "Approval sheet", d: "Fill approved_partner here", ic: "📊", bg: "#e7f7ea", excel: true },
   { f: "offers", t: "Offer drafts", d: "One message per pallet, YES / NO reply", ic: "✉️", bg: "#f0edff", folder: true, count: "offers" },
-  { f: "store_direct_today.html", t: "Store-direct sheet", d: "Store → pantry pickups · print", ic: "🏪", bg: "#fff6df", open: true, print: true },
+  { f: "store_direct_today.html", t: "Store-direct sheet", d: "Store → pantry pickups · print", ic: "🏪", bg: "#fff6df", open: true, print: true, main: true },
   { f: "store_offers", t: "Store offer drafts", d: "Messages for store pickups", ic: "📨", bg: "#f0edff", folder: true, count: "store_offers" },
   { f: "no_match.csv", t: "No-match list", d: "Next move for anything unplaced", ic: "🧭", bg: "#fdecec", excel: true },
-  { f: "inspect.csv", t: "Inspect list", d: "At or past date · a person checks", ic: "🔎", bg: "#fdecec", excel: true },
+  { f: "inspect.csv", t: "Inspect list", d: "At or past date · a person checks", ic: "🔎", bg: "#fdecec", excel: true, main: true },
   { f: "field_pickups.csv", t: "In-field shares", d: "Partner-reported loads, split up", ic: "📞", bg: "#e8f1fd", excel: true },
   { f: "warehouse_pull_APPROVED.html", t: "APPROVED pull sheet", d: "Only what staff approved · print", ic: "✅", bg: "#e7f7ea", open: true, print: true },
   { f: "approved_actions.csv", t: "Approved actions", d: "Copy into Primarius by hand", ic: "📝", bg: "#e7f7ea", excel: true },
@@ -681,7 +682,8 @@ function showRun(r, scroll) {
   }).join("") || `<tr><td colspan="5" class="empty">No urgent pallets this morning.</td></tr>`;
 
   const have = new Set(r.files);
-  $("outs").innerHTML = OUTS.filter((o) => have.has(o.f)).map((o, i) => {
+  const shown = OUTS.filter((o) => have.has(o.f));
+  const outRow = (o, i) => {
     const url = `/results/${encodeURIComponent(r.id)}/${o.f}`;
     const n = o.count ? ` · ${r[o.count]} files` : "";
     const acts = [];
@@ -689,7 +691,10 @@ function showRun(r, scroll) {
     if (o.excel) acts.push(`<button class="btn light" onclick="openWhat({id:R.id,file:'${o.f}'})">Open in Excel</button>`);
     if (o.folder) acts.push(`<button class="btn light" onclick="openWhat({id:R.id,file:'${o.f}'})">Open folder</button>`);
     return `<div class="out ${o.primary ? "primary" : ""}" style="animation-delay:${0.05 * i}s"><div class="ib" style="background:${o.bg}">${o.ic}</div><div><div class="t">${o.t}</div><div class="d">${o.d}${n}</div></div><div class="acts">${acts.join("")}</div></div>`;
-  }).join("");
+  };
+  const main = shown.filter((o) => o.main), rest = shown.filter((o) => !o.main);
+  $("outs").innerHTML = main.map(outRow).join("")
+    + (rest.length ? `<details class="moreouts"><summary>More files (${rest.length})</summary>${rest.map(outRow).join("")}</details>` : "");
 
   renderApproved(r);
   renderHist();
