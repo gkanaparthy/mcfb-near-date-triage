@@ -67,7 +67,7 @@
 - After staff fill in `approved_partner`: `python3 triage.py --print-approved out/triage.csv` writes `warehouse_pull_APPROVED.html` (approved rows only).
 - `store_direct.csv`: one row per store, with expected lbs and mix, what storage is needed, top 3 nearby partners with reasons, and blank approval columns.
 - `store_offers/<store>_<partner>.txt`: a draft per store's #1 partner. It names the store ID, town and ZIP, expected lbs and mix, and the vehicle needed. It ends with *"Reply YES S-07 or NO S-07"* and asks the partner to report the pounds collected (for poundage credit). Staff fill in the address, pickup time and contact (not in the data). The staff-only footer says whether to drop the MCFB retail-truck stop or tell the current collector.
-- `store_direct_today.html`: one printable page for the Coordinator and dispatch, with proposed store → partner pairs, backups, truck stops to drop, and checkboxes for partner YES, store told, and lbs reported.
+- `store_direct_today.html`: one printable page for the Coordinator and dispatch, with proposed store → partner pairs, backups, truck stops to drop (only once the partner confirms a pickup time), and boxes for partner YES, pickup time, store told, picked up, and lbs reported. No-show rule: if no pickup time is confirmed by 12:00 noon, or a confirmed time passes without pickup, call the partner; if there's no answer, send the MCFB truck.
 - `no_match.csv`, `inspect.csv`, and `demo.html`: input rows on the left, decisions on the right, plus the reconciliation counts.
 
 ## What a person still decides

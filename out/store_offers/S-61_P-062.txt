@@ -14,7 +14,8 @@ Pickup details:
 Can you collect it? Just reply:
    YES S-61   to collect it
    NO S-61    if you can't
-Please reply by 11:00 AM.
+Please reply by 11:00 AM, and if YES, tell us the time you'll be at the store.
+If anything changes and you can't make it, call or text us right away so we can send our own truck.
 
 After pickup, please text or email the pounds you collected by category (e.g. "S-61: produce 600, bakery 450")
 so MCFB gets credit for the food.
@@ -26,5 +27,8 @@ Thank you,
 Why this partner: Distributes today 5:30 PM (School pantry day, 74 households), dry space for 2 pallet(s), collects at store S-61 today, same-day: unknown, same town (Conroe), already offered 1 pallet(s) today.
 Score: 45 (distribution today +30; same-day 'unknown' +0; size 8 lbs/household +15; room for 2+ pallets +5; same town as store +10; already offered 1 today -15)
 Pounds are an estimate from the same weekday last week (2026-12-04).
-Currently collected by: MCFB retail route. If the partner says YES, tell the store who is coming and take this stop off today's MCFB retail truck sheet.
+Currently collected by: MCFB retail route. If the partner says YES, tell the store who is coming.
+Only take this stop off today's MCFB retail truck sheet once the partner has confirmed a pickup time.
+NO-SHOW CHECK: no pickup time confirmed by 12:00 noon, or the confirmed time passes without pickup ->
+call the partner; if there's no answer, send the MCFB truck.
 If NO or no reply, offer to choice #2 in store_direct.csv.

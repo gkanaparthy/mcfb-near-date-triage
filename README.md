@@ -63,7 +63,7 @@ Options: `--data DIR`, `--out DIR`, and `--reply-by "11:00 AM"` (the cutoff prin
 | `warehouse_pull.html` | Warehouse lead, printed: one page with pull order, pallet ID, rack location, cases, lbs, partner, and checkboxes |
 | `store_direct.csv` | Retail Sourcing Coordinator: which stores' perishables a nearby partner could collect directly |
 | `store_offers/<store>_<partner>.txt` | Staff send it themselves: which store, expected pounds and mix, what vehicle to bring, "Reply YES S-07 / NO S-07", and a request to report pounds collected so MCFB keeps the poundage credit. Staff fill in the store address, pickup time and contact, which aren't in the data |
-| `store_direct_today.html` | Retail Sourcing Coordinator and dispatch, printed: each proposed store → partner pair, backups, and which MCFB retail-truck stops to drop, with checkboxes for partner YES, store told, and lbs reported |
+| `store_direct_today.html` | Retail Sourcing Coordinator and dispatch, printed: each proposed store → partner pair, backups, and which MCFB retail-truck stops to drop once the partner confirms a pickup time. It has boxes for partner YES, pickup time, store told, picked up, and lbs reported, plus a **no-show check**: if no pickup time is confirmed by noon, or a confirmed time passes without pickup, call the partner, and if there's no answer, send the MCFB truck |
 | `inspect.csv` / `no_match.csv` | Staff: food-safety checks, and pallets with a suggested next move |
 | `demo.html` | Everyone: input row → decision, for every pallet and store |
 
