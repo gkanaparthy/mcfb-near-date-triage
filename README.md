@@ -23,7 +23,9 @@ It reads the morning exports (pallets on hand, partners, distribution calendar, 
 1. **Ranks what dies first.** Pallets with 3 days or less are sorted by days left, then pounds. Same-day food (1–2 days) goes at the top. Food at or past its date goes to a staff food-safety check, never to a partner.
 2. **Suggests who can use it in time.** Partners are ruled out if they don't distribute before the food's last good day, lack the cooler or freezer it needs, said no to same-day loads, can't physically get it in time, or are already full. The rest are ranked on visible points. Example reason: *"Distributes today 4:00 PM (Pantry day, 29 households), has cooler (2 pallet(s)), picks up at dock today, same-day: yes, distributes 5x this week."*
 3. **Never drops a pallet silently.** Anything nobody can take gets a next move: a mobile market, a phone push, or Houston Food Bank. The counts must add up, or the run stops: **matched + covered + no-match + inspect = urgent**.
-4. **Store-direct.** Fresh deli, bakery and produce should skip the warehouse entirely. For each store, it estimates today's perishables from the same weekday last week. It then suggests partners in the same town who can collect at the store and hand the food out in time.
+4. **Store-direct.** Fresh deli, bakery and produce should skip the warehouse entirely. For each store, it estimates today's perishables from the same weekday last week. It then suggests partners in the same town who can collect at the store and hand the food out in time. MCFB still gets poundage credit when food goes store → agency and bypasses the dock, so the 18,067 lbs that store-direct places on the sample is credited volume with no warehouse handling.
+
+Matching short-life food isn't "who needs tortillas?" but "who has capacity to flip it today?" Many of the 95 agencies are volunteer-run, which is why a distribution before the food expires is a hard filter, and partners marked "no" to same-day offers are excluded ("call first" and unknown are ranked lower, not excluded).
 
 Nothing is sent and nothing is written to Primarius. Staff approve every match.
 
@@ -106,6 +108,7 @@ Options: `--data DIR`, `--out DIR`, and `--reply-by "11:00 AM"` (the cutoff prin
 
 1. **Keep the YES/NO replies as an offer history.** That gives real fairness ("took produce last week") and shows which partners actually flip food fast.
 2. **A store-direct morning text to partners.** It would draw on store pickup logs and MCFB's shelf-life guide, so fresh deli and bakery food goes store → pantry the same day and skips the dock entirely.
+3. **Map the full agency list to county locations**, so quick-flip routing and truck routes can be planned together. Today the tool only knows ZIP codes and towns.
 
 ## Team
 

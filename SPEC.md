@@ -81,6 +81,12 @@ Food-safety calls on the inspect list. Approving each match. Sending each messag
 - **The "Unsorted" category.** 7 pallets of unknown contents can't be matched on storage reliably.
 - **Owner and handoff.** Who runs this when the Coordinator is out?
 
+## Staff context (Dec 12, from MCFB staff in the room)
+- Shelf-stable food stays on the Primarius ordering portal, where agencies order it anytime. This tool only picks it up when a pallet is within 3 days of its date (2 dry-grocery pallets on the sample).
+- Perishable and prepared food needs same-day or next-day distribution.
+- Fresh H-E-B deli and bakery food should go store → agency directly, not through the warehouse dock. MCFB still gets poundage credit.
+- Truck routes are central to moving quick-flip food; mapping agencies to county locations is the next step.
+
 ## Out of scope
 Writing to Primarius or the portal. Sending messages. The Meal Connect entry step. Live store data: store-direct uses last week's pickups as an estimate. Truck routing and mapping. The open-pantry model. Offer drafts for store-direct (next step).
 Owner (a role, not a person): Retail Sourcing Coordinator.
