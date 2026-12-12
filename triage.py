@@ -34,6 +34,51 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
+# Columns the tool reads from each export. If a real export renames or drops one,
+# the run stops with a plain message instead of a Python traceback.
+REQUIRED_COLUMNS = {
+    "p1_inventory_on_hand.csv": ["pallet_id", "item_code", "item_description", "category", "storage",
+                                 "received_date", "donation_date_on_record", "sorted_on", "est_days_left",
+                                 "est_basis", "cases_on_hand", "cases_on_open_orders", "lbs", "location"],
+    "shared_partners.csv": ["partner_id", "town", "zip", "gets_food_by", "has_cooler", "has_freezer",
+                            "cold_storage_pallets", "dry_storage_pallets", "can_take_same_day_offer"],
+    "shared_distribution_calendar.csv": ["date", "partner_id", "distribution_type", "start_time",
+                                         "food_drop_time", "expected_households", "pallets_planned", "cancelled"],
+    # optional: the feature that needs them is skipped (with a note) if missing
+    "p3_delivery_sheets.csv": ["date", "who", "stop_type", "window_given"],
+    "p1_store_pickups_week.csv": ["pickup_date", "store_id", "store_type", "store_zip", "chain",
+                                  "collected_by", "category_as_entered", "pounds"],
+    "shared_zip_codes.csv": ["zip", "town"],
+    "triage.csv": ["group", "status", "pallet_id", "item_code", "item_description", "storage", "location",
+                   "lbs_on_pallet", "lbs_to_place", "cases_to_place", "approved_partner", "response"],
+}
+
+
+def load_export(folder, name, optional=False):
+    """Read an export and check its columns. Returns rows, or None if an optional file is unusable."""
+    path = os.path.join(folder, name)
+    if not os.path.exists(path):
+        if optional:
+            print(f"  note: {name} not found in {folder}; skipping the part that uses it.")
+            return None
+        sys.exit(f"STOPPED: can't find {name} in {folder}.\n"
+                 f"Put the morning export there with exactly this name, or use --data to point to its folder.")
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        reader = csv.DictReader(f)
+        header = [h.strip() for h in (reader.fieldnames or [])]
+        missing = [c for c in REQUIRED_COLUMNS.get(name, []) if c not in header]
+        if missing:
+            msg = (f"{name} is missing column(s): {', '.join(missing)}.\n"
+                   f"  Columns found: {', '.join(header) or '(none: is the file empty?)'}\n"
+                   f"  If the export renamed a column, rename it back in Excel, or tell whoever maintains this tool.")
+            if optional:
+                print(f"  note: {msg}\n  Skipping the part that uses {name}.")
+                return None
+            sys.exit("STOPPED: " + msg)
+        reader.fieldnames = header
+        return [{k: (v or "").strip() for k, v in r.items() if k is not None} for r in reader]
+
+
 def d(s):
     return date.fromisoformat(s) if s else None
 
@@ -327,9 +372,9 @@ def build_store_loads(pickups, as_of, town_of_zip):
 STORE_COLUMNS = [
     "store_id", "store_type", "store_zip", "town", "collected_by_now", "expected_lbs", "expected_mix",
     "needs", "must_distribute_by", "status",
-    "choice1_partner", "choice1_reason", "choice1_score",
-    "choice2_partner", "choice2_reason", "choice2_score",
-    "choice3_partner", "choice3_reason", "choice3_score",
+    "choice1_partner", "choice1_reason", "choice1_score", "choice1_when", "choice1_how",
+    "choice2_partner", "choice2_reason", "choice2_score", "choice2_when", "choice2_how",
+    "choice3_partner", "choice3_reason", "choice3_score", "choice3_when", "choice3_how",
     "next_move", "approved_partner", "response", "staff_notes",
 ]
 
@@ -470,10 +515,11 @@ def offer_text(p, c, as_of, reply_by):
 TRIAGE_COLUMNS = [
     "group", "status", "pallet_id", "item_code", "item_description", "category", "storage",
     "location", "days_left", "last_good_day", "date_basis", "lbs_on_pallet", "cases_promised",
+    "cases_to_place",
     "lbs_to_place", "flags",
-    "choice1_partner", "choice1_reason", "choice1_score",
-    "choice2_partner", "choice2_reason", "choice2_score",
-    "choice3_partner", "choice3_reason", "choice3_score",
+    "choice1_partner", "choice1_reason", "choice1_score", "choice1_when", "choice1_how",
+    "choice2_partner", "choice2_reason", "choice2_score", "choice2_when", "choice2_how",
+    "choice3_partner", "choice3_reason", "choice3_score", "choice3_when", "choice3_how",
     "next_move", "next_move_detail",
     "approved_partner", "response", "staff_notes",
 ]
@@ -625,18 +671,15 @@ ol {{ margin: 6px 0; padding-left: 20px; }} .f {{ margin-top: 6px; font-size: 12
 def run(args):
     as_of = d(args.as_of)
     dd = args.data
-    inventory = read_csv(os.path.join(dd, "p1_inventory_on_hand.csv"))
-    partners = {p["partner_id"]: p for p in read_csv(os.path.join(dd, "shared_partners.csv"))}
-    calendar = [r for r in read_csv(os.path.join(dd, "shared_distribution_calendar.csv"))
-                if r["cancelled"] != "yes"]
-    trucks_path = os.path.join(dd, "p3_delivery_sheets.csv")
+    inventory = load_export(dd, "p1_inventory_on_hand.csv")
+    partners = {p["partner_id"]: p for p in load_export(dd, "shared_partners.csv")}
+    calendar = [r for r in load_export(dd, "shared_distribution_calendar.csv") if r["cancelled"] != "yes"]
     truck_today = {}   # partner_id -> (earliest window start, latest window end)
-    if os.path.exists(trucks_path):
-        for r in read_csv(trucks_path):
-            if r["date"] == args.as_of and r["stop_type"] == "Delivery" and r["window_given"]:
-                a, b = r["window_given"].split("-")
-                old = truck_today.get(r["who"], (a, b))
-                truck_today[r["who"]] = (min(a, old[0]), max(b, old[1]))
+    for r in (load_export(dd, "p3_delivery_sheets.csv", optional=True) or []):
+        if r["date"] == args.as_of and r["stop_type"] == "Delivery" and r["window_given"]:
+            a, b = r["window_given"].split("-")
+            old = truck_today.get(r["who"], (a, b))
+            truck_today[r["who"]] = (min(a, old[0]), max(b, old[1]))
     inputs = ["p1_inventory_on_hand.csv", "shared_partners.csv", "shared_distribution_calendar.csv"] + \
              (["p3_delivery_sheets.csv"] if truck_today else [])
     cal_by_partner = defaultdict(list)
@@ -699,6 +742,7 @@ def run(args):
             "category": p["category"], "storage": p["storage"], "location": p["location"],
             "days_left": p["days"], "last_good_day": p["last_good"].isoformat(),
             "date_basis": p["est_basis"], "lbs_on_pallet": p["lbs_int"], "cases_promised": p["promised"],
+            "cases_to_place": p["free_cases"] if r["status"] != "Inspect" else "",
             "lbs_to_place": p["lbs_free"] if r["status"] != "Inspect" else "",
             "flags": " | ".join(p["flags"]),
         }
@@ -706,6 +750,8 @@ def run(args):
             row[f"choice{i}_partner"] = c["partner_id"]
             row[f"choice{i}_reason"] = c["reason"]
             row[f"choice{i}_score"] = c["score"]
+            row[f"choice{i}_when"] = f"{c['dist']['date']} {c['dist']['start_time']}"
+            row[f"choice{i}_how"] = c["how"]
         if r["next_move"]:
             row["next_move"], row["next_move_detail"] = r["next_move"]
         if r["status"] == "Covered by orders":
@@ -738,11 +784,11 @@ def run(args):
     # ---- store-direct: perishables that should skip the dock (matched after warehouse pallets,
     #      so food already on hand gets first call on partner capacity)
     store_rows, store_results = [], []
-    pickups_path = os.path.join(dd, "p1_store_pickups_week.csv")
-    zips_path = os.path.join(dd, "shared_zip_codes.csv")
-    if os.path.exists(pickups_path) and os.path.exists(zips_path):
-        town_of_zip = {z["zip"]: z["town"] for z in read_csv(zips_path)}
-        for load in build_store_loads(read_csv(pickups_path), as_of, town_of_zip):
+    pickups = load_export(dd, "p1_store_pickups_week.csv", optional=True)
+    zips = load_export(dd, "shared_zip_codes.csv", optional=True) if pickups is not None else None
+    if pickups is not None and zips is not None:
+        town_of_zip = {z["zip"]: z["town"] for z in zips}
+        for load in build_store_loads(pickups, as_of, town_of_zip):
             top, _ = candidates_for(load, ctx)
             if top:
                 given[top[0]["partner_id"]] += 1
@@ -767,6 +813,8 @@ def run(args):
                 row[f"choice{i}_partner"] = c["partner_id"]
                 row[f"choice{i}_reason"] = c["reason"]
                 row[f"choice{i}_score"] = c["score"]
+                row[f"choice{i}_when"] = f"{c['dist']['date']} {c['dist']['start_time']}"
+                row[f"choice{i}_how"] = c["how"]
             store_rows.append(row)
         write_csv(os.path.join(out, "store_direct.csv"), STORE_COLUMNS, store_rows)
         so_dir = os.path.join(out, "store_offers")
@@ -810,22 +858,67 @@ def run(args):
     print("  Nothing was sent. Staff approve in triage.csv / store_direct.csv (approved_partner, response).")
 
 
+ACTION_COLUMNS = [
+    "action", "partner_id", "pallet_or_store", "item_code", "item_description", "cases", "lbs",
+    "storage", "pick_from", "how", "hand_out", "partner_response", "staff_check",
+]
+
+
+def chosen(r, partner):
+    """(when, how) for the approved partner, if staff picked one of the tool's top 3."""
+    for i in (1, 2, 3):
+        if r.get(f"choice{i}_partner") == partner:
+            return r.get(f"choice{i}_when", ""), r.get(f"choice{i}_how", "")
+    return "", ""
+
+
 def print_approved(args):
-    rows = [r for r in read_csv(args.print_approved) if r.get("approved_partner", "").strip()]
-    pull = []
+    folder = os.path.dirname(os.path.abspath(args.print_approved))
+    name = os.path.basename(args.print_approved)
+    REQUIRED_COLUMNS.setdefault(name, REQUIRED_COLUMNS["triage.csv"])
+    rows = [r for r in load_export(folder, name) if r["approved_partner"]]
+    pull, actions = [], []
     for r in rows:
-        cases_promised = int(num(r["cases_promised"]))
+        partner = r["approved_partner"]
+        when, how = chosen(r, partner)
         pull.append({
             "group": r["group"], "pallet_id": r["pallet_id"], "location": r["location"],
-            "item_description": r["item_description"], "cases": f"all but {cases_promised}" if cases_promised else "all",
-            "lbs": r["lbs_to_place"] or r["lbs_on_pallet"], "partner": r["approved_partner"].strip(),
-            "how": r.get("response", "") or "", "move_sort": "",
+            "item_description": r["item_description"], "cases": r["cases_to_place"] or "?",
+            "lbs": r["lbs_to_place"] or r["lbs_on_pallet"], "partner": partner,
+            "how": how or r["response"], "move_sort": when,
         })
-    path = os.path.join(os.path.dirname(args.print_approved) or ".", "warehouse_pull_APPROVED.html")
+        actions.append({
+            "action": "Warehouse pallet to partner", "partner_id": partner, "pallet_or_store": r["pallet_id"],
+            "item_code": r["item_code"], "item_description": r["item_description"],
+            "cases": r["cases_to_place"], "lbs": r["lbs_to_place"], "storage": r["storage"],
+            "pick_from": r["location"], "how": how, "hand_out": when, "partner_response": r["response"],
+            "staff_check": "" if when else "Partner not in the tool's top 3: fill in how and when",
+        })
+    store_count = 0
+    if os.path.exists(os.path.join(folder, "store_direct.csv")):
+        for r in read_csv(os.path.join(folder, "store_direct.csv")):
+            partner = (r.get("approved_partner") or "").strip()
+            if not partner:
+                continue
+            when, how = chosen(r, partner)
+            store_count += 1
+            actions.append({
+                "action": "Store-direct pickup", "partner_id": partner, "pallet_or_store": r["store_id"],
+                "item_code": "", "item_description": r["expected_mix"], "cases": "",
+                "lbs": r["expected_lbs"], "storage": r["needs"],
+                "pick_from": f"Store {r['store_id']} ({r['town']} {r['store_zip']})", "how": how,
+                "hand_out": when, "partner_response": r.get("response", ""),
+                "staff_check": "Estimated lbs: record the actual pounds the partner reports"
+                               + ("" if when else "; partner not in the tool's top 3: fill in how and when"),
+            })
+    write_csv(os.path.join(folder, "approved_actions.csv"), ACTION_COLUMNS, actions)
+    path = os.path.join(folder, "warehouse_pull_APPROVED.html")
     with open(path, "w", encoding="utf-8") as f:
         f.write(pull_sheet_html(pull, "Near-date pull sheet: APPROVED", "Approved by office staff.",
                                 "From " + os.path.basename(args.print_approved)))
     print(f"wrote {path} ({len(pull)} approved pallets)")
+    print(f"wrote {os.path.join(folder, 'approved_actions.csv')}: {len(pull)} pallets + {store_count} store pickups, "
+          "one row per action, to copy into Primarius by hand (not an import file)")
 
 
 def main():
@@ -837,10 +930,14 @@ def main():
     ap.add_argument("--print-approved", metavar="TRIAGE_CSV",
                     help="build the pull sheet from rows staff filled in approved_partner")
     args = ap.parse_args()
-    if args.print_approved:
-        print_approved(args)
-    else:
-        run(args)
+    try:
+        if args.print_approved:
+            print_approved(args)
+        else:
+            run(args)
+    except ValueError as e:
+        sys.exit(f"STOPPED: a value in the exports couldn't be read ({e}).\n"
+                 "  Check that dates look like 2026-12-11, times like 13:00, and numbers have no text in them.")
 
 
 if __name__ == "__main__":

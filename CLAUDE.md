@@ -27,12 +27,15 @@ There is no test suite. Verify changes by rerunning and checking:
 
 One pass in `run()`:
 
+0. **Load**: every export is read through `load_export()`, which checks the columns listed in `REQUIRED_COLUMNS` and exits with a plain message (optional files are skipped with a note). If you read a new column anywhere, add it to `REQUIRED_COLUMNS`. `main()` also turns any `ValueError` from bad values into a plain message.
 1. **Morning list**: `build_morning_list()` keeps pallets with `est_days_left <= URGENT_DAYS`, groups them Same-day / Soon / Inspect (≤0 days: never offered), computes `lbs_free` from unpromised cases, and attaches date-trap flags (sorted boxes keep the older donation date; "oldest-first" mis-ranks).
 2. **Match**: `candidates_for(pallet, ctx)` is the single matcher for both warehouse pallets and store-direct loads (a load is recognized by `pallet["store_id"]`). Hard filters run first (distribution before `last_good`, `storage_fit`, same-day ≠ "no", same town for stores, storage space and lbs-per-household caps using run-wide counters, `logistics()` timing). Survivors get additive points with a human-readable `score_detail` and `reason`. The no-black-box requirement means every scoring change must also update the reason/score text.
 3. **Shared run state** lives in `ctx` (`given`, `used`, `given_lbs` Counters). Warehouse pallets are matched first, then store loads, so fairness and capacity span both. The caller, not `candidates_for`, increments the counters for the #1 pick.
 4. **No-match**: `next_move()` falls through mobile market (capped by `MOBILE_MARKET_EXTRA`) → phone push (partners that failed only on logistics) → Houston Food Bank.
 5. **Store-direct**: `build_store_loads()` estimates today's perishables per store from the same weekday last week in `p1_store_pickups_week.csv`. Deli means it must go to a distribution today.
 6. **Outputs**: `triage.csv`, `store_direct.csv`, `no_match.csv`, `inspect.csv`, `offers/*.txt` and `store_offers/*.txt` (only for each #1 match; both folders are wiped each run), `warehouse_pull.html` and `store_direct_today.html` (each must print on one landscape page), `demo.html`.
+
+`--print-approved` reads the staff-edited `triage.csv` (plus `store_direct.csv` from the same folder) and writes `warehouse_pull_APPROVED.html` and `approved_actions.csv`. It uses the `choiceN_when`/`choiceN_how` columns to fill in how and when for the approved partner, so keep those columns when changing the sheet.
 
 Tunable assumptions are module constants at the top (`TODAY_MIN_START`, `TRUCK_MIN_WINDOW_START`, `LBS_PER_HOUSEHOLD_MAX`, etc.). They are listed in the README as assumptions to confirm with MCFB staff; update the README if you change them.
 

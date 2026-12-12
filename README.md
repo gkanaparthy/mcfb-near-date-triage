@@ -37,7 +37,11 @@ You need Python 3.9 or later. Nothing to install, no API key, no internet.
 2. `python3 triage.py --as-of 2026-12-11`
 3. Open `out/demo.html` to see input and output side by side, and `out/warehouse_pull.html` for the printout.
 4. Approve: open `out/triage.csv` in Excel and fill in `approved_partner` and `response` (e.g. `YES 9:40 AM`).
-5. Print the approved pull sheet: `python3 triage.py --print-approved out/triage.csv` → `out/warehouse_pull_APPROVED.html`.
+5. After approving (in `triage.csv`, and in `store_direct.csv` for stores), run `python3 triage.py --print-approved out/triage.csv`. It writes:
+   - `out/warehouse_pull_APPROVED.html`: the printout for the warehouse lead, approved pallets only;
+   - `out/approved_actions.csv`: one row per approved action (partner, pallet or store, item code, cases, lbs, pick-from location, how, hand-out time). It's for copying into Primarius by hand. It is **not** an import file: we don't know whether Primarius can import, or in what format, so that's a question for MCFB.
+
+If an export is missing, renamed a column, or has an unreadable value, the tool stops with a plain message saying which file and column, e.g. `STOPPED: p1_inventory_on_hand.csv is missing column(s): est_days_left`. The truck, store-pickup and ZIP files are optional; without them, that part is skipped with a note.
 
 Console output on the sample data:
 
@@ -66,6 +70,7 @@ Options: `--data DIR`, `--out DIR`, and `--reply-by "11:00 AM"` (the cutoff prin
 | `store_direct_today.html` | Retail Sourcing Coordinator and dispatch, printed: each proposed store → partner pair, backups, and which MCFB retail-truck stops to drop once the partner confirms a pickup time. It has boxes for partner YES, pickup time, store told, picked up, and lbs reported, plus a **no-show check**: if no pickup time is confirmed by noon, or a confirmed time passes without pickup, call the partner, and if there's no answer, send the MCFB truck |
 | `inspect.csv` / `no_match.csv` | Staff: food-safety checks, and pallets with a suggested next move |
 | `demo.html` | Everyone: input row → decision, for every pallet and store |
+| `approved_actions.csv` (after `--print-approved`) | Retail Sourcing Coordinator: the approved actions in one short list, ready to copy into Primarius by hand |
 
 ## What's real and what's faked
 
@@ -99,6 +104,7 @@ Options: `--data DIR`, `--out DIR`, and `--reply-by "11:00 AM"` (the cutoff prin
 
 ## What the food bank would need to use this
 
+- **Python 3 on the Coordinator's PC**, installed once by IT. Or the Coordinator, who already has Claude, gives it the exports and asks it to run `triage.py`.
 - **Every morning, from Primarius:** an inventory-on-hand export with the same columns as `p1_inventory_on_hand.csv`. A real best-by/use-by date field would make it much stronger.
 - **From Airtable:** the partner list and distribution calendar exports, refreshed weekly.
 - **Today's delivery sheet** as a CSV, from Transportation.
