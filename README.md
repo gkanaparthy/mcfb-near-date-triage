@@ -109,7 +109,9 @@ Options: `--data DIR`, `--out DIR`, and `--reply-by "11:00 AM"` (the cutoff prin
 
 ## Team
 
-- [Name], [what you did]
-- [Name], [what you did]
+- Gautham Kanaparthy
+- Chris Molineaux
+- Jeremiah Blanchard
+- Raissa Evans
 
 See [SPEC.md](SPEC.md) for the full rules.
