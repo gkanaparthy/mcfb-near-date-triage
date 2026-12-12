@@ -101,6 +101,15 @@ python3 sms.py simulate --require-approval   # same, but every outgoing text wai
 
 On the sample day: 23 texts in, 59 sent by the system, 4 loads, 18 shares. 13 were confirmed with no staff action, 5 went to staff, and the 11-pallet load was settled 55 minutes after the text. Open `out/sms/transcript.html` to see every conversation.
 
+**Demo on a real phone (Twilio trial).** After setting the three variables below in your terminal:
+
+```bash
+python3 sms.py test-send --demo-phone +1YOURNUMBER                           # one test text
+python3 sms.py live --demo-phone +1YOURNUMBER --reply-min 2 --poll 5          # one phone plays every partner
+```
+
+Text the Twilio number a pickup from your phone. Every reply comes back to the same phone, labeled `[to P-049]` and so on; answer `YES 1` / `NO 3` to play the receiving partners. Offers expire after 2 minutes in this mode, so you can show a share rolling to the next partner.
+
 **Live mode (Twilio) is written but NOT yet tested.** `python3 sms.py live` checks for new texts every minute and sends replies through Twilio. It reads `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_FROM_NUMBER` from the environment; never put them in a file here. Texting the public in the US also needs a carrier registration (A2P 10DLC), which usually takes days; a Twilio trial account can only text phone numbers you verify.
 
 ### Outputs (`out/`)

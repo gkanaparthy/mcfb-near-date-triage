@@ -17,6 +17,8 @@ Two modes:
     python3 sms.py simulate              # default: sample inbox in, transcript out, no account
     python3 sms.py simulate --require-approval   # every outgoing text waits for a staff tap
     python3 sms.py live                  # Twilio (NOT YET TESTED): polls for texts, sends replies
+    python3 sms.py test-send --demo-phone +1XXXXXXXXXX       # one test text to check Twilio settings
+    python3 sms.py live --demo-phone +1XXXXXXXXXX --reply-min 2 --poll 5   # demo: one phone plays every partner
 
 Live mode reads TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN and TWILIO_FROM_NUMBER from the
 environment. Never put them in a file in this repo. Standard library only; no LLM calls.
@@ -120,8 +122,12 @@ REPLY_RX = re.compile(r"^\s*(yes|y|no|n|stop)\b\s*(?:#|f)?\s*(\d+)?", re.I)
 # ---------------------------------------------------------------- the engine
 
 class Engine:
-    def __init__(self, as_of, workdir, require_approval, sender):
+    def __init__(self, as_of, workdir, require_approval, sender, demo_phone=None, demo_partner="P-026",
+                 reply_min=REPLY_MIN):
         self.as_of = as_of
+        self.demo_phone = demo_phone              # demo: every text goes to this one phone, labeled
+        self.demo_partner = demo_partner          # demo: pickups texted from the demo phone come from this partner
+        self.reply_min = reply_min
         self.work = workdir
         self.require_approval = require_approval
         self.sender = sender                      # function(phone, body) for live mode, or None
@@ -143,6 +149,8 @@ class Engine:
     # ---- messaging
     def send(self, t, partner, body, why):
         phone = self.phone_of.get(partner, "")
+        if self.demo_phone:                       # one phone plays every partner: say who it's for
+            phone, body = self.demo_phone, f"[to {partner}] {body}"
         status = "sent"
         if self.require_approval:
             status = "queued: staff tap to send"
@@ -157,6 +165,13 @@ class Engine:
     # ---- inbound
     def inbound(self, t, phone, body):
         partner = self.contacts.get(phone)
+        if self.demo_phone and phone == self.demo_phone:
+            m = REPLY_RX.match(body)
+            if m and m.group(2):                  # demo: "YES 4" answers offer 4, whoever it went to
+                sh = self.shares.get(f"F{m.group(2)}")
+                if sh and sh["partner"]:
+                    partner = sh["partner"]
+            partner = partner or self.demo_partner
         self.log.append({"time": hhmm(t), "direction": "in", "partner": partner or "unknown", "phone": phone,
                          "body": body, "action": "", "status": "received"})
         if not partner:
@@ -238,7 +253,7 @@ class Engine:
         if sh["idx"] >= len(sh["choices"]):
             return self.no_taker(t, sh)
         p = sh["choices"][sh["idx"]]
-        sh["partner"], sh["deadline"] = p, t + timedelta(minutes=REPLY_MIN)
+        sh["partner"], sh["deadline"] = p, t + timedelta(minutes=self.reply_min)
         by = triage.fmt_day(triage.d(sh["by"]), self.as_of) if sh["by"] else "soon"
         where = f"pick up from {sh['collector']} ({sh['town']}) after {clock(sh['ready'])}, hand out by {by}"
         if sh["first_call"] and sh["idx"] == 0:
@@ -406,7 +421,7 @@ def simulate(args):
     work = os.path.join(args.out, "sms")
     if os.path.isdir(work):
         shutil.rmtree(work)
-    eng = Engine(as_of, work, args.require_approval, None)
+    eng = Engine(as_of, work, args.require_approval, None, args.demo_phone, args.demo_partner, args.reply_min)
     inbox = sorted(triage.read_csv(args.inbox), key=lambda r: r["received_at"])
     for r in inbox:
         t = datetime.combine(as_of, datetime.strptime(r["received_at"], "%H:%M").time())
@@ -453,38 +468,56 @@ def twilio_sender():
 
 
 def live(args):
-    """NOT YET TESTED against Twilio. Polls for new texts to the food bank's number every minute."""
+    """NOT YET TESTED against Twilio. Polls for new texts to the food bank's number and replies."""
     send, fetch = twilio_sender()
-    eng = Engine(date.today(), os.path.join(args.out, "sms_live"), args.require_approval, send)
-    seen = set()
-    print("Live texting (Twilio). Ctrl-C to stop. Outgoing texts:",
-          "queued for staff tap" if args.require_approval else "sent within staff-approved rules")
+    work = os.path.join(args.out, "sms_live")
+    if os.path.isdir(work):
+        shutil.rmtree(work)
+    eng = Engine(date.fromisoformat(args.as_of), work, args.require_approval, send,
+                 args.demo_phone, args.demo_partner, args.reply_min)
+    seen = {m["sid"] for m in fetch(datetime.utcnow() - timedelta(days=1))}   # ignore texts from before we started
+    print(f"Live texting (Twilio), data as of {args.as_of}. Checking every {args.poll}s. Ctrl-C to stop.")
+    if args.demo_phone:
+        print(f"  DEMO: every text goes to {args.demo_phone}, labeled [to P-xxx]. Pickups texted from it count as "
+              f"{args.demo_partner}; reply 'YES 4' / 'NO 4' from it to answer offer 4 as that partner.")
     while True:
-        now = datetime.now()
         try:
-            for m in sorted(fetch(now), key=lambda m: m.get("date_sent", "")):
+            for m in sorted(fetch(datetime.utcnow() - timedelta(days=1)), key=lambda m: m.get("date_sent", "")):
                 if m["sid"] in seen or m.get("direction") != "inbound":
                     continue
                 seen.add(m["sid"])
+                print(f"  {datetime.now():%H:%M:%S} text from {m['from']}: {m['body']}")
                 eng.inbound(datetime.now(), m["from"], m["body"])
         except Exception as e:
             print("  fetch failed:", e)
         eng.tick(datetime.now())
-        eng.write_outputs(os.path.join(args.out, "sms_live"))
-        time.sleep(60)
+        eng.write_outputs(work)
+        time.sleep(args.poll)
+
+
+def test_send(args):
+    """Send one text to check the Twilio settings."""
+    if not args.demo_phone:
+        sys.exit("Give the phone to text: python3 sms.py test-send --demo-phone +1XXXXXXXXXX")
+    send, _ = twilio_sender()
+    print(send(args.demo_phone, "MCFB triage: test text. If you got this, live texting is set up."))
 
 
 def main():
     ap = argparse.ArgumentParser(description="Automatic texting for in-field pickups.")
-    ap.add_argument("mode", nargs="?", default="simulate", choices=["simulate", "live"])
+    ap.add_argument("mode", nargs="?", default="simulate", choices=["simulate", "live", "test-send"])
     ap.add_argument("--as-of", default="2026-12-11")
     ap.add_argument("--inbox", default=os.path.join(HERE, "sms", "inbox_sample.csv"),
                     help="simulated incoming texts: received_at (HH:MM), from, body")
     ap.add_argument("--out", default="out")
     ap.add_argument("--require-approval", action="store_true",
                     help="queue every outgoing text for a staff tap instead of sending")
+    ap.add_argument("--demo-phone", help="demo: send every text to this phone (+1...), labeled with the partner")
+    ap.add_argument("--demo-partner", default="P-026", help="demo: partner a pickup texted from the demo phone is from")
+    ap.add_argument("--reply-min", type=int, default=REPLY_MIN, help="minutes partners have to reply (shorter for demos)")
+    ap.add_argument("--poll", type=int, default=60, help="live: seconds between checks for new texts")
     args = ap.parse_args()
-    (simulate if args.mode == "simulate" else live)(args)
+    {"simulate": simulate, "live": live, "test-send": test_send}[args.mode](args)
 
 
 if __name__ == "__main__":
