@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
-"""Near-date morning triage for the Montgomery County Food Bank (Impact Lab, Problem 1).
+"""Near-date triage for the Montgomery County Food Bank (Impact Lab, Problem 1).
 
-Reads warehouse/partner exports, ranks the pallets that die first, suggests up to
-3 partners for each with plain-word reasons, and writes a sheet staff approve.
-Nothing is sent and nothing is written to Primarius. Standard library only.
+Three ways in, one matcher:
+  1. Morning: the warehouse export. Ranks the pallets that die first.
+  2. Store-direct: expected perishables per store, from last week's pickups.
+  3. In-field: loads a partner already picked up at a store and can't use all of
+     (field/field_pickups.csv, one row per line, logged by staff from the partner's
+     text, call or photo).
+First-call partners (field/first_call.csv) have a standing yes and are suggested
+first. Suggests up to 3 partners per item with plain-word reasons, drafts messages,
+and writes sheets staff approve. Nothing is sent and nothing is written to
+Primarius. Standard library only.
 
     python3 triage.py --as-of 2026-12-11
     python3 triage.py --print-approved out/triage.csv   # pull sheet from staff-approved rows
@@ -25,6 +32,15 @@ TRUCK_MIN_WINDOW_START = "10:00"   # earlier trucks leave before staff can get a
 MOBILE_MARKET_EXTRA = 2     # most extra pallets to add to one mobile market
 FAIR_PENALTY = 15           # per pallet already given to a partner in this run
 GROUP_ORDER = {"Same-day": 0, "Soon": 1, "Inspect": 2}
+FIRST_CALL_BONUS = 40       # partner has a standing yes for this food (field/first_call.csv)
+# In-field pickups: days after the as-of date the food must be handed out by, per category.
+# Our assumption, not an MCFB rule (deli lasts ~24 hours, like store-direct).
+FIELD_LAST_GOOD = {"Deli / prepared": 0, "Meat / protein": 1, "Bakery": 2, "Produce": 2,
+                   "Dairy": 3, "Frozen prepared": 7, "Dry grocery": 7}
+FIELD_LEAD_MIN = 60         # minutes from the partner's report until another partner can collect
+FIELD_REPLY_MIN = 30        # in-field offers: reply window before staff move to choice #2
+BIG_LOAD_LBS = 4000         # food left to place in one load above this: flag "send an MCFB truck"
+FIELD_CHUNK_LBS = 900       # split bigger lines into about-one-pallet shares, so no site gets it all
 
 
 # ---------------------------------------------------------------- loading
@@ -146,11 +162,18 @@ def move_day_for(dist_date, as_of):
     return day
 
 
-def logistics(partner, dist, as_of, truck_today, store=None):
+def logistics(partner, dist, as_of, truck_today, store=None, site=None):
     """Can the food physically get there in time? Returns (ok, how_phrase, fail_phrase)."""
     dist_date = d(dist["date"])
     if dist_date == as_of and dist["start_time"] < TODAY_MIN_START:
         return False, None, f"opens {fmt_time(dist['start_time'])} today, too soon to approve and move food"
+    if site:
+        # In-field load: partner-to-partner handoff at the collecting partner's site.
+        if dist_date == as_of and dist["start_time"] < site["ready_after"]:
+            return False, None, (f"opens {fmt_time(dist['start_time'])} today, before the food can get "
+                                 f"there from {site['partner_id']}")
+        when = "today" if dist_date == as_of else f"before its {fmt_day(dist_date, as_of)} distribution"
+        return True, f"collects from {site['partner_id']} ({site['town']}) {when}", None
     if store:
         return True, f"collects at store {store} today", None
     move = move_day_for(dist_date, as_of)
@@ -177,14 +200,30 @@ def space_key(pallet):
     return "dry" if pallet["storage"] == "Dry" else "cold"
 
 
+def item_cats(pallet):
+    """Food categories in a pallet, a store-direct load, or an in-field line."""
+    return set(pallet["cats"]) if "cats" in pallet else {pallet["category"]}
+
+
+def first_call_ok(pid, pallet, ctx):
+    """Standing yes: the partner agreed ahead of time to take this kind of food, up to a daily amount."""
+    fc = ctx["first_call"].get(pid)
+    return bool(fc and item_cats(pallet) <= fc["cats"]
+                and ctx["given_lbs"][pid] + pallet["lbs_free"] <= fc["max_lbs"])
+
+
 def candidates_for(pallet, ctx):
-    """Rank partners for one pallet (or one store's expected perishables).
+    """Rank partners for one pallet, one store's expected perishables, or one in-field line.
     Returns (top 3, partners that failed only on getting the food there)."""
     partners, cal_by_partner, as_of = ctx["partners"], ctx["cal_by_partner"], ctx["as_of"]
     truck_today, given, used, given_lbs = ctx["truck_today"], ctx["given"], ctx["used"], ctx["given_lbs"]
-    store = pallet.get("store_id")
+    store = pallet.get("store_id") if "pickup_site" not in pallet else None
+    site = pallet.get("pickup_site")
     ranked, phone_push = [], []
     for pid, partner in partners.items():
+        if site and pid == site["partner_id"]:
+            continue                                   # the collecting partner already kept its share
+        fc = first_call_ok(pid, pallet, ctx)
         dists = [r for r in cal_by_partner.get(pid, [])
                  if as_of <= d(r["date"]) <= pallet["last_good"]]
         if not dists:
@@ -199,9 +238,11 @@ def candidates_for(pallet, ctx):
             continue                                   # filter: said no to same-day
         if store and partner["town"] != pallet["town"] and pallet.get("collector") != pid:
             continue                                   # filter: store-direct = same town (or already collects there)
+        if site and partner["town"] != site["town"] and not fc:
+            continue                                   # filter: in-field = same town as the load (first-call partners travel)
         best, fails = None, []
         for dist in sorted(dists, key=lambda r: (r["date"], r["start_time"])):
-            ok, how, fail = logistics(partner, dist, as_of, truck_today, store)
+            ok, how, fail = logistics(partner, dist, as_of, truck_today, store, site)
             if ok:
                 best = (dist, how)
                 break
@@ -218,6 +259,8 @@ def candidates_for(pallet, ctx):
             continue                                   # filter: far too much food for this site
 
         score, parts = 0, []
+        if fc:
+            score += FIRST_CALL_BONUS; parts.append(f"first-call partner (standing yes) +{FIRST_CALL_BONUS}")
         pts = max(30 - 10 * days_out, 0)
         score += pts; parts.append(f"distribution {fmt_day(dist_date, as_of)} +{pts}")
         pts = {"yes": 20, "call first": 10}.get(same_day, 0)
@@ -244,12 +287,19 @@ def candidates_for(pallet, ctx):
                 score += 10; parts.append("same town as store +10")
             if pallet.get("collector") == pid:
                 score += 15; parts.append("already collects here +15")
+        if site and partner["town"] == site["town"]:
+            score += 10; parts.append(f"same town as the load ({site['town']}) +10")
         if given[pid]:
             score -= FAIR_PENALTY * given[pid]
             parts.append(f"already offered {given[pid]} today -{FAIR_PENALTY * given[pid]}")
 
         reason = [f"Distributes {fmt_day(dist_date, as_of)} {fmt_time(dist['start_time'])} "
                   f"({dist['distribution_type']}, {hh} households)", store_phrase, how]
+        if fc:
+            reason.insert(0, "First-call partner (standing yes for "
+                          + "/".join(sorted(ctx["first_call"][pid]["cats"])) + ")")
+        if site and partner["town"] == site["town"]:
+            reason.append(f"same town as the load ({site['town']})")
         reason.append({"yes": "same-day: yes", "call first": "same-day: call first"}.get(
             same_day, "same-day: unknown"))
         if flips >= 2:
@@ -268,7 +318,7 @@ def candidates_for(pallet, ctx):
         ranked.append({
             "partner_id": pid, "score": score, "score_detail": "; ".join(parts),
             "reason": ", ".join(reason) + ".", "dist": dist, "how": how,
-            "same_day": same_day or "unknown",
+            "same_day": same_day or "unknown", "first_call": fc,
         })
     ranked.sort(key=lambda c: (-c["score"], c["dist"]["date"], c["partner_id"]))
     return ranked[:3], phone_push
@@ -336,10 +386,26 @@ STORE_COLUMNS = [
 
 # ---------------------------------------------------------------- step 4: outputs
 
+def reply_lines(ref, c, reply_by):
+    """First-call partners get a heads-up under their standing yes; everyone else gets a question."""
+    if c.get("first_call"):
+        return [
+            "You have a standing yes with us for this kind of food, so we've set this aside for you.",
+            f"   STOP {ref}    if you can't take it this time",
+            f"Please tell us by {reply_by} if you can't, so we can offer it to another partner.",
+        ]
+    return [
+        "Can you take it? Just reply:",
+        f"   YES {ref}   to take it",
+        f"   NO {ref}    if you can't",
+        f"Please reply by {reply_by} so we can offer it to another partner if needed.",
+    ]
+
+
 def offer_text(p, c, as_of, reply_by):
     dist = c["dist"]
     lines = [
-        f"Subject: Food offer for {fmt_day(d(dist['date']), as_of)}: {p['item_description']}, about {p['lbs_free']:,} lbs ({p['pallet_id']})",
+        f"Subject: {'Heads-up (standing yes)' if c.get('first_call') else 'Food offer'} for {fmt_day(d(dist['date']), as_of)}: {p['item_description']}, about {p['lbs_free']:,} lbs ({p['pallet_id']})",
         "",
         f"Hello {c['partner_id']} team,",
         "",
@@ -355,12 +421,110 @@ def offer_text(p, c, as_of, reply_by):
         lines.append(f"It would need to be picked up at the MCFB dock {c['how'].split('dock ')[-1]}.")
     else:
         lines.append(f"We would arrange a delivery stop ({c['how'].replace('needs a delivery stop ', '')}).")
+    lines += [""] + reply_lines(p["pallet_id"], c, reply_by) + [""]
     lines += [
+        "Thank you,",
+        "[Staff name], Retail Sourcing, Montgomery County Food Bank",
         "",
-        f"Can you take it? Just reply:",
-        f"   YES {p['pallet_id']}   to take it",
-        f"   NO {p['pallet_id']}    if you can't",
-        f"Please reply by {reply_by} so we can offer it to another partner if needed.",
+        "---- STAFF ONLY, delete before sending ----",
+        f"Why this partner: {c['reason']}",
+        f"Score: {c['score']} ({c['score_detail']})",
+        "Check the food yourself before offering. If NO (or STOP) or no reply, offer to choice #2 on the triage sheet.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+# ---------------------------------------------------------------- in-field partner pickups
+
+def read_first_call(path):
+    """Standing-yes partners kept by staff: partner_id -> {cats, max_lbs}."""
+    if not os.path.exists(path):
+        return {}
+    return {r["partner_id"]: {"cats": {c.strip() for c in r["categories"].split(";") if c.strip()},
+                              "max_lbs": num(r["max_lbs_per_day"])}
+            for r in read_csv(path)}
+
+
+def build_field_lines(rows, partners, as_of):
+    """One item per line of a load a partner already picked up. The food sits at the collecting
+    partner's site, so other partners collect from there (partner-to-partner handoff)."""
+    lines = []
+    for r in rows:
+        if not r["reported_at"].startswith(as_of.isoformat()):
+            continue
+        pid = r["collected_by"]
+        site_partner = partners.get(pid, {})
+        hh, mm = map(int, r["reported_at"][11:16].split(":"))
+        ready = hh * 60 + mm + FIELD_LEAD_MIN
+        est = int(num(r["est_lbs"]))
+        kept = min(int(num(r["kept_by_collector"])), est)
+        cat = r["category"]
+        flags = []
+        if cat not in FIELD_LAST_GOOD and cat != "Non-food":
+            flags.append(f"Category '{cat}' has no shelf-life rule: treated as same-day.")
+        if r["contents_checked"] != "yes" and cat != "Non-food":
+            flags.append("Contents not fully checked: the receiving partner checks before handing out.")
+        if r["weight_basis"] != "weighed" and cat != "Non-food":
+            flags.append("Weight estimated by the partner.")
+        free = est - kept
+        n = max(-(-free // FIELD_CHUNK_LBS), 1)          # shares of about one pallet each
+        for i in range(n):
+            share = free // n + (1 if i < free % n else 0)
+            lines.append({
+                **r,
+                "part": f"{i + 1}/{n}" if n > 1 else "",
+                "load_line": f"{r['load_id']}#{r['line']}" + (f".{i + 1}" if n > 1 else ""),
+                "category": cat, "storage": r["storage"],
+                "est": share + (kept if i == 0 else 0), "kept": kept if i == 0 else 0, "lbs_free": share,
+                "needs_freezer": False,
+                "last_good": as_of + timedelta(days=FIELD_LAST_GOOD.get(cat, 0)),
+                "pickup_site": {"partner_id": pid, "town": site_partner.get("town", ""),
+                                "ready_after": f"{min(ready // 60, 23):02d}:{ready % 60:02d}"},
+                "flags": list(flags),
+            })
+    # load-level check: too much for partners to absorb?
+    left = Counter()
+    for ln in lines:
+        if ln["category"] != "Non-food":
+            left[ln["load_id"]] += ln["lbs_free"]
+    for ln in lines:
+        if left[ln["load_id"]] > BIG_LOAD_LBS and ln["category"] != "Non-food":
+            ln["flags"].append(f"Big load: {left[ln['load_id']]:,} lbs left to place. "
+                               "Consider sending an MCFB refrigerated truck.")
+    lines.sort(key=lambda x: (x["reported_at"], x["last_good"], x["load_id"], int(num(x["line"])), x["part"]))
+    return lines
+
+
+def field_next_move(ln, mobile_markets, phone_push, as_of, mm_used):
+    if ln["storage"] != "Dry" or ln["lbs_free"] >= 500 or any(f.startswith("Big load") for f in ln["flags"]):
+        return ("MCFB truck", f"Send an MCFB refrigerated truck to collect from {ln['collected_by']} "
+                f"({ln['pickup_site']['town']}) and bring it to the warehouse for sorting and tomorrow's list.")
+    return next_move(ln, mobile_markets, phone_push, as_of, mm_used)
+
+
+def field_offer_text(ln, c, as_of):
+    dist = c["dist"]
+    hh, mm = map(int, ln["reported_at"][11:16].split(":"))
+    t = hh * 60 + mm + FIELD_REPLY_MIN
+    reply_by = fmt_time(f"{min(t // 60, 23):02d}:{t % 60:02d}")   # short window: this food is in a partner's van
+    ref = ln["load_line"]
+    head = "Heads-up (standing yes)" if c["first_call"] else "Food offer"
+    lines = [
+        f"Subject: {head} for {fmt_day(d(dist['date']), as_of)}: {ln['category']}, about {ln['lbs_free']:,} lbs ({ref})",
+        "",
+        f"Hello {c['partner_id']} team,",
+        "",
+        f"Partner {ln['collected_by']} picked up food at a store today and has more than it can use: "
+        f"{ln['category'].lower()}, about {ln['lbs_free']:,} lbs ({ln['storage'].lower()}). "
+        f"It should be handed out by {fmt_day(ln['last_good'], as_of)}.",
+        f"We thought of you for your {dist['distribution_type'].lower()} "
+        f"{fmt_day(d(dist['date']), as_of)} at {fmt_time(dist['start_time'])}.",
+        f"Pick it up from {ln['collected_by']} in {ln['pickup_site']['town']} "
+        f"(after {fmt_time(ln['pickup_site']['ready_after'])} today). We'll confirm the time with both of you.",
+    ]
+    if ln["contents_checked"] != "yes":
+        lines.append("Some boxes weren't checked all the way down, so please look it over before handing it out.")
+    lines += [""] + reply_lines(ref, c, reply_by) + [
         "",
         "Thank you,",
         "[Staff name], Retail Sourcing, Montgomery County Food Bank",
@@ -368,9 +532,51 @@ def offer_text(p, c, as_of, reply_by):
         "---- STAFF ONLY, delete before sending ----",
         f"Why this partner: {c['reason']}",
         f"Score: {c['score']} ({c['score_detail']})",
-        "Check the food yourself before offering. If NO or no reply, offer to choice #2 on the triage sheet.",
+        "If NO (or STOP) or no reply, offer to choice #2 on field_pickups.csv.",
     ]
     return "\n".join(lines) + "\n"
+
+
+def collector_text(load_id, lns, as_of):
+    """Draft back to the partner who collected: who is coming for what."""
+    first = lns[0]
+    lines = [f"Subject: Your pickup {load_id}: where it's going", "",
+             f"Hello {first['collected_by']} team,", "",
+             f"Thank you for picking up all of it at store {first['store_id']}. Here's the plan for what you can't use:", ""]
+    for ln in lns:
+        if ln["status"] in ("Assigned (first call)", "Matched"):
+            c = ln["choices"][0]
+            lines.append(f" - {ln['category']}, about {ln['lbs_free']:,} lbs: {c['partner_id']} will collect from you "
+                         f"(after {fmt_time(ln['pickup_site']['ready_after'])}), once they confirm.")
+        elif ln["status"] == "No match":
+            lines.append(f" - {ln['category']}, about {ln['lbs_free']:,} lbs: {ln['next_move'][1]}")
+        elif ln["status"] == "Needs a person":
+            lines.append(f" - {ln['note'] or ln['category']}: our staff are finding a taker. Please hold it for now.")
+        elif ln["status"] == "Kept by collector":
+            lines.append(f" - {ln['category']}: yours to keep.")
+    if any(ln["kept"] for ln in lns if ln["status"] != "Kept by collector"):
+        lines.append(" - The share you said you'd keep is yours.")
+    lines += ["", "We'll text you each pickup time as partners confirm.", "",
+              "[Staff name], Retail Sourcing, Montgomery County Food Bank", "",
+              "---- STAFF ONLY: send after the receiving partners confirm. ----"]
+    return "\n".join(lines) + "\n"
+
+
+FIELD_COLUMNS = [
+    "load_id", "line", "part", "reported_at", "collected_by", "how_reported", "store_id", "store_type", "pickup_town",
+    "category", "storage", "reported_lbs", "kept_by_collector", "lbs_to_place", "weight_basis",
+    "contents_checked", "must_distribute_by", "status", "flags",
+    "choice1_partner", "choice1_reason", "choice1_score",
+    "choice2_partner", "choice2_reason", "choice2_score",
+    "choice3_partner", "choice3_reason", "choice3_score",
+    "next_move", "next_move_detail", "approved_partner", "response", "staff_notes",
+]
+
+LOADS_REPORT_COLUMNS = [
+    "pickup_date", "load_id", "store_id", "store_type", "collected_by", "how_reported", "category",
+    "reported_lbs", "weight_basis", "counts_as_food_lbs", "kept_by_collector", "proposed_destination",
+    "status", "picked_up_100pct", "entered_in_primarius", "staff_initials",
+]
 
 
 TRIAGE_COLUMNS = [
@@ -459,7 +665,46 @@ def store_section(store_results, as_of):
             f"<tbody>{''.join(rows)}</tbody></table>")
 
 
-def demo_html(results, counts, as_of, inputs, store_results=()):
+def field_section(field_lines, fc, as_of):
+    if not field_lines:
+        return ""
+    esc = lambda x: html.escape(str(x))
+    badge = {"Assigned (first call)": "ok", "Matched": "ok", "No match": "warn",
+             "Needs a person": "crit", "Kept by collector": "ok"}
+    rows = []
+    for ln in field_lines:
+        inp = (f"<b>{esc(ln['load_line'])}</b> {esc(ln['category'])} · {esc(ln['storage'])}<br>"
+               f"<span class=m>{esc(ln['collected_by'])} picked up at store {esc(ln['store_id'])} "
+               f"({esc(ln['store_type'])}) · reported {esc(ln['reported_at'][11:])} by {esc(ln['how_reported'])}</span><br>"
+               f"{ln['est']:,} lbs reported · {ln['kept']:,} kept by {esc(ln['collected_by'])} · "
+               f"<b>{ln['lbs_free']:,} to place</b><br><span class=m>{esc(ln['note'])}</span>")
+        out = f"<span class='b {badge[ln['status']]}'>{esc(ln['status'])}</span>"
+        if ln["category"] != "Non-food":
+            out += f" <span class=m>hand out by {esc(fmt_day(ln['last_good'], as_of))}</span>"
+        if ln["choices"]:
+            out += "<ol>" + "".join(f"<li><b>{esc(c['partner_id'])}</b> ({c['score']}): {esc(c['reason'])}</li>"
+                                    for c in ln["choices"]) + "</ol>"
+        if ln["next_move"]:
+            out += f"<div><b>{esc(ln['next_move'][0])}:</b> {esc(ln['next_move'][1])}</div>"
+        if ln["flags"]:
+            out += "<div class=f>" + "<br>".join("⚠ " + esc(f) for f in ln["flags"]) + "</div>"
+        rows.append(f"<tr><td>{inp}</td><td class=arrow>→</td><td>{out}</td></tr>")
+    return (f"<h1 style='margin-top:28px'>In-field pickups: a partner has more than it can use</h1>"
+            f"<div class=m>Partners must take 100% of a store's donation. Staff log the partner's text, call or photo "
+            f"in field/field_pickups.csv; the same rules then find who can collect the rest from that partner. "
+            f"First-call partners (standing yes) are suggested first. Non-food goes to staff.</div>"
+            f"<div class=kpis><div class=k><b>{fc['loads']}</b>loads reported ({fc['lines']} lines)</div>"
+            f"<div class=k><b>{fc['first_call']}</b>assigned to first-call partners</div>"
+            f"<div class=k><b>{fc['matched']}</b>matched with reasons</div>"
+            f"<div class=k><b>{fc['no_match']}</b>no match: next move given</div>"
+            f"<div class=k><b>{fc['person']}</b>need a person (non-food)</div>"
+            f"<div class='k eq'>kept {fc['kept_lbs_label']} + placed {fc['placed']:,} + moved {fc['moved']:,} = "
+            f"{fc['reported']:,} lbs reported ✓</div></div>"
+            f"<table><thead><tr><th>Input: what the partner reported</th><th></th><th>Output: who could collect it (staff decide)</th></tr></thead>"
+            f"<tbody>{''.join(rows)}</tbody></table>")
+
+
+def demo_html(results, counts, as_of, inputs, store_results=(), field_html=""):
     def esc(x):
         return html.escape(str(x))
     rows = []
@@ -522,6 +767,7 @@ ol {{ margin: 6px 0; padding-left: 20px; }} .f {{ margin-top: 6px; font-size: 12
 </div>
 <table><thead><tr><th>Input: pallet row from the warehouse export</th><th></th><th>Output: what the tool suggests (staff decide)</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table>
+{field_html}
 {store_section(store_results, as_of)}
 </body></html>"""
 
@@ -554,8 +800,9 @@ def run(args):
     urgent = build_morning_list(inventory, as_of)
     week_end = as_of + timedelta(days=6)
     flips = Counter(r["partner_id"] for r in calendar if as_of <= d(r["date"]) <= week_end)
+    first_call = read_first_call(os.path.join(args.field, "first_call.csv"))
     ctx = {"partners": partners, "cal_by_partner": cal_by_partner, "as_of": as_of,
-           "truck_today": truck_today, "flips": flips,
+           "truck_today": truck_today, "flips": flips, "first_call": first_call,
            "given": Counter(), "used": Counter(), "given_lbs": Counter()}
     given, used, given_lbs = ctx["given"], ctx["used"], ctx["given_lbs"]
     mm_used = Counter()
@@ -641,8 +888,106 @@ def run(args):
     write_csv(os.path.join(out, "no_match.csv"), TRIAGE_COLUMNS, nomatch_rows)
     write_csv(os.path.join(out, "inspect.csv"), TRIAGE_COLUMNS, inspect_rows)
 
-    # ---- store-direct: perishables that should skip the dock (matched after warehouse pallets,
-    #      so food already on hand gets first call on partner capacity)
+    # ---- in-field pickups: food a partner already has in hand, so it goes before the store-direct
+    #      estimates and shares the same fairness, space and first-call counters
+    field_lines, field_counts = [], None
+    field_path = os.path.join(args.field, "field_pickups.csv")
+    if os.path.exists(field_path):
+        field_lines = build_field_lines(read_csv(field_path), partners, as_of)
+        for ln in field_lines:
+            ln["choices"], ln["next_move"] = [], None
+            if ln["category"] == "Non-food":
+                ln["status"] = "Needs a person"
+                ln["next_move"] = ("Non-food list", "Not food: staff offer it to the non-food list "
+                                   "(shelters, schools, charity stores). Kept out of food pounds.")
+            elif ln["lbs_free"] <= 0:
+                ln["status"] = "Kept by collector"
+            else:
+                top, phone_push = candidates_for(ln, ctx)
+                if top:
+                    ln["status"] = "Assigned (first call)" if top[0]["first_call"] else "Matched"
+                    ln["choices"] = top
+                    given[top[0]["partner_id"]] += 1
+                    used[(top[0]["partner_id"], space_key(ln))] += 1
+                    given_lbs[top[0]["partner_id"]] += ln["lbs_free"]
+                else:
+                    ln["status"] = "No match"
+                    ln["next_move"] = field_next_move(ln, mobile_markets, phone_push, as_of, mm_used)
+        st = Counter(ln["status"] for ln in field_lines)
+        field_counts = {"lines": len(field_lines), "loads": len({ln["load_id"] for ln in field_lines}),
+                        "first_call": st["Assigned (first call)"], "matched": st["Matched"],
+                        "no_match": st["No match"], "person": st["Needs a person"], "kept_lines": st["Kept by collector"]}
+        placed = sum(ln["lbs_free"] for ln in field_lines if ln["status"] in ("Assigned (first call)", "Matched"))
+        moved = sum(ln["lbs_free"] for ln in field_lines if ln["status"] in ("No match", "Needs a person"))
+        kept = sum(ln["kept"] for ln in field_lines)
+        reported = sum(ln["est"] for ln in field_lines)
+        field_counts.update(reported=reported, placed=placed, moved=moved, kept=kept)
+        if (field_counts["first_call"] + field_counts["matched"] + field_counts["no_match"]
+                + field_counts["person"] + field_counts["kept_lines"] != field_counts["lines"]
+                or kept + placed + moved != reported):
+            sys.exit(f"FIELD RECONCILIATION FAILED: {field_counts}. Not writing outputs.")
+
+        field_rows, report_rows = [], []
+        for ln in field_lines:
+            row = {
+                "load_id": ln["load_id"], "line": ln["line"], "part": ln["part"], "reported_at": ln["reported_at"],
+                "collected_by": ln["collected_by"], "how_reported": ln["how_reported"],
+                "store_id": ln["store_id"], "store_type": ln["store_type"],
+                "pickup_town": ln["pickup_site"]["town"], "category": ln["category"], "storage": ln["storage"],
+                "reported_lbs": ln["est"], "kept_by_collector": ln["kept"], "lbs_to_place": ln["lbs_free"],
+                "weight_basis": ln["weight_basis"], "contents_checked": ln["contents_checked"],
+                "must_distribute_by": ln["last_good"].isoformat() if ln["category"] != "Non-food" else "",
+                "status": ln["status"], "flags": " | ".join(ln["flags"]),
+            }
+            for i, c in enumerate(ln["choices"], 1):
+                row[f"choice{i}_partner"] = c["partner_id"]
+                row[f"choice{i}_reason"] = c["reason"]
+                row[f"choice{i}_score"] = c["score"]
+            if ln["next_move"]:
+                row["next_move"], row["next_move_detail"] = ln["next_move"]
+            field_rows.append(row)
+            if ln["choices"]:
+                c = ln["choices"][0]
+                fn = os.path.join(out, "offers", f"FIELD_{ln['load_line'].replace('#', '_')}_{c['partner_id']}.txt")
+                with open(fn, "w", encoding="utf-8") as f:
+                    f.write(field_offer_text(ln, c, as_of))
+        by_load, by_line = defaultdict(list), defaultdict(list)
+        for ln in field_lines:
+            by_load[ln["load_id"]].append(ln)
+            by_line[(ln["load_id"], ln["line"])].append(ln)
+        for (load_id, line_no), parts in by_line.items():
+            first = parts[0]
+            dests = []
+            for ln in parts:
+                if ln["choices"]:
+                    dests.append(f"{ln['lbs_free']:,} to {ln['choices'][0]['partner_id']} (proposed)")
+                elif ln["next_move"] and ln["category"] != "Non-food":
+                    dests.append(f"{ln['lbs_free']:,} to {ln['next_move'][0]}")
+                elif ln["next_move"]:
+                    dests.append(ln["next_move"][0])
+            if first["kept"]:
+                dests.insert(0, f"{first['kept']:,} kept by {first['collected_by']}")
+            statuses = sorted({ln["status"] for ln in parts})
+            food = first["category"] != "Non-food"
+            report_rows.append({
+                "pickup_date": first["reported_at"][:10], "load_id": load_id, "store_id": first["store_id"],
+                "store_type": first["store_type"], "collected_by": first["collected_by"],
+                "how_reported": first["how_reported"], "category": first["category"],
+                "reported_lbs": sum(ln["est"] for ln in parts) if food else "",
+                "weight_basis": first["weight_basis"], "counts_as_food_lbs": "yes" if food else "no",
+                "kept_by_collector": first["kept"], "proposed_destination": "; ".join(dests),
+                "status": " + ".join(statuses),
+                "picked_up_100pct": "yes" if first["took_all"] == "yes" else "CHECK",
+            })
+        for load_id, lns in by_load.items():
+            with open(os.path.join(out, "offers", f"FIELD_{load_id}_to_collector_{lns[0]['collected_by']}.txt"),
+                      "w", encoding="utf-8") as f:
+                f.write(collector_text(load_id, lns, as_of))
+        write_csv(os.path.join(out, "field_pickups.csv"), FIELD_COLUMNS, field_rows)
+        write_csv(os.path.join(out, "daily_loads_report.csv"), LOADS_REPORT_COLUMNS, report_rows)
+
+    # ---- store-direct: perishables that should skip the dock (matched after warehouse pallets and
+    #      in-field loads, so food already in hand gets first call on partner capacity)
     store_rows, store_results = [], []
     pickups_path = os.path.join(dd, "p1_store_pickups_week.csv")
     zips_path = os.path.join(dd, "shared_zip_codes.csv")
@@ -680,8 +1025,13 @@ def run(args):
         f.write(pull_sheet_html(pull_rows, "Near-date pull sheet: DRAFT",
                                 "DRAFT: not yet approved. Pull only after the office confirms the partner said YES.",
                                 label))
+    field_html = ""
+    if field_counts:
+        field_counts["kept_lbs_label"] = f"{field_counts['kept']:,}"
+        field_html = field_section(field_lines, field_counts, as_of)
+        inputs = inputs + ["field/field_pickups.csv"] + (["field/first_call.csv"] if first_call else [])
     with open(os.path.join(out, "demo.html"), "w", encoding="utf-8") as f:
-        f.write(demo_html(results, counts, as_of, inputs, store_results))
+        f.write(demo_html(results, counts, as_of, inputs, store_results, field_html))
 
     lbs = lambda st: sum(r["pallet"]["lbs_free"] for r in results if r["status"] == st)
     print(f"Near-date triage · {label}")
@@ -701,7 +1051,20 @@ def run(args):
               f"{len(store_rows)} stores, {sum(r['expected_lbs'] for r in store_rows):,} lbs perishables")
         print(f"    a nearby partner could collect at the store: {len(sm)} stores, "
               f"{sum(r['expected_lbs'] for r in sm):,} lbs (skips the dock) -> store_direct.csv")
-    print("  Nothing was sent. Staff approve in triage.csv / store_direct.csv (approved_partner, response).")
+    if field_counts:
+        fc = field_counts
+        print(f"  in-field pickups: {fc['loads']} loads, {fc['lines']} lines, {fc['reported']:,} lbs reported")
+        print(f"    assigned to first-call partners: {fc['first_call']:>3}")
+        print(f"    matched with reasons:            {fc['matched']:>3}")
+        print(f"    no match, next move:             {fc['no_match']:>3}")
+        print(f"    needs a person (non-food):       {fc['person']:>3}")
+        print(f"    kept by the collecting partner:  {fc['kept']:,} lbs")
+        print(f"  field reconciliation: kept {fc['kept']:,} + placed {fc['placed']:,} + moved {fc['moved']:,} "
+              f"= {fc['reported']:,} lbs reported  OK")
+        print(f"  wrote field_pickups.csv, daily_loads_report.csv, offers/FIELD_* drafts "
+              f"({len(first_call)} first-call partners read)")
+    print("  Nothing was sent. Staff approve in triage.csv / store_direct.csv / field_pickups.csv "
+          "(approved_partner, response).")
 
 
 def print_approved(args):
@@ -727,6 +1090,8 @@ def main():
     ap.add_argument("--as-of", default="2026-12-11", help="morning of the export, YYYY-MM-DD")
     ap.add_argument("--data", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "data"))
     ap.add_argument("--out", default="out")
+    ap.add_argument("--field", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "field"),
+                    help="folder with field_pickups.csv (partner-reported loads) and first_call.csv")
     ap.add_argument("--reply-by", default="11:00 AM", help="reply cutoff printed in offer drafts")
     ap.add_argument("--print-approved", metavar="TRIAGE_CSV",
                     help="build the pull sheet from rows staff filled in approved_partner")

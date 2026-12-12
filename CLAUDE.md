@@ -32,7 +32,9 @@ One pass in `run()`:
 3. **Shared run state** lives in `ctx` (`given`, `used`, `given_lbs` Counters). Warehouse pallets are matched first, then store loads, so fairness and capacity span both. The caller, not `candidates_for`, increments the counters for the #1 pick.
 4. **No-match**: `next_move()` falls through mobile market (capped by `MOBILE_MARKET_EXTRA`) → phone push (partners that failed only on logistics) → Houston Food Bank.
 5. **Store-direct**: `build_store_loads()` estimates today's perishables per store from the same weekday last week in `p1_store_pickups_week.csv`. Deli means it must go to a distribution today.
-6. **Outputs**: `triage.csv`, `store_direct.csv`, `no_match.csv`, `inspect.csv`, `offers/*.txt` (only for Matched #1; the folder is wiped each run), `warehouse_pull.html`, `demo.html`.
+6. **In-field**: `build_field_lines()` reads `field/field_pickups.csv` (partner-reported loads) and splits lines into ≤ `FIELD_CHUNK_LBS` shares. Each share carries `pickup_site`, which makes `candidates_for` use partner-to-partner logistics, exclude the collector, and require the same town unless the partner is first-call. Matched after warehouse pallets, before store-direct. It has its own reconciliation (lines and lbs) and writes `field_pickups.csv`, `daily_loads_report.csv` and `offers/FIELD_*`.
+7. **First-call**: `read_first_call()` loads `field/first_call.csv` into `ctx["first_call"]`. `first_call_ok()` adds `FIRST_CALL_BONUS` in every way in, and drafts switch to a heads-up via `reply_lines()`.
+8. **Outputs**: `triage.csv`, `store_direct.csv`, `no_match.csv`, `inspect.csv`, `offers/*.txt` (only for Matched #1; the folder is wiped each run), `warehouse_pull.html`, `demo.html`, plus the in-field files above.
 
 Tunable assumptions are module constants at the top (`TODAY_MIN_START`, `TRUCK_MIN_WINDOW_START`, `LBS_PER_HOUSEHOLD_MAX`, etc.). They are listed in the README as assumptions to confirm with MCFB staff; update the README if you change them.
 
@@ -43,6 +45,8 @@ Tunable assumptions are module constants at the top (`TODAY_MIN_START`, `TRUCK_M
 - `location` `DOCK` starts with "D", like dry racks. `cold_storage_pallets` can be `0.5`. A partner can appear twice on one day's delivery sheet.
 - `p3_delivery_sheets.csv` is a Problem 3 file borrowed as the "truck already going today" signal.
 - The calendar has Saturday distributions but no Sundays. The code assumes the dock and trucks run Mon–Fri (`move_day_for`).
+
+`field/` holds our made-up in-field sample (`field_pickups.csv`) and the first-call list (`first_call.csv`). Unlike `data/`, these are ours to edit.
 
 ## Hard constraints (set by MCFB; do not violate)
 
