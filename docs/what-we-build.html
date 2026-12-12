@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Near-date food: what we're building</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-0: #f6f6f4; --surface-1: #ffffff; --border: #e2e2df;
+  --text-primary: #191919; --text-secondary: #666666;
+  --series-1: #257de0;
+  --critical: #dc3c3d; --serious: #f18a59; --warning: #fbb315; --good: #0aac23;
+  --human-bg: #eef6ff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-0: #111111; --surface-1: #191919; --border: #333333;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --series-1: #338ced; --human-bg: #14263d;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface-0: #111111; --surface-1: #191919; --border: #333333;
+  --text-primary: #efefef; --text-secondary: #9c9c9c; --series-1: #338ced; --human-bg: #14263d;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root { background: var(--surface-0); color: var(--text-primary);
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 28px; min-height: 100vh; }
+.wrap { max-width: 1160px; margin: 0 auto; }
+h1 { font-size: 26px; margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 0 0 10px; }
+h3 { font-size: 14px; margin: 0 0 6px; }
+.sub { color: var(--text-secondary); margin: 0 0 20px; }
+.one { font-size: 18px; margin: 0 0 4px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+.muted { color: var(--text-secondary); font-size: 13px; }
+.small { font-size: 12.5px; }
+code { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--surface-0); border: 1px solid var(--border); padding: 0 5px; border-radius: 4px; }
+
+/* pipeline */
+.pipe { display: grid; grid-template-columns: 1fr 24px 1.35fr 24px 1.5fr 24px 1.25fr; align-items: stretch; margin-bottom: 18px; }
+.arrow { display: flex; align-items: center; justify-content: center; color: var(--text-secondary); font-size: 18px; }
+.stage-n { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .5px; }
+.file { border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; margin-top: 8px; font-size: 12.5px; }
+.file b { display: block; font: 600 12px ui-monospace, Menlo, monospace; }
+.file span { color: var(--text-secondary); }
+
+/* segmented bar */
+.seg { display: flex; gap: 2px; height: 46px; margin: 10px 0 8px; }
+.seg div { border-radius: 4px; display: flex; align-items: center; justify-content: center; font-weight: 650; color: #191919; font-size: 14px; }
+.legend { display: grid; gap: 6px; font-size: 13px; }
+.legend div { display: flex; gap: 8px; align-items: flex-start; }
+.sw { width: 12px; height: 12px; border-radius: 3px; flex: none; margin-top: 3px; }
+
+/* filters */
+.filter { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; margin: 6px 0; }
+.x { color: var(--critical); font-weight: 700; flex: none; width: 14px; }
+.rank { counter-reset: r; padding: 0; margin: 6px 0 0; list-style: none; font-size: 13px; }
+.rank li { counter-increment: r; margin: 4px 0; display: flex; gap: 8px; }
+.rank li::before { content: counter(r); flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--series-1); color: #fff; font-size: 11px; display: flex; align-items: center; justify-content: center; font-weight: 700; margin-top: 1px; }
+.example { margin-top: 10px; border: 1px dashed var(--border); border-radius: 8px; padding: 9px 10px; font-size: 12.5px; }
+.example .t { font-weight: 650; }
+.example ol { margin: 4px 0 0; padding-left: 18px; }
+.illus { font-size: 11px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .4px; }
+
+/* outputs */
+.out { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-top: 8px; font-size: 12.5px; }
+.out > b:first-child { display: block; font: 600 12px ui-monospace, Menlo, monospace; }
+.who { display: inline-block; margin-top: 4px; font-size: 11.5px; font-weight: 600; padding: 1px 7px; border-radius: 99px; background: var(--human-bg); border: 1px solid var(--series-1); }
+
+/* bottom row */
+.row3 { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+.eq { font-size: 20px; font-weight: 650; text-align: center; margin: 12px 0 6px; font-variant-numeric: tabular-nums; }
+.eq span { color: var(--text-secondary); font-weight: 400; }
+.human { background: var(--human-bg); border-color: var(--series-1); }
+.human ul { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; }
+.guard { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.g { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: var(--surface-1); font-size: 13px; }
+.g b { display: block; margin-bottom: 2px; }
+.next { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.next div { border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-size: 12.5px; }
+.next div b { display: block; }
+.foot { font-size: 12px; color: var(--text-secondary); margin-top: 14px; }
+@media (max-width: 900px) { .pipe { grid-template-columns: 1fr; } .arrow { transform: rotate(90deg); height: 24px; } .row3, .guard { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="viz-root"><div class="wrap">
+
+<h1>Near-date food: what we're building</h1>
+<p class="one"><b>Every morning, this tool tells staff which food dies first and who can take it today.</b></p>
+<p class="sub">For the <b>Retail Sourcing Coordinator</b>, who approves and sends. Warehouse leads get a paper sheet. Run: <code>python3 triage.py --as-of 2026-12-11</code> · plain Python, no API key, no network.</p>
+
+<!-- PIPELINE -->
+<div class="pipe">
+  <div class="card">
+    <div class="stage-n">In · exports only</div>
+    <h2>Morning exports</h2>
+    <div class="file"><b>p1_inventory_on_hand.csv</b><span>309 pallets: days left, lbs, cases promised, sort dates</span></div>
+    <div class="file"><b>shared_partners.csv</b><span>95 partners: cooler, freezer, storage, same-day OK</span></div>
+    <div class="file"><b>shared_distribution_calendar.csv</b><span>who distributes when (cancelled rows skipped)</span></div>
+    <div class="file"><b>p3_delivery_sheets.csv</b><span>today's truck stops</span></div>
+  </div>
+  <div class="arrow">→</div>
+
+  <div class="card">
+    <div class="stage-n">Step 1</div>
+    <h2>Morning list: what dies first</h2>
+    <div class="muted small">48 pallets with ≤ 3 days left, sorted by days left, then pounds to place</div>
+    <div class="seg" role="img" aria-label="48 urgent pallets: 22 same-day, 11 soon, 15 inspect">
+      <div style="flex:22;background:var(--serious)">22</div>
+      <div style="flex:11;background:var(--warning)">11</div>
+      <div style="flex:15;background:var(--critical);color:#fff">15</div>
+    </div>
+    <div class="legend">
+      <div><span class="sw" style="background:var(--serious)"></span><span><b>⏱ Same-day: 1–2 days.</b> Top of the sheet. Can't survive the 48-hour portal cycle.</span></div>
+      <div><span class="sw" style="background:var(--warning)"></span><span><b>◔ Soon: 3 days.</b></span></div>
+      <div><span class="sw" style="background:var(--critical)"></span><span><b>✕ Inspect: 0 days or less.</b> Not offered. Staff do a food-safety check.</span></div>
+    </div>
+    <div class="example" style="margin-top:12px">
+      <div class="t">Also on every row</div>
+      <div>⚠ <b>Date-trap flag</b> on 14 sorted boxes whose donation date is older than the food.</div>
+      <div>◐ <b>Only unpromised pounds</b> are offered. 27 pallets already have cases on open orders.</div>
+    </div>
+  </div>
+  <div class="arrow">→</div>
+
+  <div class="card">
+    <div class="stage-n">Step 2</div>
+    <h2>Match: who can take it in time</h2>
+    <h3>Hard filters: a partner is out if…</h3>
+    <div class="filter"><span class="x">✕</span><span>no distribution before the pallet's <b>last good day</b></span></div>
+    <div class="filter"><span class="x">✕</span><span>no <b>cooler / freezer / storage</b> for this food</span></div>
+    <div class="filter"><span class="x">✕</span><span>marked <b>"no" to same-day offers</b></span></div>
+    <div class="filter"><span class="x">✕</span><span>today only: <b>dock pickup before 12:00</b>, or delivery with <b>no truck stop today</b></span></div>
+    <h3 style="margin-top:10px">Then rank the rest, with each score shown</h3>
+    <ol class="rank">
+      <li>Soonest distribution</li>
+      <li>Same-day: yes &gt; call first &gt; unknown</li>
+      <li>MCFB truck already stopping there today</li>
+      <li>Size fit (lbs per household; flagged if large)</li>
+      <li>Fairness: fewer pallets already given this run</li>
+    </ol>
+    <div class="example">
+      <div class="illus">Illustrative, not computed yet</div>
+      <div class="t">PID······ BREAD ASST · 1 day · 1,000 lbs</div>
+      <ol>
+        <li>P-0xx: "Distributes today 4:00 PM, truck already stops there; same-day: yes."</li>
+        <li>P-0xx: "Distributes today 1:00 PM, picks up at dock; call first."</li>
+        <li>P-0xx: "Distributes Sat; has dry storage; same-day unknown."</li>
+      </ol>
+    </div>
+  </div>
+  <div class="arrow">→</div>
+
+  <div class="card">
+    <div class="stage-n">Out · Monday-ready</div>
+    <h2>What staff get</h2>
+    <div class="out"><b>triage.csv</b>Every urgent pallet, its top 3 partners with reasons, and blank <i>approved</i> and <i>response</i> columns.<br><span class="who">👤 Coordinator approves</span></div>
+    <div class="out"><b>offers/*.txt</b>A draft message per match, ending: "Reply <b>YES PID…</b> or <b>NO PID…</b> by 11:00 AM." If the answer is NO or there's no reply, offer it to #2.<br><span class="who">👤 Staff send it</span></div>
+    <div class="out"><b>warehouse_pull.html</b>One printed page: pull order, pallet ID, rack location, item, lbs, partner ID, pickup or truck.<br><span class="who">📄 Warehouse lead, on paper</span></div>
+    <div class="out"><b>no_match.csv · inspect.csv</b>Every pallet nobody can take, with a next move, plus the food-safety list.<br><span class="who">👤 Staff decide</span></div>
+  </div>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="row3">
+  <div class="card">
+    <h2>Step 3: no pallet is dropped silently</h2>
+    <div class="muted small">If no partner survives the filters, the tool suggests the first move that applies, and says why:</div>
+    <div class="next">
+      <div><b>1 · Mobile market</b>One on the calendar before the last good day</div>
+      <div><b>2 · Phone push today</b>To partners who were only "call first" or unknown</div>
+      <div><b>3 · Houston Food Bank</b>or other food banks</div>
+    </div>
+    <div class="eq">matched + no-match + inspect = 48</div>
+    <div class="muted small" style="text-align:center">The run stops with an error if these counts don't add up. Pallets fully covered by open orders count as matched.</div>
+  </div>
+
+  <div class="card human">
+    <h2>👤 What people still decide</h2>
+    <ul>
+      <li>Food-safety calls on the inspect list</li>
+      <li>Approving each match, and picking a different partner if they know better</li>
+      <li>Sending every message. Nothing reaches a partner without staff</li>
+      <li>Where the food finally goes</li>
+    </ul>
+    <div class="muted small" style="margin-top:8px">The tool ranks and explains. Staff decide.</div>
+  </div>
+
+  <div class="card">
+    <h2>Before vs. after</h2>
+    <div class="small"><b>Today:</b> whoever is in the office remembers who might take bread, then makes calls one at a time.</div>
+    <div class="small" style="margin-top:8px"><b>With this:</b> a ranked list as soon as the morning export is run. Each pallet has 3 named-by-ID partners and plain reasons, a message ready to send, and a printed pull sheet for the floor.</div>
+    <div class="small" style="margin-top:8px"><b>Next step:</b> the <i>response</i> column becomes the offer history MCFB doesn't have yet, so fairness can be based on real data.</div>
+  </div>
+</div>
+
+<!-- GUARDRAILS -->
+<div class="guard">
+  <div class="g"><b>🔒 Read-only</b>Nothing writes to Primarius. Exports in, sheet out.</div>
+  <div class="g"><b>🪪 IDs, not names</b>Pallet and partner IDs only. Partner labels are never output.</div>
+  <div class="g"><b>🔑 No keys</b>No API, no network. Nothing secret in the repo or its history.</div>
+  <div class="g"><b>🔍 No black box</b>Every ranking factor and reason is visible on the sheet.</div>
+  <div class="g"><b>⚠ Honest dates</b>Days left is the sample data's estimate. 142 pallets go by category shelf life, not a label.</div>
+</div>
+
+<p class="foot">Based on SPEC.md. Counts in Step 1 come from the sample inventory (invented data). Match results are not computed yet; the example in Step 2 is illustrative.</p>
+</div></div>
+</body>
+</html>

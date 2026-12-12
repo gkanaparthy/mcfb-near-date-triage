@@ -1,0 +1,90 @@
+# SPEC: Near-Date Morning Triage (MCFB Problem 1)
+
+**One line:** Every morning, this tool tells staff which food dies first and who can take it today.
+**For:** Retail Sourcing Coordinator, the staff owner who approves the triage sheet and sends offers. **Also used by:** Operations/warehouse leads, who work from the paper printout.
+**Run:** `python3 triage.py --as-of 2026-12-11` → writes `out/`. Plain Python standard library only. No API, no keys, no network. Claude Code is how staff ask "why?" about the outputs; it is not used in the pipeline.
+
+## Inputs (exports only; nothing writes to Primarius)
+| File | Fields used |
+|---|---|
+| `p1_inventory_on_hand.csv` | pallet_id, item_code, item_description, category, storage, received_date, donation_date_on_record, sorted_on, date_on_label, est_days_left, est_basis, cases_on_hand, lbs, location, cases_on_open_orders |
+| `shared_partners.csv` | partner_id, type, gets_food_by, has_cooler, has_freezer, cold_storage_pallets, dry_storage_pallets, families_per_week, can_take_same_day_offer |
+| `shared_distribution_calendar.csv` | date, partner_id, distribution_type, start_time, food_drop_time, expected_households, pallets_planned, cancelled |
+| `p3_delivery_sheets.csv` | date, who, stop_type, window_given (today's delivery stops only: the "truck already going" signal) |
+| `p1_store_pickups_week.csv` | pickup_date, store_id, store_type, store_zip, collected_by, category_as_entered, pounds (store-direct, below) |
+| `shared_zip_codes.csv` | zip, town (store town) |
+
+`label` (the partner name) is never output. Everything is by ID.
+
+## Rules
+1. **Urgent** = `est_days_left` ≤ 3 (48 pallets in the sample). Blank `est_days_left` (non-food) = not urgent.
+   - **Inspect:** ≤ 0 days (15). Not offered. Goes to a staff food-safety check list.
+   - **Same-day:** 1–2 days. Shown at the top: it can't survive the 48-hour portal cycle.
+   - **Soon:** 3 days.
+   - Order within each group: days left ascending, then **lbs to place** descending.
+2. **Lbs to place** = lbs × (cases_on_hand − cases_on_open_orders) / cases_on_hand. If that's 0, the pallet is marked "covered by open orders" and counts as matched.
+3. **Last good day** = as-of + est_days_left − 1. This is a conservative assumption: "1 day left" means it goes out today.
+4. **Hard filters** (a partner is dropped if any of these fail):
+   - It needs a non-cancelled calendar row between as-of and the last good day.
+   - Storage fit: Refrigerated → has_cooler=yes and cold_storage_pallets ≥ 1. Frozen → has_freezer=yes and cold_storage_pallets ≥ 1. Dry → dry_storage_pallets ≥ 1.
+   - `can_take_same_day_offer` ≠ no.
+   - Can the food get there? If the food must leave today (the distribution is today, or on Saturday, when we assume the dock and trucks are closed):
+     - A distribution today must start at 12:00 or later, for any partner. That leaves time to approve, get a YES and move the food.
+     - Dock-pickup partners pick it up today.
+     - Delivery partners qualify only if they are on today's delivery sheet with a window starting at 10:00 or later (earlier trucks leave before a YES comes back) and ending before their doors open.
+   - Space left: pallets already proposed to this partner in this run can't exceed its cold or dry pallet capacity.
+   - Size: the total lbs proposed to this partner this run must stay at or under 100 lbs per expected household.
+5. **Rank the survivors** (each factor has a visible score, so nothing is hidden):
+   - soonest distribution;
+   - same-day = yes > call first > unknown;
+   - MCFB truck already stopping there today;
+   - size fit: lbs to place ÷ expected_households, flagged "large for this site" above ~40 lbs/household;
+   - fairness: −15 for each pallet already proposed to that partner in this run.
+
+   Points: distribution today +30 / tomorrow +20 / in 2 days +10. Same-day yes +20 / call first +10. Truck +15. Size ≤ 40 lbs/household +15, ≤ 80 +5. Room for 2+ pallets +5. Flip speed: +5 per distribution in the next 7 days, up to +15 (shown as "distributes 3x this week"). Volunteer-run pantries that distribute often can turn food around fastest.
+   Show the **top 3**, each with one plain reason, e.g. *"Distributes today 4:00 PM, has cooler, truck already stops there; same-day: yes."*
+6. **No-match** (no partner survives the filters). The tool suggests the first move that applies:
+   - (a) a mobile market on the calendar before the last good day (food_drop_time, pallets_planned), at most 2 extra pallets per market;
+   - (b) a phone push today to partners that had a distribution in time and the storage, but failed only on getting the food there (timing or truck);
+   - (c) offer to Houston Food Bank or other food banks.
+   The rule that fired is shown. No pallet is dropped silently.
+7. **Date trap:** any pallet with `sorted_on` set and `donation_date_on_record` < `received_date` (14 in the sample) is flagged *"sorted box: donation date is older than the food; oldest-first would mis-rank this."* The demo also shows where "oldest donation date first" ordering differs from days-left ordering.
+
+**Reconciliation, printed and checked by the code:** matched (incl. covered) + no-match + inspect = urgent total. The run fails loudly if the counts don't add up.
+
+8. **Store-direct (the main route for fresh food).** Deli/prepared food lasts about 24 hours, and going through the warehouse adds too much time. Partners already collect at stores with box trucks and pickups, and MCFB still gets credit for the pounds.
+   - For each store, the expected perishables today are taken from the **same weekday last week**: Deli/prepared, Bakery, Produce, Dairy and Meat. This is an estimate.
+   - It must go to a distribution **today if it includes deli**, otherwise today or tomorrow.
+   - Same hard filters as warehouse pallets: cooler (+ freezer if there's meat), space left, size, same-day ≠ no, and today's distributions start ≥ 12:00.
+   - Partners must be in the **same town** as the store, unless they already collect there. Same ZIP +20, same town +10, already collects here +15.
+   - Warehouse pallets are matched first (that food is already on hand), and store loads share the same fairness and space counters.
+   - If nobody fits: "keep on the MCFB retail truck route". If a partner already collects there but can't flip it, the row is flagged "check: should this come to the warehouse?"
+
+## Outputs (`out/`)
+- `triage.csv`: one row per urgent pallet. Columns: group, pallet ID, item, lbs to place, days left, date flag, top-3 partner IDs + reasons, and blank `approved_partner` / `response` columns staff fill in.
+- `offers/<pallet>_<partner>.txt`: a draft per #1 match. It ends with *"Reply YES PID… or NO PID… by 11:00 AM."* If the reply is NO or there's no answer, staff offer it to #2. Nothing is sent by the tool.
+- `warehouse_pull.html`: one printable page with pull order, pallet ID, location, item, lbs, partner ID, and pickup/truck. Ordered by group, then departure time, then location (C/F/D/DOCK).
+- After staff fill in `approved_partner`: `python3 triage.py --print-approved out/triage.csv` writes `warehouse_pull_APPROVED.html` (approved rows only).
+- `store_direct.csv`: one row per store, with expected lbs and mix, what storage is needed, top 3 nearby partners with reasons, and blank approval columns.
+- `no_match.csv`, `inspect.csv`, and `demo.html`: input rows on the left, decisions on the right, plus the reconciliation counts.
+
+## What a person still decides
+Food-safety calls on the inspect list. Approving each match. Sending each message. The final destination.
+
+## Assumptions to confirm with MCFB staff in the room (what we might have missed)
+- **The weekend.** The calendar has 16 Saturday distributions and no Sundays. We assume no trucks run and the dock is closed on Saturday, so Saturday matches need a pickup today and storage overnight. Is that right?
+- **est_days_left is the data provider's estimate**, not an MCFB rule. 142 pallets use category shelf life, not a label. Which date field do real pallet records hold?
+- **One partner, several offers.** Does a partner getting 3 pallets in one day overwhelm a small pantry's volunteers?
+- **Pallet splitting.** We offer the whole unpromised remainder of a pallet. Can the warehouse split by case?
+- **Reply cutoff time.** 11:00 AM is a placeholder.
+- **Allocation history.** Real fairness needs a log of past offers; the `response` column could become that log.
+- **The "Unsorted" category.** 7 pallets of unknown contents can't be matched on storage reliably.
+- **Owner and handoff.** Who runs this when the Coordinator is out?
+
+## Out of scope
+Writing to Primarius or the portal. Sending messages. The Meal Connect entry step. Live store data: store-direct uses last week's pickups as an estimate. Truck routing and mapping. The open-pantry model. Offer drafts for store-direct (next step).
+Owner (a role, not a person): Retail Sourcing Coordinator.
+Waiting on: MCFB's product shelf-life guide, which would replace the category estimates.
+
+## Schedule
+Freeze features at 2:15 PM. README and public repo by 2:45. 90-second video by 3:10. Submit a placeholder early and the final before 3:30. Before going public, scan the git history for keys (`git log -p | grep -i key`).

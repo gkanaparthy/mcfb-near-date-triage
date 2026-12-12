@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Near-date food at MCFB: what happens today</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-0: #f6f6f4;
+  --surface-1: #ffffff;
+  --border: #e2e2df;
+  --grid: #ececea;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --series-1: #257de0;
+  --series-1-soft: #cce3fd;
+  --critical: #dc3c3d;
+  --warning: #fbb315;
+  --good: #0aac23;
+  --lost-bg: #fdecec;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-0: #111111; --surface-1: #191919; --border: #333333; --grid: #2a2a2a;
+    --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --series-1: #338ced; --series-1-soft: #0e3d7e; --lost-bg: #3a1c1c;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface-0: #111111; --surface-1: #191919; --border: #333333; --grid: #2a2a2a;
+  --text-primary: #efefef; --text-secondary: #9c9c9c;
+  --series-1: #338ced; --series-1-soft: #0e3d7e; --lost-bg: #3a1c1c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root {
+  background: var(--surface-0); color: var(--text-primary);
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  padding: 28px; min-height: 100vh;
+}
+.wrap { max-width: 1120px; margin: 0 auto; }
+h1 { font-size: 26px; margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 0 0 12px; }
+.sub { color: var(--text-secondary); margin: 0 0 22px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+.muted { color: var(--text-secondary); font-size: 13px; }
+
+/* Flow */
+.flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; align-items: stretch; }
+.step { position: relative; border: 1px solid var(--border); border-radius: 10px; padding: 10px 10px 12px; background: var(--surface-1); }
+.step .n { font-size: 12px; color: var(--text-secondary); }
+.step > b { display: block; font-size: 14px; margin: 2px 0 4px; }
+.step p { margin: 0; font-size: 12.5px; color: var(--text-secondary); }
+.step:not(:last-child)::after { content: "→"; position: absolute; right: -11px; top: 38%; color: var(--text-secondary); font-size: 16px; }
+.step.trap { border-color: var(--warning); border-width: 2px; }
+.step.wall { border-color: var(--critical); border-width: 2px; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 7px; border-radius: 99px; margin-top: 6px; border: 1px solid currentColor; }
+.tag.warn { color: var(--text-primary); background: color-mix(in srgb, var(--warning) 25%, transparent); border-color: var(--warning); }
+.tag.crit { color: var(--text-primary); background: color-mix(in srgb, var(--critical) 18%, transparent); border-color: var(--critical); }
+.detour { margin-top: 14px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr 2fr; gap: 10px; }
+.detour .box { grid-column: 4 / span 3; border: 2px dashed var(--critical); border-radius: 10px; padding: 12px 14px; background: var(--lost-bg); }
+.detour .box b { display: block; margin-bottom: 4px; }
+.detour .path { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 13px; }
+.detour .path span { background: var(--surface-1); border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px; }
+.detour .down { grid-column: 5; text-align: center; color: var(--critical); font-size: 13px; margin-top: -8px; }
+
+/* KPI */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kpi { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.kpi .v { font-size: 34px; font-weight: 650; letter-spacing: -0.5px; }
+.kpi .l { font-size: 13px; color: var(--text-secondary); }
+
+/* Chart + side */
+.two { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; }
+svg text { fill: var(--text-secondary); font-size: 12px; }
+svg .val { fill: var(--text-primary); font-weight: 600; }
+.bar { fill: var(--series-1); }
+.bar:hover, .bar.hot { opacity: .8; }
+.hit { fill: transparent; cursor: default; }
+#tip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+  box-shadow: 0 4px 16px rgba(0,0,0,.15); border-radius: 8px; padding: 8px 10px; font-size: 13px; display: none; z-index: 10; }
+details { margin-top: 8px; font-size: 13px; }
+table { border-collapse: collapse; margin-top: 6px; }
+td, th { padding: 3px 12px 3px 0; text-align: left; font-variant-numeric: tabular-nums; }
+
+.pallets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 8px; }
+.pal { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+.pal .id { font-weight: 650; font-size: 14px; }
+.pal .row { display: flex; justify-content: space-between; color: var(--text-secondary); }
+.pal .row b { color: var(--text-primary); }
+.pal.picked { border: 2px solid var(--warning); }
+.pal.right { border: 2px solid var(--good); }
+
+.window { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.day { border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
+.day .d { font-size: 12px; color: var(--text-secondary); }
+.day .c { font-size: 26px; font-weight: 650; }
+.day.none { background: var(--surface-0); }
+.foot { font-size: 12px; color: var(--text-secondary); margin-top: 6px; }
+@media (max-width: 860px) { .flow, .kpis, .two { grid-template-columns: 1fr 1fr; } .detour { display: block; } }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+
+<h1>Near-date food: what happens today</h1>
+<p class="sub">Montgomery County Food Bank · warehouse on the morning of <b>Friday, Dec 11</b> (sample data) · Problem 1</p>
+
+<!-- 1. The flow -->
+<div class="card">
+  <h2>How a grocery donation reaches a neighbor today</h2>
+  <div class="flow">
+    <div class="step"><span class="n">1</span><b>Store pickup</b><p>~70 stores donate daily. Trucks and some partners collect. Written by hand on the driver's sheet.</p></div>
+    <div class="step"><span class="n">2</span><b>Weigh &amp; log</b><p>At the dock: weighed, logged in Primarius, tagged with a pallet ID.</p></div>
+    <div class="step trap"><span class="n">3</span><b>Sort into boxes</b><p>Volunteers sort mixed loads. The box is a new item but <b>keeps the old donation date.</b></p><span class="tag warn">⚠ date trap</span></div>
+    <div class="step"><span class="n">4</span><b>Post to portal</b><p>Partners order up to ~2 weeks ahead, first come, first served.</p></div>
+    <div class="step wall"><span class="n">5</span><b>48-hour order cycle</b><p>Orders are processed 48 hours before delivery.</p><span class="tag crit">✕ bread &amp; fruit can't wait</span></div>
+    <div class="step"><span class="n">6</span><b>Partner distributes</b><p>95 partner pantries, schools, shelters and mobile markets.</p></div>
+  </div>
+  <div class="detour">
+    <div class="down">↓ short-life food falls out here</div>
+    <div class="box">
+      <b>The workaround: whoever staff happen to know</b>
+      <div class="path"><span>Staff memory</span>→<span>Add to a partner's order / mobile market</span>→<span>Phone &amp; email push</span>→<span>Houston Food Bank</span>→<span>⚠ Waste</span></div>
+      <div class="muted" style="margin-top:6px">There's no set system. It depends on who is in the office and who they remember.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. KPIs -->
+<div class="kpis" style="margin-bottom:18px">
+  <div class="kpi"><div class="v">48</div><div class="l">pallets with ≤ 3 days left this morning<br>(of 309 on hand)</div></div>
+  <div class="kpi"><div class="v">38,211 lbs</div><div class="l">of food on those pallets</div></div>
+  <div class="kpi"><div class="v">15</div><div class="l">pallets (14,307 lbs) already at or past their estimated date</div></div>
+  <div class="kpi"><div class="v">14</div><div class="l">sorted produce boxes carrying an older donation date</div></div>
+</div>
+
+<!-- 3. Chart + side panels -->
+<div class="two">
+  <div class="card">
+    <h2>Pounds at risk, by days left</h2>
+    <svg id="chart" viewBox="0 0 520 260" width="100%" role="img" aria-label="Bar chart of pounds at risk by days left"></svg>
+    <div class="muted">Most at-risk food is produce (19 pallets), bakery (10) and deli/prepared (9). Days left is the sample data's own estimate, not an MCFB rule.</div>
+    <details><summary>Table view</summary>
+      <table><thead><tr><th>Days left</th><th>Pallets</th><th>Pounds</th></tr></thead><tbody id="tbl"></tbody></table>
+    </details>
+  </div>
+
+  <div>
+    <div class="card">
+      <h2>The date trap: "oldest first" picks the wrong box</h2>
+      <div class="muted">Two pallets of the same item (M3000 MIXED PRODUCE BOX):</div>
+      <div class="pallets">
+        <div class="pal picked">
+          <div class="id">PID487170</div>
+          <div class="row">Donated <b>Dec 7</b></div>
+          <div class="row">Sorted <b>Dec 9</b></div>
+          <div class="row">Days left <b>5</b></div>
+          <span class="tag warn">⚠ oldest-first pulls this</span>
+        </div>
+        <div class="pal right">
+          <div class="id">PID487154</div>
+          <div class="row">Donated <b>Dec 9</b></div>
+          <div class="row">Sorted <b>Dec 11</b></div>
+          <div class="row">Days left <b>1</b></div>
+          <span class="tag" style="color:var(--text-primary);border-color:var(--good)">✓ should go first</span>
+        </div>
+      </div>
+      <div class="muted">Sorted boxes keep the original donation date, so the date on record doesn't tell you which food dies first.</div>
+    </div>
+
+    <div class="card">
+      <h2>The window for food with 1–2 days left</h2>
+      <div class="window">
+        <div class="day"><div class="d">Fri Dec 11 (today)</div><div class="c">31</div><div class="d">distributions</div></div>
+        <div class="day"><div class="d">Sat Dec 12</div><div class="c">16</div><div class="d">distributions</div></div>
+        <div class="day none"><div class="d">Sun Dec 13</div><div class="c">0</div><div class="d">none</div></div>
+      </div>
+      <div class="foot">Of 95 partners: 37 have no cooler, 50 have no freezer, and for 32 nobody knows whether they can take a same-day load.</div>
+    </div>
+  </div>
+</div>
+
+<p class="foot">Source: invented sample data from the Impact Lab repo (p1_inventory_on_hand.csv, shared_partners.csv, shared_distribution_calendar.csv). No real partners, stores or people.</p>
+</div>
+<div id="tip"></div>
+</div>
+
+<script>
+const data = [
+  { k: "At/past date", pallets: 15, lbs: 14307, note: "Needs a staff food-safety check" },
+  { k: "1 day",     pallets: 8,  lbs: 6109,  note: "Must go out today" },
+  { k: "2 days",    pallets: 14, lbs: 9376,  note: "Today or Saturday" },
+  { k: "3 days",    pallets: 11, lbs: 8419,  note: "Can't survive the 48-hour portal cycle comfortably" },
+];
+const svg = document.getElementById("chart"), NS = "http://www.w3.org/2000/svg";
+const W = 520, H = 260, m = { l: 56, r: 12, t: 22, b: 30 };
+const max = 16000, iw = W - m.l - m.r, ih = H - m.t - m.b;
+const y = v => m.t + ih - (v / max) * ih;
+const el = (t, a, p = svg) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+for (const v of [0, 4000, 8000, 12000, 16000]) {
+  el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: "var(--grid)", "stroke-width": 1 });
+  el("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end" }).textContent = v.toLocaleString();
+}
+const band = iw / data.length, bw = Math.min(56, band * 0.5);
+const tip = document.getElementById("tip");
+data.forEach((d, i) => {
+  const cx = m.l + band * i + band / 2, top = y(d.lbs), h = y(0) - top, r = 4;
+  const x0 = cx - bw / 2;
+  const path = `M${x0},${y(0)} V${top + r} Q${x0},${top} ${x0 + r},${top} H${x0 + bw - r} Q${x0 + bw},${top} ${x0 + bw},${top + r} V${y(0)} Z`;
+  const bar = el("path", { d: path, class: "bar" });
+  el("text", { x: cx, y: top - 6, "text-anchor": "middle", class: "val" }).textContent = d.lbs.toLocaleString() + " lbs";
+  el("text", { x: cx, y: H - 10, "text-anchor": "middle" }).textContent = d.k;
+  const hit = el("rect", { x: m.l + band * i, y: m.t, width: band, height: ih, class: "hit" });
+  hit.addEventListener("mousemove", e => {
+    bar.classList.add("hot");
+    tip.innerHTML = `<b>${d.k}</b><br>${d.pallets} pallets · ${d.lbs.toLocaleString()} lbs<br><span style="color:var(--text-secondary)">${d.note}</span>`;
+    tip.style.display = "block"; tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY + 14) + "px";
+  });
+  hit.addEventListener("mouseleave", () => { bar.classList.remove("hot"); tip.style.display = "none"; });
+  document.getElementById("tbl").insertAdjacentHTML("beforeend", `<tr><td>${d.k}</td><td>${d.pallets}</td><td>${d.lbs.toLocaleString()}</td></tr>`);
+});
+el("line", { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: "var(--text-secondary)", "stroke-width": 1 });
+</script>
+</body>
+</html>

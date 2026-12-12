@@ -1,0 +1,1243 @@
+pickup_date,weekday,store_id,chain,store_type,store_zip,collected_by,category_as_entered,pounds,how_it_reached_mcfb,entered_in_primarius_on,days_late,note,in_meal_connect
+2026-11-30,Mon,S-01,Chain A,Large grocery,77378,Partner P-032,Produce,321,Paper slip dropped off,2026-12-01,1,,yes
+2026-11-30,Mon,S-01,Chain A,Large grocery,77378,Partner P-032,Dairy,232,Partner email,2026-12-01,1,,yes
+2026-11-30,Mon,S-01,Chain A,Large grocery,77378,Partner P-032,Bakery,148,Partner text,2026-12-01,1,,yes
+2026-11-30,Mon,S-01,Chain A,Large grocery,77378,Partner P-032,Meat / protein,174,Partner email,2026-12-01,1,,yes
+2026-11-30,Mon,S-01,Chain A,Large grocery,77378,Partner P-032,Deli / prepared,124,Partner phone call,2026-12-01,1,,no
+2026-11-30,Mon,S-01,Chain A,Large grocery,77378,Partner P-032,Dry grocery,182,Paper slip dropped off,2026-12-01,1,,yes
+2026-11-30,Mon,S-04,Chain A,Large grocery,77306,MCFB retail route,Produce,839,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-04,Chain A,Large grocery,77306,MCFB retail route,Dairy,311,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-04,Chain A,Large grocery,77306,MCFB retail route,Bakery,328,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-04,Chain A,Large grocery,77306,MCFB retail route,Meat / protein,296,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-04,Chain A,Large grocery,77306,MCFB retail route,Deli / prepared,148,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-04,Chain A,Large grocery,77306,MCFB retail route,Dry grocery,195,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-05,Chain A,Large grocery,77303,MCFB retail route,Produce,177,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-05,Chain A,Large grocery,77303,MCFB retail route,Dairy,175,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-05,Chain A,Large grocery,77303,MCFB retail route,Bakery,238,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-05,Chain A,Large grocery,77303,MCFB retail route,Meat / protein,214,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-05,Chain A,Large grocery,77303,MCFB retail route,Deli / prepared,96,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-05,Chain A,Large grocery,77303,MCFB retail route,Dry grocery,140,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-06,Chain A,Large grocery,77380,Partner P-033,Produce,483,Partner email,2026-12-02,2,,yes
+2026-11-30,Mon,S-06,Chain A,Large grocery,77380,Partner P-033,Dairy,260,Paper slip dropped off,2026-12-02,2,,yes
+2026-11-30,Mon,S-06,Chain A,Large grocery,77380,Partner P-033,Bakery,304,Partner email,2026-12-02,2,,yes
+2026-11-30,Mon,S-06,Chain A,Large grocery,77380,Partner P-033,Meat / protein,238,Partner text,2026-12-02,2,,yes
+2026-11-30,Mon,S-10,Chain A,Large grocery,77355,MCFB retail route,Produce,506,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-10,Chain A,Large grocery,77355,MCFB retail route,Dairy,415,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-10,Chain A,Large grocery,77355,MCFB retail route,Deli / prepared,172,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-10,Chain A,Large grocery,77355,MCFB retail route,Dry grocery,388,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-11,Chain A,Large grocery,77365,MCFB retail route,Produce,625,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-11,Chain A,Large grocery,77365,MCFB retail route,Dairy,383,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-11,Chain A,Large grocery,77365,MCFB retail route,Bakery,156,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-11,Chain A,Large grocery,77365,MCFB retail route,Meat / protein,255,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-11,Chain A,Large grocery,77365,MCFB retail route,Deli / prepared,97,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-11,Chain A,Large grocery,77365,MCFB retail route,Dry grocery,159,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-12,Chain A,Large grocery,77301,Partner P-041,Produce,386,Partner email,2026-12-09,9,,no
+2026-11-30,Mon,S-12,Chain A,Large grocery,77301,Partner P-041,Dairy,362,Partner text,2026-12-09,9,,no
+2026-11-30,Mon,S-12,Chain A,Large grocery,77301,Partner P-041,Meat / protein,244,Partner email,2026-12-09,9,,no
+2026-11-30,Mon,S-12,Chain A,Large grocery,77301,Partner P-041,Deli / prepared,164,Partner phone call,2026-12-09,9,,no
+2026-11-30,Mon,S-12,Chain A,Large grocery,77301,Partner P-041,Dry grocery,209,Partner text,2026-12-09,9,,no
+2026-11-30,Mon,S-13,Chain A,Large grocery,77378,MCFB retail route,Produce,669,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-13,Chain A,Large grocery,77378,MCFB retail route,Bakery,381,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-13,Chain A,Large grocery,77378,MCFB retail route,Dry grocery,393,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-14,Chain A,Large grocery,77303,MCFB retail route,Produce,791,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-14,Chain A,Large grocery,77303,MCFB retail route,Dairy,400,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-14,Chain A,Large grocery,77303,MCFB retail route,Bakery,316,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-14,Chain A,Large grocery,77303,MCFB retail route,Meat / protein,147,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-14,Chain A,Large grocery,77303,MCFB retail route,Deli / prepared,119,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-15,Chain A,Large grocery,77378,Partner P-031,Produce,908,Partner email,2026-12-05,5,,yes
+2026-11-30,Mon,S-15,Chain A,Large grocery,77378,Partner P-031,Dairy,271,Partner email,2026-12-05,5,,no
+2026-11-30,Mon,S-15,Chain A,Large grocery,77378,Partner P-031,Bakery,489,Partner email,2026-12-05,5,Weight estimated,yes
+2026-11-30,Mon,S-15,Chain A,Large grocery,77378,Partner P-031,Meat / protein,381,Paper slip dropped off,2026-12-05,5,,yes
+2026-11-30,Mon,S-15,Chain A,Large grocery,77378,Partner P-031,Deli / prepared,116,Paper slip dropped off,2026-12-05,5,,yes
+2026-11-30,Mon,S-15,Chain A,Large grocery,77378,Partner P-031,Dry grocery,118,Partner text,2026-12-05,5,,yes
+2026-11-30,Mon,S-16,Chain A,Large grocery,77302,MCFB retail route,Produce,673,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-16,Chain A,Large grocery,77302,MCFB retail route,Dairy,282,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-16,Chain A,Large grocery,77302,MCFB retail route,Bakery,246,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-16,Chain A,Large grocery,77302,MCFB retail route,Meat / protein,280,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-16,Chain A,Large grocery,77302,MCFB retail route,Deli / prepared,109,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-16,Chain A,Large grocery,77302,MCFB retail route,Dry grocery,218,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-18,Chain A,Large grocery,77357,MCFB retail route,Produce,529,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-18,Chain A,Large grocery,77357,MCFB retail route,Dairy,429,Driver's daily sheet,2026-11-30,0,,no
+2026-11-30,Mon,S-18,Chain A,Large grocery,77357,MCFB retail route,Bakery,134,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-18,Chain A,Large grocery,77357,MCFB retail route,Meat / protein,318,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-18,Chain A,Large grocery,77357,MCFB retail route,Deli / prepared,73,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-18,Chain A,Large grocery,77357,MCFB retail route,Dry grocery,167,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-19,Chain A,Large grocery,77304,MCFB retail route,Produce,991,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-19,Chain A,Large grocery,77304,MCFB retail route,Dairy,291,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-19,Chain A,Large grocery,77304,MCFB retail route,Bakery,430,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-19,Chain A,Large grocery,77304,MCFB retail route,Meat / protein,325,Driver's daily sheet,2026-11-30,0,Weight estimated,yes
+2026-11-30,Mon,S-19,Chain A,Large grocery,77304,MCFB retail route,Deli / prepared,128,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-20,Chain A,Large grocery,77380,MCFB retail route,Produce,398,Driver's daily sheet,2026-12-01,1,,yes
+2026-11-30,Mon,S-20,Chain A,Large grocery,77380,MCFB retail route,Dairy,165,Driver's daily sheet,2026-12-01,1,,yes
+2026-11-30,Mon,S-20,Chain A,Large grocery,77380,MCFB retail route,Bakery,312,Driver's daily sheet,2026-12-01,1,Weight estimated,yes
+2026-11-30,Mon,S-20,Chain A,Large grocery,77380,MCFB retail route,Meat / protein,139,Driver's daily sheet,2026-12-01,1,,yes
+2026-11-30,Mon,S-20,Chain A,Large grocery,77380,MCFB retail route,Dry grocery,74,Driver's daily sheet,2026-12-01,1,,yes
+2026-11-30,Mon,S-22,Chain A,Large grocery,77301,MCFB retail route,Produce,0,Driver's daily sheet,,,Skipped: not on today's sheet,no
+2026-11-30,Mon,S-22,Chain A,Large grocery,77301,MCFB retail route,Dairy,0,Driver's daily sheet,,,Skipped: not on today's sheet,no
+2026-11-30,Mon,S-22,Chain A,Large grocery,77301,MCFB retail route,Bakery,0,Driver's daily sheet,,,Skipped: not on today's sheet,no
+2026-11-30,Mon,S-22,Chain A,Large grocery,77301,MCFB retail route,Deli / prepared,0,Driver's daily sheet,,,Skipped: not on today's sheet,no
+2026-11-30,Mon,S-22,Chain A,Large grocery,77301,MCFB retail route,Dry grocery,0,Driver's daily sheet,,,Skipped: not on today's sheet,no
+2026-11-30,Mon,S-23,Chain B,Discount grocery,77384,MCFB retail route,Dairy,286,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-23,Chain B,Discount grocery,77384,MCFB retail route,Dry grocery,165,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-23,Chain B,Discount grocery,77384,MCFB retail route,Non-food,224,Driver's daily sheet,2026-11-30,0,,no
+2026-11-30,Mon,S-25,Chain B,Discount grocery,77386,MCFB retail route,Produce,201,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-25,Chain B,Discount grocery,77386,MCFB retail route,Dairy,155,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-25,Chain B,Discount grocery,77386,MCFB retail route,Bakery,66,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-25,Chain B,Discount grocery,77386,MCFB retail route,Dry grocery,38,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-27,Chain B,Discount grocery,77380,MCFB retail route,Produce,238,Driver's daily sheet,2026-11-30,0,,no
+2026-11-30,Mon,S-27,Chain B,Discount grocery,77380,MCFB retail route,Dairy,152,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-27,Chain B,Discount grocery,77380,MCFB retail route,Bakery,87,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-27,Chain B,Discount grocery,77380,MCFB retail route,Dry grocery,81,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-28,Chain B,Discount grocery,77365,Partner P-019,Produce,238,Partner text,2026-12-03,3,,yes
+2026-11-30,Mon,S-28,Chain B,Discount grocery,77365,Partner P-019,Dairy,149,Partner phone call,2026-12-03,3,,yes
+2026-11-30,Mon,S-28,Chain B,Discount grocery,77365,Partner P-019,Bakery,104,Paper slip dropped off,2026-12-03,3,,no
+2026-11-30,Mon,S-28,Chain B,Discount grocery,77365,Partner P-019,Dry grocery,114,Partner text,2026-12-03,3,,yes
+2026-11-30,Mon,S-28,Chain B,Discount grocery,77365,Partner P-019,Non-food,69,Partner phone call,2026-12-03,3,,yes
+2026-11-30,Mon,S-29,Chain B,Discount grocery,77362,MCFB retail route,Dairy,208,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-29,Chain B,Discount grocery,77362,MCFB retail route,Bakery,149,Driver's daily sheet,2026-11-30,0,Weight estimated,no
+2026-11-30,Mon,S-29,Chain B,Discount grocery,77362,MCFB retail route,Dry grocery,100,Driver's daily sheet,2026-11-30,0,Weight estimated,yes
+2026-11-30,Mon,S-29,Chain B,Discount grocery,77362,MCFB retail route,Non-food,52,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-31,Chain B,Discount grocery,77386,MCFB retail route,Produce,553,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-31,Chain B,Discount grocery,77386,MCFB retail route,Dairy,299,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-31,Chain B,Discount grocery,77386,MCFB retail route,Non-food,106,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-32,Chain B,Discount grocery,77386,Partner P-050,Produce,293,Partner email,2026-12-07,7,,yes
+2026-11-30,Mon,S-32,Chain B,Discount grocery,77386,Partner P-050,Dairy,100,Partner phone call,2026-12-07,7,,yes
+2026-11-30,Mon,S-32,Chain B,Discount grocery,77386,Partner P-050,Bakery,177,Partner email,2026-12-07,7,,yes
+2026-11-30,Mon,S-32,Chain B,Discount grocery,77386,Partner P-050,Dry grocery,85,Partner text,2026-12-07,7,,yes
+2026-11-30,Mon,S-32,Chain B,Discount grocery,77386,Partner P-050,Non-food,48,Paper slip dropped off,2026-12-07,7,,yes
+2026-11-30,Mon,S-34,Chain B,Discount grocery,77303,MCFB retail route,Dairy,420,Driver's daily sheet,2026-11-30,0,,no
+2026-11-30,Mon,S-34,Chain B,Discount grocery,77303,MCFB retail route,Dry grocery,160,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-34,Chain B,Discount grocery,77303,MCFB retail route,Non-food,61,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-35,Chain B,Discount grocery,77301,MCFB retail route,Produce,455,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-35,Chain B,Discount grocery,77301,MCFB retail route,Dairy,338,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-35,Chain B,Discount grocery,77301,MCFB retail route,Dry grocery,183,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-35,Chain B,Discount grocery,77301,MCFB retail route,Non-food,84,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-36,Chain B,Discount grocery,77303,MCFB retail route,Produce,186,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-36,Chain B,Discount grocery,77303,MCFB retail route,Dairy,154,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-36,Chain B,Discount grocery,77303,MCFB retail route,Bakery,128,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-36,Chain B,Discount grocery,77303,MCFB retail route,Non-food,20,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-37,Chain C,Supercenter,77357,MCFB retail route,Produce,616,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-37,Chain C,Supercenter,77357,MCFB retail route,Dairy,280,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-37,Chain C,Supercenter,77357,MCFB retail route,Bakery,213,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-37,Chain C,Supercenter,77357,MCFB retail route,Meat / protein,179,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-37,Chain C,Supercenter,77357,MCFB retail route,Dry grocery,167,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-40,Chain C,Supercenter,77303,MCFB retail route,Produce,536,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-40,Chain C,Supercenter,77303,MCFB retail route,Dairy,246,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-40,Chain C,Supercenter,77303,MCFB retail route,Bakery,274,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-40,Chain C,Supercenter,77303,MCFB retail route,Meat / protein,198,Driver's daily sheet,2026-11-30,0,,no
+2026-11-30,Mon,S-40,Chain C,Supercenter,77303,MCFB retail route,Dry grocery,185,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-40,Chain C,Supercenter,77303,MCFB retail route,Non-food,86,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-41,Chain C,Supercenter,77382,MCFB retail route,Produce,473,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-41,Chain C,Supercenter,77382,MCFB retail route,Dairy,255,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-41,Chain C,Supercenter,77382,MCFB retail route,Bakery,279,Driver's daily sheet,2026-11-30,0,,no
+2026-11-30,Mon,S-41,Chain C,Supercenter,77382,MCFB retail route,Meat / protein,106,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-41,Chain C,Supercenter,77382,MCFB retail route,Non-food,52,Driver's daily sheet,2026-11-30,0,Weight estimated,yes
+2026-11-30,Mon,S-42,Chain C,Supercenter,77382,MCFB retail route,Produce,800,Driver's daily sheet,2026-11-30,0,,no
+2026-11-30,Mon,S-42,Chain C,Supercenter,77382,MCFB retail route,Dairy,285,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-42,Chain C,Supercenter,77382,MCFB retail route,Bakery,205,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-42,Chain C,Supercenter,77382,MCFB retail route,Meat / protein,168,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-42,Chain C,Supercenter,77382,MCFB retail route,Dry grocery,265,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-42,Chain C,Supercenter,77382,MCFB retail route,Non-food,110,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-43,Chain C,Supercenter,77380,MCFB retail route,Produce,978,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-43,Chain C,Supercenter,77380,MCFB retail route,Bakery,356,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-43,Chain C,Supercenter,77380,MCFB retail route,Meat / protein,463,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-43,Chain C,Supercenter,77380,MCFB retail route,Dry grocery,305,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-43,Chain C,Supercenter,77380,MCFB retail route,Non-food,109,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-45,Chain C,Supercenter,77301,MCFB retail route,Produce,639,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-45,Chain C,Supercenter,77301,MCFB retail route,Dairy,210,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-45,Chain C,Supercenter,77301,MCFB retail route,Bakery,179,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-45,Chain C,Supercenter,77301,MCFB retail route,Dry grocery,148,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-45,Chain C,Supercenter,77301,MCFB retail route,Non-food,49,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-46,Chain C,Supercenter,77355,MCFB retail route,Bakery,862,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-46,Chain C,Supercenter,77355,MCFB retail route,Dry grocery,600,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-46,Chain C,Supercenter,77355,MCFB retail route,Non-food,125,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-47,Chain D,Drugstore,77382,MCFB retail route,Dairy,87,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-47,Chain D,Drugstore,77382,MCFB retail route,Dry grocery,38,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-47,Chain D,Drugstore,77382,MCFB retail route,Non-food,47,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-48,Chain D,Drugstore,77365,MCFB retail route,Dairy,149,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-49,Chain D,Drugstore,77386,MCFB retail route,Dry grocery,130,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-49,Chain D,Drugstore,77386,MCFB retail route,Non-food,58,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-51,Chain D,Drugstore,77301,MCFB retail route,Dairy,110,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-51,Chain D,Drugstore,77301,MCFB retail route,Dry grocery,94,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-51,Chain D,Drugstore,77301,MCFB retail route,Non-food,28,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-53,Chain D,Drugstore,77306,MCFB retail route,Dairy,52,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-53,Chain D,Drugstore,77306,MCFB retail route,Dry grocery,21,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-53,Chain D,Drugstore,77306,MCFB retail route,Non-food,12,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-54,Chain D,Drugstore,77378,MCFB retail route,Dairy,106,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-54,Chain D,Drugstore,77378,MCFB retail route,Dry grocery,53,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-54,Chain D,Drugstore,77378,MCFB retail route,Non-food,23,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-55,Chain E,Warehouse club,77384,MCFB retail route,Produce,706,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-55,Chain E,Warehouse club,77384,MCFB retail route,Dairy,389,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-55,Chain E,Warehouse club,77384,MCFB retail route,Bakery,364,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-55,Chain E,Warehouse club,77384,MCFB retail route,Meat / protein,433,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-55,Chain E,Warehouse club,77384,MCFB retail route,Deli / prepared,116,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-56,Chain E,Warehouse club,77304,MCFB retail route,Produce,683,Driver's daily sheet,2026-12-01,1,,yes
+2026-11-30,Mon,S-56,Chain E,Warehouse club,77304,MCFB retail route,Dairy,226,Driver's daily sheet,2026-12-01,1,,yes
+2026-11-30,Mon,S-56,Chain E,Warehouse club,77304,MCFB retail route,Bakery,320,Driver's daily sheet,2026-12-01,1,,yes
+2026-11-30,Mon,S-56,Chain E,Warehouse club,77304,MCFB retail route,Meat / protein,351,Driver's daily sheet,2026-12-01,1,,yes
+2026-11-30,Mon,S-56,Chain E,Warehouse club,77304,MCFB retail route,Deli / prepared,135,Driver's daily sheet,2026-12-01,1,,yes
+2026-11-30,Mon,S-57,Chain E,Warehouse club,77303,Partner P-026,Produce,965,Paper slip dropped off,2026-12-01,1,,no
+2026-11-30,Mon,S-57,Chain E,Warehouse club,77303,Partner P-026,Dairy,376,Paper slip dropped off,2026-12-01,1,,yes
+2026-11-30,Mon,S-57,Chain E,Warehouse club,77303,Partner P-026,Bakery,224,Paper slip dropped off,2026-12-01,1,,yes
+2026-11-30,Mon,S-57,Chain E,Warehouse club,77303,Partner P-026,Deli / prepared,254,Partner email,2026-12-01,1,,yes
+2026-11-30,Mon,S-58,Chain E,Warehouse club,77386,Partner P-018,Produce,405,Partner text,2026-12-09,9,Weight estimated,no
+2026-11-30,Mon,S-58,Chain E,Warehouse club,77386,Partner P-018,Dairy,222,Partner phone call,2026-12-09,9,,no
+2026-11-30,Mon,S-58,Chain E,Warehouse club,77386,Partner P-018,Bakery,235,Partner text,2026-12-09,9,,no
+2026-11-30,Mon,S-58,Chain E,Warehouse club,77386,Partner P-018,Meat / protein,129,Partner text,2026-12-09,9,,no
+2026-11-30,Mon,S-58,Chain E,Warehouse club,77386,Partner P-018,Deli / prepared,73,Partner phone call,2026-12-09,9,,no
+2026-11-30,Mon,S-59,Chain F,Bakery-cafe,77380,MCFB retail route,Bakery,133,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-60,Chain F,Bakery-cafe,77301,MCFB retail route,Bakery,163,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-61,Chain F,Bakery-cafe,77304,MCFB retail route,Bakery,77,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-62,Chain F,Bakery-cafe,77304,MCFB retail route,Bakery,127,Driver's daily sheet,2026-11-30,0,Weight estimated,no
+2026-11-30,Mon,S-65,Chain F,Bakery-cafe,77386,MCFB retail route,Bakery,111,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-66,Chain F,Bakery-cafe,77384,MCFB retail route,Bakery,134,Driver's daily sheet,2026-11-30,0,,yes
+2026-11-30,Mon,S-67,Chain F,Bakery-cafe,77365,Partner P-044,Bakery,115,Partner phone call,2026-12-03,3,,yes
+2026-11-30,Mon,S-68,Chain F,Bakery-cafe,77381,Partner P-027,Bakery,176,Partner email,2026-12-03,3,,yes
+2026-11-30,Mon,S-69,Chain F,Bakery-cafe,77316,Partner P-009,Bakery,81,Paper slip dropped off,2026-12-05,5,,yes
+2026-11-30,Mon,S-70,Chain F,Bakery-cafe,77303,MCFB retail route,Bakery,128,Driver's daily sheet,2026-12-01,1,,yes
+2026-12-01,Tue,S-01,Chain A,Large grocery,77378,Partner P-032,Produce,236,Partner text,2026-12-10,9,,no
+2026-12-01,Tue,S-01,Chain A,Large grocery,77378,Partner P-032,Dairy,225,Paper slip dropped off,2026-12-10,9,,no
+2026-12-01,Tue,S-01,Chain A,Large grocery,77378,Partner P-032,Bakery,172,Partner phone call,2026-12-10,9,Weight estimated,no
+2026-12-01,Tue,S-01,Chain A,Large grocery,77378,Partner P-032,Meat / protein,105,Partner text,2026-12-10,9,,no
+2026-12-01,Tue,S-01,Chain A,Large grocery,77378,Partner P-032,Deli / prepared,58,Partner email,2026-12-10,9,,no
+2026-12-01,Tue,S-01,Chain A,Large grocery,77378,Partner P-032,Dry grocery,187,Partner email,2026-12-10,9,,no
+2026-12-01,Tue,S-02,Chain A,Large grocery,77356,MCFB retail route,Produce,441,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-02,Chain A,Large grocery,77356,MCFB retail route,Dairy,246,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-02,Chain A,Large grocery,77356,MCFB retail route,Bakery,529,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-02,Chain A,Large grocery,77356,MCFB retail route,Meat / protein,271,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-02,Chain A,Large grocery,77356,MCFB retail route,Deli / prepared,115,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-03,Chain A,Large grocery,77354,MCFB retail route,Produce,344,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-03,Chain A,Large grocery,77354,MCFB retail route,Dairy,235,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-03,Chain A,Large grocery,77354,MCFB retail route,Bakery,220,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-03,Chain A,Large grocery,77354,MCFB retail route,Meat / protein,212,Driver's daily sheet,2026-12-01,0,,no
+2026-12-01,Tue,S-03,Chain A,Large grocery,77354,MCFB retail route,Dry grocery,103,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-05,Chain A,Large grocery,77303,MCFB retail route,Produce,772,Driver's daily sheet,2026-12-01,0,,no
+2026-12-01,Tue,S-05,Chain A,Large grocery,77303,MCFB retail route,Dairy,401,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-05,Chain A,Large grocery,77303,MCFB retail route,Bakery,382,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-05,Chain A,Large grocery,77303,MCFB retail route,Meat / protein,229,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-05,Chain A,Large grocery,77303,MCFB retail route,Dry grocery,141,Driver's daily sheet,2026-12-01,0,,no
+2026-12-01,Tue,S-06,Chain A,Large grocery,77380,Partner P-033,Produce,570,Partner phone call,2026-12-03,2,,yes
+2026-12-01,Tue,S-06,Chain A,Large grocery,77380,Partner P-033,Dairy,208,Partner text,2026-12-03,2,,yes
+2026-12-01,Tue,S-06,Chain A,Large grocery,77380,Partner P-033,Bakery,253,Paper slip dropped off,2026-12-03,2,,yes
+2026-12-01,Tue,S-06,Chain A,Large grocery,77380,Partner P-033,Meat / protein,144,Paper slip dropped off,2026-12-03,2,,yes
+2026-12-01,Tue,S-06,Chain A,Large grocery,77380,Partner P-033,Dry grocery,153,Partner text,2026-12-03,2,,yes
+2026-12-01,Tue,S-08,Chain A,Large grocery,77304,Partner P-005,Produce,517,Partner phone call,2026-12-03,2,,yes
+2026-12-01,Tue,S-08,Chain A,Large grocery,77304,Partner P-005,Dairy,309,Partner text,2026-12-03,2,,yes
+2026-12-01,Tue,S-08,Chain A,Large grocery,77304,Partner P-005,Bakery,323,Partner email,2026-12-03,2,,yes
+2026-12-01,Tue,S-08,Chain A,Large grocery,77304,Partner P-005,Meat / protein,305,Partner phone call,2026-12-03,2,,yes
+2026-12-01,Tue,S-08,Chain A,Large grocery,77304,Partner P-005,Deli / prepared,119,Partner text,2026-12-03,2,,yes
+2026-12-01,Tue,S-08,Chain A,Large grocery,77304,Partner P-005,Dry grocery,106,Partner phone call,2026-12-03,2,,yes
+2026-12-01,Tue,S-10,Chain A,Large grocery,77355,MCFB retail route,Produce,238,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-10,Chain A,Large grocery,77355,MCFB retail route,Dairy,309,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-10,Chain A,Large grocery,77355,MCFB retail route,Bakery,200,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-10,Chain A,Large grocery,77355,MCFB retail route,Meat / protein,226,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-10,Chain A,Large grocery,77355,MCFB retail route,Deli / prepared,107,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-10,Chain A,Large grocery,77355,MCFB retail route,Dry grocery,104,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-11,Chain A,Large grocery,77365,MCFB retail route,Produce,529,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-11,Chain A,Large grocery,77365,MCFB retail route,Dairy,306,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-11,Chain A,Large grocery,77365,MCFB retail route,Bakery,464,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-11,Chain A,Large grocery,77365,MCFB retail route,Deli / prepared,292,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-11,Chain A,Large grocery,77365,MCFB retail route,Dry grocery,182,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-12,Chain A,Large grocery,77301,Partner P-041,Produce,743,Paper slip dropped off,2026-12-06,5,,yes
+2026-12-01,Tue,S-12,Chain A,Large grocery,77301,Partner P-041,Dairy,311,Partner phone call,2026-12-06,5,,yes
+2026-12-01,Tue,S-12,Chain A,Large grocery,77301,Partner P-041,Bakery,238,Partner phone call,2026-12-06,5,,yes
+2026-12-01,Tue,S-12,Chain A,Large grocery,77301,Partner P-041,Meat / protein,159,Paper slip dropped off,2026-12-06,5,,yes
+2026-12-01,Tue,S-12,Chain A,Large grocery,77301,Partner P-041,Deli / prepared,71,Partner text,2026-12-06,5,,yes
+2026-12-01,Tue,S-12,Chain A,Large grocery,77301,Partner P-041,Dry grocery,207,Paper slip dropped off,2026-12-06,5,,yes
+2026-12-01,Tue,S-13,Chain A,Large grocery,77378,MCFB retail route,Produce,676,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-13,Chain A,Large grocery,77378,MCFB retail route,Dairy,435,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-13,Chain A,Large grocery,77378,MCFB retail route,Bakery,240,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-13,Chain A,Large grocery,77378,MCFB retail route,Meat / protein,239,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-13,Chain A,Large grocery,77378,MCFB retail route,Deli / prepared,160,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-13,Chain A,Large grocery,77378,MCFB retail route,Dry grocery,148,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-15,Chain A,Large grocery,77378,Partner P-031,Produce,680,Partner text,2026-12-04,3,,yes
+2026-12-01,Tue,S-15,Chain A,Large grocery,77378,Partner P-031,Bakery,555,Partner phone call,2026-12-04,3,,yes
+2026-12-01,Tue,S-15,Chain A,Large grocery,77378,Partner P-031,Deli / prepared,161,Partner email,2026-12-04,3,,yes
+2026-12-01,Tue,S-15,Chain A,Large grocery,77378,Partner P-031,Dry grocery,229,Partner email,2026-12-04,3,,no
+2026-12-01,Tue,S-16,Chain A,Large grocery,77302,MCFB retail route,Dairy,357,Driver's daily sheet,2026-12-02,1,,yes
+2026-12-01,Tue,S-16,Chain A,Large grocery,77302,MCFB retail route,Bakery,369,Driver's daily sheet,2026-12-02,1,,yes
+2026-12-01,Tue,S-16,Chain A,Large grocery,77302,MCFB retail route,Meat / protein,239,Driver's daily sheet,2026-12-02,1,,yes
+2026-12-01,Tue,S-16,Chain A,Large grocery,77302,MCFB retail route,Dry grocery,256,Driver's daily sheet,2026-12-02,1,Weight estimated,yes
+2026-12-01,Tue,S-18,Chain A,Large grocery,77357,MCFB retail route,Produce,631,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-18,Chain A,Large grocery,77357,MCFB retail route,Bakery,578,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-18,Chain A,Large grocery,77357,MCFB retail route,Meat / protein,427,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-18,Chain A,Large grocery,77357,MCFB retail route,Deli / prepared,209,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-19,Chain A,Large grocery,77304,MCFB retail route,Produce,373,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-19,Chain A,Large grocery,77304,MCFB retail route,Dairy,210,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-19,Chain A,Large grocery,77304,MCFB retail route,Bakery,265,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-19,Chain A,Large grocery,77304,MCFB retail route,Meat / protein,255,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-19,Chain A,Large grocery,77304,MCFB retail route,Deli / prepared,150,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-19,Chain A,Large grocery,77304,MCFB retail route,Dry grocery,77,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-20,Chain A,Large grocery,77380,MCFB retail route,Dairy,444,Driver's daily sheet,2026-12-02,1,,yes
+2026-12-01,Tue,S-20,Chain A,Large grocery,77380,MCFB retail route,Meat / protein,323,Driver's daily sheet,2026-12-02,1,,yes
+2026-12-01,Tue,S-20,Chain A,Large grocery,77380,MCFB retail route,Deli / prepared,146,Driver's daily sheet,2026-12-02,1,,yes
+2026-12-01,Tue,S-20,Chain A,Large grocery,77380,MCFB retail route,Dry grocery,398,Driver's daily sheet,2026-12-02,1,,yes
+2026-12-01,Tue,S-21,Chain A,Large grocery,77354,MCFB retail route,Produce,451,Driver's daily sheet,2026-12-02,1,,yes
+2026-12-01,Tue,S-21,Chain A,Large grocery,77354,MCFB retail route,Dairy,336,Driver's daily sheet,2026-12-02,1,Weight estimated,yes
+2026-12-01,Tue,S-21,Chain A,Large grocery,77354,MCFB retail route,Bakery,260,Driver's daily sheet,2026-12-02,1,,yes
+2026-12-01,Tue,S-21,Chain A,Large grocery,77354,MCFB retail route,Meat / protein,344,Driver's daily sheet,2026-12-02,1,,yes
+2026-12-01,Tue,S-21,Chain A,Large grocery,77354,MCFB retail route,Deli / prepared,133,Driver's daily sheet,2026-12-02,1,,yes
+2026-12-01,Tue,S-21,Chain A,Large grocery,77354,MCFB retail route,Dry grocery,180,Driver's daily sheet,2026-12-02,1,,yes
+2026-12-01,Tue,S-22,Chain A,Large grocery,77301,MCFB retail route,Produce,460,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-22,Chain A,Large grocery,77301,MCFB retail route,Dairy,183,Driver's daily sheet,2026-12-01,0,Weight estimated,yes
+2026-12-01,Tue,S-22,Chain A,Large grocery,77301,MCFB retail route,Bakery,407,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-22,Chain A,Large grocery,77301,MCFB retail route,Meat / protein,151,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-22,Chain A,Large grocery,77301,MCFB retail route,Deli / prepared,135,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-22,Chain A,Large grocery,77301,MCFB retail route,Dry grocery,158,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-23,Chain B,Discount grocery,77384,MCFB retail route,Produce,312,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-23,Chain B,Discount grocery,77384,MCFB retail route,Bakery,361,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-23,Chain B,Discount grocery,77384,MCFB retail route,Dry grocery,174,Driver's daily sheet,2026-12-01,0,,no
+2026-12-01,Tue,S-23,Chain B,Discount grocery,77384,MCFB retail route,Non-food,60,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-24,Chain B,Discount grocery,77304,MCFB retail route,Produce,340,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-24,Chain B,Discount grocery,77304,MCFB retail route,Dairy,222,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-24,Chain B,Discount grocery,77304,MCFB retail route,Bakery,241,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-24,Chain B,Discount grocery,77304,MCFB retail route,Dry grocery,61,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-24,Chain B,Discount grocery,77304,MCFB retail route,Non-food,34,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-25,Chain B,Discount grocery,77386,MCFB retail route,Produce,279,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-25,Chain B,Discount grocery,77386,MCFB retail route,Dairy,70,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-25,Chain B,Discount grocery,77386,MCFB retail route,Bakery,59,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-25,Chain B,Discount grocery,77386,MCFB retail route,Dry grocery,91,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-25,Chain B,Discount grocery,77386,MCFB retail route,Non-food,32,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-26,Chain B,Discount grocery,77380,MCFB retail route,Produce,372,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-26,Chain B,Discount grocery,77380,MCFB retail route,Bakery,308,Driver's daily sheet,2026-12-01,0,,no
+2026-12-01,Tue,S-26,Chain B,Discount grocery,77380,MCFB retail route,Dry grocery,182,Driver's daily sheet,2026-12-01,0,,no
+2026-12-01,Tue,S-26,Chain B,Discount grocery,77380,MCFB retail route,Non-food,59,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-27,Chain B,Discount grocery,77380,MCFB retail route,Dairy,165,Driver's daily sheet,2026-12-02,1,,yes
+2026-12-01,Tue,S-27,Chain B,Discount grocery,77380,MCFB retail route,Bakery,238,Driver's daily sheet,2026-12-02,1,,yes
+2026-12-01,Tue,S-27,Chain B,Discount grocery,77380,MCFB retail route,Non-food,69,Driver's daily sheet,2026-12-02,1,,yes
+2026-12-01,Tue,S-28,Chain B,Discount grocery,77365,Partner P-019,Dairy,324,Partner email,2026-12-03,2,,yes
+2026-12-01,Tue,S-28,Chain B,Discount grocery,77365,Partner P-019,Bakery,175,Partner email,2026-12-03,2,,no
+2026-12-01,Tue,S-28,Chain B,Discount grocery,77365,Partner P-019,Dry grocery,72,Paper slip dropped off,2026-12-03,2,,yes
+2026-12-01,Tue,S-28,Chain B,Discount grocery,77365,Partner P-019,Non-food,80,Partner email,2026-12-03,2,,yes
+2026-12-01,Tue,S-29,Chain B,Discount grocery,77362,MCFB retail route,Produce,284,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-29,Chain B,Discount grocery,77362,MCFB retail route,Dairy,147,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-29,Chain B,Discount grocery,77362,MCFB retail route,Dry grocery,108,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-29,Chain B,Discount grocery,77362,MCFB retail route,Non-food,31,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-32,Chain B,Discount grocery,77386,Partner P-050,Produce,444,Partner email,2026-12-04,3,,yes
+2026-12-01,Tue,S-32,Chain B,Discount grocery,77386,Partner P-050,Dairy,251,Partner text,2026-12-04,3,,yes
+2026-12-01,Tue,S-32,Chain B,Discount grocery,77386,Partner P-050,Bakery,126,Partner phone call,2026-12-04,3,,yes
+2026-12-01,Tue,S-32,Chain B,Discount grocery,77386,Partner P-050,Dry grocery,89,Paper slip dropped off,2026-12-04,3,,no
+2026-12-01,Tue,S-32,Chain B,Discount grocery,77386,Partner P-050,Non-food,66,Partner email,2026-12-04,3,,yes
+2026-12-01,Tue,S-35,Chain B,Discount grocery,77301,MCFB retail route,Produce,342,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-35,Chain B,Discount grocery,77301,MCFB retail route,Dairy,130,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-35,Chain B,Discount grocery,77301,MCFB retail route,Bakery,242,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-35,Chain B,Discount grocery,77301,MCFB retail route,Dry grocery,149,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-35,Chain B,Discount grocery,77301,MCFB retail route,Non-food,31,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-36,Chain B,Discount grocery,77303,MCFB retail route,Produce,257,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-36,Chain B,Discount grocery,77303,MCFB retail route,Bakery,118,Driver's daily sheet,2026-12-01,0,,no
+2026-12-01,Tue,S-36,Chain B,Discount grocery,77303,MCFB retail route,Dry grocery,46,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-36,Chain B,Discount grocery,77303,MCFB retail route,Non-food,39,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-37,Chain C,Supercenter,77357,MCFB retail route,Dairy,608,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-37,Chain C,Supercenter,77357,MCFB retail route,Bakery,549,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-37,Chain C,Supercenter,77357,MCFB retail route,Meat / protein,724,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-37,Chain C,Supercenter,77357,MCFB retail route,Dry grocery,261,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-38,Chain C,Supercenter,77384,MCFB retail route,Produce,326,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-38,Chain C,Supercenter,77384,MCFB retail route,Dairy,230,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-38,Chain C,Supercenter,77384,MCFB retail route,Bakery,289,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-38,Chain C,Supercenter,77384,MCFB retail route,Meat / protein,241,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-38,Chain C,Supercenter,77384,MCFB retail route,Dry grocery,106,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-38,Chain C,Supercenter,77384,MCFB retail route,Non-food,107,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-40,Chain C,Supercenter,77303,MCFB retail route,Produce,676,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-40,Chain C,Supercenter,77303,MCFB retail route,Bakery,528,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-40,Chain C,Supercenter,77303,MCFB retail route,Meat / protein,636,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-40,Chain C,Supercenter,77303,MCFB retail route,Dry grocery,437,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-40,Chain C,Supercenter,77303,MCFB retail route,Non-food,205,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-42,Chain C,Supercenter,77382,MCFB retail route,Dairy,739,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-42,Chain C,Supercenter,77382,MCFB retail route,Bakery,491,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-42,Chain C,Supercenter,77382,MCFB retail route,Meat / protein,548,Driver's daily sheet,2026-12-01,0,,no
+2026-12-01,Tue,S-42,Chain C,Supercenter,77382,MCFB retail route,Non-food,94,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-43,Chain C,Supercenter,77380,MCFB retail route,Produce,550,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-43,Chain C,Supercenter,77380,MCFB retail route,Dairy,195,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-43,Chain C,Supercenter,77380,MCFB retail route,Bakery,230,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-43,Chain C,Supercenter,77380,MCFB retail route,Dry grocery,216,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-43,Chain C,Supercenter,77380,MCFB retail route,Non-food,46,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-44,Chain C,Supercenter,77354,MCFB retail route,Dairy,608,Driver's daily sheet,2026-12-02,1,,yes
+2026-12-01,Tue,S-44,Chain C,Supercenter,77354,MCFB retail route,Bakery,284,Driver's daily sheet,2026-12-02,1,,yes
+2026-12-01,Tue,S-44,Chain C,Supercenter,77354,MCFB retail route,Meat / protein,529,Driver's daily sheet,2026-12-02,1,,yes
+2026-12-01,Tue,S-44,Chain C,Supercenter,77354,MCFB retail route,Non-food,131,Driver's daily sheet,2026-12-02,1,,yes
+2026-12-01,Tue,S-46,Chain C,Supercenter,77355,MCFB retail route,Dairy,547,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-46,Chain C,Supercenter,77355,MCFB retail route,Bakery,231,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-46,Chain C,Supercenter,77355,MCFB retail route,Meat / protein,347,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-46,Chain C,Supercenter,77355,MCFB retail route,Dry grocery,223,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-46,Chain C,Supercenter,77355,MCFB retail route,Non-food,134,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-47,Chain D,Drugstore,77382,MCFB retail route,Dairy,72,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-47,Chain D,Drugstore,77382,MCFB retail route,Dry grocery,56,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-47,Chain D,Drugstore,77382,MCFB retail route,Non-food,13,Driver's daily sheet,2026-12-01,0,,no
+2026-12-01,Tue,S-48,Chain D,Drugstore,77365,MCFB retail route,Dairy,56,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-48,Chain D,Drugstore,77365,MCFB retail route,Non-food,12,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-49,Chain D,Drugstore,77386,MCFB retail route,Dairy,110,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-49,Chain D,Drugstore,77386,MCFB retail route,Dry grocery,48,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-49,Chain D,Drugstore,77386,MCFB retail route,Non-food,22,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-50,Chain D,Drugstore,77381,MCFB retail route,Dry grocery,77,Driver's daily sheet,2026-12-01,0,,no
+2026-12-01,Tue,S-50,Chain D,Drugstore,77381,MCFB retail route,Non-food,36,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-51,Chain D,Drugstore,77301,MCFB retail route,Dry grocery,154,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-51,Chain D,Drugstore,77301,MCFB retail route,Non-food,56,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-52,Chain D,Drugstore,77301,MCFB retail route,Dairy,71,Driver's daily sheet,2026-12-01,0,,no
+2026-12-01,Tue,S-52,Chain D,Drugstore,77301,MCFB retail route,Dry grocery,37,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-52,Chain D,Drugstore,77301,MCFB retail route,Non-food,14,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-53,Chain D,Drugstore,77306,MCFB retail route,Dairy,142,Driver's daily sheet,2026-12-02,1,,yes
+2026-12-01,Tue,S-53,Chain D,Drugstore,77306,MCFB retail route,Dry grocery,36,Driver's daily sheet,2026-12-02,1,,yes
+2026-12-01,Tue,S-53,Chain D,Drugstore,77306,MCFB retail route,Non-food,39,Driver's daily sheet,2026-12-02,1,,yes
+2026-12-01,Tue,S-54,Chain D,Drugstore,77378,MCFB retail route,Dairy,128,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-54,Chain D,Drugstore,77378,MCFB retail route,Non-food,80,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-55,Chain E,Warehouse club,77384,MCFB retail route,Produce,732,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-55,Chain E,Warehouse club,77384,MCFB retail route,Dairy,324,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-55,Chain E,Warehouse club,77384,MCFB retail route,Bakery,268,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-55,Chain E,Warehouse club,77384,MCFB retail route,Meat / protein,269,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-57,Chain E,Warehouse club,77303,Partner P-026,Produce,367,Partner text,2026-12-03,2,,yes
+2026-12-01,Tue,S-57,Chain E,Warehouse club,77303,Partner P-026,Dairy,252,Paper slip dropped off,2026-12-03,2,,yes
+2026-12-01,Tue,S-57,Chain E,Warehouse club,77303,Partner P-026,Bakery,205,Paper slip dropped off,2026-12-03,2,,yes
+2026-12-01,Tue,S-57,Chain E,Warehouse club,77303,Partner P-026,Meat / protein,253,Paper slip dropped off,2026-12-03,2,,yes
+2026-12-01,Tue,S-57,Chain E,Warehouse club,77303,Partner P-026,Deli / prepared,59,Partner text,2026-12-03,2,,yes
+2026-12-01,Tue,S-59,Chain F,Bakery-cafe,77380,MCFB retail route,Bakery,141,Driver's daily sheet,2026-12-01,0,Weight estimated,yes
+2026-12-01,Tue,S-60,Chain F,Bakery-cafe,77301,MCFB retail route,Bakery,76,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-62,Chain F,Bakery-cafe,77304,MCFB retail route,Bakery,52,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-63,Chain F,Bakery-cafe,77381,MCFB retail route,Bakery,63,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-64,Chain F,Bakery-cafe,77301,MCFB retail route,Bakery,111,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-65,Chain F,Bakery-cafe,77386,MCFB retail route,Bakery,151,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-66,Chain F,Bakery-cafe,77384,MCFB retail route,Bakery,74,Driver's daily sheet,2026-12-01,0,,yes
+2026-12-01,Tue,S-67,Chain F,Bakery-cafe,77365,Partner P-044,Bakery,143,Partner phone call,2026-12-06,5,,yes
+2026-12-02,Wed,S-01,Chain A,Large grocery,77378,Partner P-032,Produce,484,Partner text,2026-12-07,5,,yes
+2026-12-02,Wed,S-01,Chain A,Large grocery,77378,Partner P-032,Dairy,211,Partner email,2026-12-07,5,,yes
+2026-12-02,Wed,S-01,Chain A,Large grocery,77378,Partner P-032,Bakery,171,Partner email,2026-12-07,5,,yes
+2026-12-02,Wed,S-01,Chain A,Large grocery,77378,Partner P-032,Meat / protein,150,Partner text,2026-12-07,5,,yes
+2026-12-02,Wed,S-01,Chain A,Large grocery,77378,Partner P-032,Deli / prepared,77,Partner email,2026-12-07,5,,yes
+2026-12-02,Wed,S-01,Chain A,Large grocery,77378,Partner P-032,Dry grocery,133,Partner email,2026-12-07,5,,yes
+2026-12-02,Wed,S-03,Chain A,Large grocery,77354,MCFB retail route,Dairy,332,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-03,Chain A,Large grocery,77354,MCFB retail route,Bakery,659,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-03,Chain A,Large grocery,77354,MCFB retail route,Meat / protein,541,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-03,Chain A,Large grocery,77354,MCFB retail route,Deli / prepared,159,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-03,Chain A,Large grocery,77354,MCFB retail route,Dry grocery,198,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-05,Chain A,Large grocery,77303,MCFB retail route,Produce,576,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-05,Chain A,Large grocery,77303,MCFB retail route,Dairy,363,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-05,Chain A,Large grocery,77303,MCFB retail route,Bakery,362,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-05,Chain A,Large grocery,77303,MCFB retail route,Deli / prepared,136,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-05,Chain A,Large grocery,77303,MCFB retail route,Dry grocery,190,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-06,Chain A,Large grocery,77380,Partner P-033,Produce,289,Partner email,2026-12-04,2,,yes
+2026-12-02,Wed,S-06,Chain A,Large grocery,77380,Partner P-033,Dairy,223,Paper slip dropped off,2026-12-04,2,,yes
+2026-12-02,Wed,S-06,Chain A,Large grocery,77380,Partner P-033,Bakery,96,Partner phone call,2026-12-04,2,,yes
+2026-12-02,Wed,S-06,Chain A,Large grocery,77380,Partner P-033,Meat / protein,127,Partner text,2026-12-04,2,,no
+2026-12-02,Wed,S-06,Chain A,Large grocery,77380,Partner P-033,Deli / prepared,68,Partner text,2026-12-04,2,,yes
+2026-12-02,Wed,S-06,Chain A,Large grocery,77380,Partner P-033,Dry grocery,110,Partner text,2026-12-04,2,,yes
+2026-12-02,Wed,S-07,Chain A,Large grocery,77381,MCFB retail route,Produce,271,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-07,Chain A,Large grocery,77381,MCFB retail route,Dairy,248,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-07,Chain A,Large grocery,77381,MCFB retail route,Bakery,269,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-07,Chain A,Large grocery,77381,MCFB retail route,Meat / protein,112,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-07,Chain A,Large grocery,77381,MCFB retail route,Deli / prepared,57,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-08,Chain A,Large grocery,77304,Partner P-005,Produce,552,Partner phone call,2026-12-05,3,,yes
+2026-12-02,Wed,S-08,Chain A,Large grocery,77304,Partner P-005,Dairy,213,Partner email,2026-12-05,3,,yes
+2026-12-02,Wed,S-08,Chain A,Large grocery,77304,Partner P-005,Meat / protein,309,Partner text,2026-12-05,3,,no
+2026-12-02,Wed,S-08,Chain A,Large grocery,77304,Partner P-005,Deli / prepared,176,Partner phone call,2026-12-05,3,,yes
+2026-12-02,Wed,S-08,Chain A,Large grocery,77304,Partner P-005,Dry grocery,151,Partner phone call,2026-12-05,3,,yes
+2026-12-02,Wed,S-10,Chain A,Large grocery,77355,MCFB retail route,Produce,648,Driver's daily sheet,2026-12-03,1,,yes
+2026-12-02,Wed,S-10,Chain A,Large grocery,77355,MCFB retail route,Dairy,202,Driver's daily sheet,2026-12-03,1,,yes
+2026-12-02,Wed,S-10,Chain A,Large grocery,77355,MCFB retail route,Bakery,159,Driver's daily sheet,2026-12-03,1,Weight estimated,yes
+2026-12-02,Wed,S-10,Chain A,Large grocery,77355,MCFB retail route,Meat / protein,233,Driver's daily sheet,2026-12-03,1,,yes
+2026-12-02,Wed,S-10,Chain A,Large grocery,77355,MCFB retail route,Deli / prepared,70,Driver's daily sheet,2026-12-03,1,Weight estimated,yes
+2026-12-02,Wed,S-10,Chain A,Large grocery,77355,MCFB retail route,Dry grocery,156,Driver's daily sheet,2026-12-03,1,,yes
+2026-12-02,Wed,S-11,Chain A,Large grocery,77365,MCFB retail route,Produce,369,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-11,Chain A,Large grocery,77365,MCFB retail route,Dairy,171,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-11,Chain A,Large grocery,77365,MCFB retail route,Deli / prepared,182,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-11,Chain A,Large grocery,77365,MCFB retail route,Dry grocery,240,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-12,Chain A,Large grocery,77301,Partner P-041,Produce,383,Partner text,2026-12-05,3,,no
+2026-12-02,Wed,S-12,Chain A,Large grocery,77301,Partner P-041,Dairy,218,Partner email,2026-12-05,3,,yes
+2026-12-02,Wed,S-12,Chain A,Large grocery,77301,Partner P-041,Bakery,172,Partner text,2026-12-05,3,,no
+2026-12-02,Wed,S-12,Chain A,Large grocery,77301,Partner P-041,Meat / protein,165,Paper slip dropped off,2026-12-05,3,,yes
+2026-12-02,Wed,S-12,Chain A,Large grocery,77301,Partner P-041,Deli / prepared,51,Partner phone call,2026-12-05,3,,yes
+2026-12-02,Wed,S-12,Chain A,Large grocery,77301,Partner P-041,Dry grocery,148,Partner email,2026-12-05,3,,yes
+2026-12-02,Wed,S-13,Chain A,Large grocery,77378,MCFB retail route,Dairy,502,Driver's daily sheet,2026-12-03,1,,yes
+2026-12-02,Wed,S-13,Chain A,Large grocery,77378,MCFB retail route,Bakery,379,Driver's daily sheet,2026-12-03,1,,yes
+2026-12-02,Wed,S-13,Chain A,Large grocery,77378,MCFB retail route,Meat / protein,319,Driver's daily sheet,2026-12-03,1,,yes
+2026-12-02,Wed,S-13,Chain A,Large grocery,77378,MCFB retail route,Deli / prepared,249,Driver's daily sheet,2026-12-03,1,,yes
+2026-12-02,Wed,S-13,Chain A,Large grocery,77378,MCFB retail route,Dry grocery,343,Driver's daily sheet,2026-12-03,1,,yes
+2026-12-02,Wed,S-15,Chain A,Large grocery,77378,Partner P-031,Produce,834,Partner phone call,2026-12-07,5,,yes
+2026-12-02,Wed,S-15,Chain A,Large grocery,77378,Partner P-031,Dairy,351,Partner phone call,2026-12-07,5,,yes
+2026-12-02,Wed,S-15,Chain A,Large grocery,77378,Partner P-031,Bakery,316,Partner email,2026-12-07,5,,yes
+2026-12-02,Wed,S-15,Chain A,Large grocery,77378,Partner P-031,Meat / protein,263,Partner text,2026-12-07,5,,yes
+2026-12-02,Wed,S-15,Chain A,Large grocery,77378,Partner P-031,Dry grocery,223,Partner email,2026-12-07,5,,yes
+2026-12-02,Wed,S-16,Chain A,Large grocery,77302,MCFB retail route,Produce,610,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-16,Chain A,Large grocery,77302,MCFB retail route,Dairy,292,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-16,Chain A,Large grocery,77302,MCFB retail route,Bakery,342,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-16,Chain A,Large grocery,77302,MCFB retail route,Deli / prepared,122,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-16,Chain A,Large grocery,77302,MCFB retail route,Dry grocery,196,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-17,Chain A,Large grocery,77306,MCFB retail route,Produce,0,Driver's daily sheet,,,Skipped: not on today's sheet,no
+2026-12-02,Wed,S-17,Chain A,Large grocery,77306,MCFB retail route,Dairy,0,Driver's daily sheet,,,Skipped: not on today's sheet,no
+2026-12-02,Wed,S-17,Chain A,Large grocery,77306,MCFB retail route,Bakery,0,Driver's daily sheet,,,Skipped: not on today's sheet,no
+2026-12-02,Wed,S-17,Chain A,Large grocery,77306,MCFB retail route,Meat / protein,0,Driver's daily sheet,,,Skipped: not on today's sheet,no
+2026-12-02,Wed,S-17,Chain A,Large grocery,77306,MCFB retail route,Deli / prepared,0,Driver's daily sheet,,,Skipped: not on today's sheet,no
+2026-12-02,Wed,S-17,Chain A,Large grocery,77306,MCFB retail route,Dry grocery,0,Driver's daily sheet,,,Skipped: not on today's sheet,no
+2026-12-02,Wed,S-19,Chain A,Large grocery,77304,MCFB retail route,Produce,625,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-19,Chain A,Large grocery,77304,MCFB retail route,Dairy,519,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-19,Chain A,Large grocery,77304,MCFB retail route,Bakery,218,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-19,Chain A,Large grocery,77304,MCFB retail route,Meat / protein,176,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-19,Chain A,Large grocery,77304,MCFB retail route,Deli / prepared,130,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-19,Chain A,Large grocery,77304,MCFB retail route,Dry grocery,239,Driver's daily sheet,2026-12-02,0,,no
+2026-12-02,Wed,S-21,Chain A,Large grocery,77354,MCFB retail route,Produce,526,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-21,Chain A,Large grocery,77354,MCFB retail route,Dairy,245,Driver's daily sheet,2026-12-02,0,,no
+2026-12-02,Wed,S-21,Chain A,Large grocery,77354,MCFB retail route,Bakery,189,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-21,Chain A,Large grocery,77354,MCFB retail route,Meat / protein,207,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-21,Chain A,Large grocery,77354,MCFB retail route,Dry grocery,138,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-22,Chain A,Large grocery,77301,MCFB retail route,Produce,586,Driver's daily sheet,2026-12-03,1,,yes
+2026-12-02,Wed,S-22,Chain A,Large grocery,77301,MCFB retail route,Dairy,229,Driver's daily sheet,2026-12-03,1,,yes
+2026-12-02,Wed,S-22,Chain A,Large grocery,77301,MCFB retail route,Bakery,216,Driver's daily sheet,2026-12-03,1,,yes
+2026-12-02,Wed,S-22,Chain A,Large grocery,77301,MCFB retail route,Meat / protein,215,Driver's daily sheet,2026-12-03,1,,yes
+2026-12-02,Wed,S-22,Chain A,Large grocery,77301,MCFB retail route,Deli / prepared,232,Driver's daily sheet,2026-12-03,1,,yes
+2026-12-02,Wed,S-22,Chain A,Large grocery,77301,MCFB retail route,Dry grocery,380,Driver's daily sheet,2026-12-03,1,,yes
+2026-12-02,Wed,S-23,Chain B,Discount grocery,77384,MCFB retail route,Produce,418,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-23,Chain B,Discount grocery,77384,MCFB retail route,Dairy,138,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-23,Chain B,Discount grocery,77384,MCFB retail route,Bakery,219,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-23,Chain B,Discount grocery,77384,MCFB retail route,Dry grocery,99,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-24,Chain B,Discount grocery,77304,MCFB retail route,Bakery,308,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-24,Chain B,Discount grocery,77304,MCFB retail route,Dry grocery,197,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-24,Chain B,Discount grocery,77304,MCFB retail route,Non-food,91,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-25,Chain B,Discount grocery,77386,MCFB retail route,Produce,266,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-25,Chain B,Discount grocery,77386,MCFB retail route,Dairy,158,Driver's daily sheet,2026-12-02,0,Weight estimated,yes
+2026-12-02,Wed,S-25,Chain B,Discount grocery,77386,MCFB retail route,Dry grocery,97,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-25,Chain B,Discount grocery,77386,MCFB retail route,Non-food,49,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-26,Chain B,Discount grocery,77380,MCFB retail route,Produce,269,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-26,Chain B,Discount grocery,77380,MCFB retail route,Dairy,89,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-26,Chain B,Discount grocery,77380,MCFB retail route,Dry grocery,127,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-26,Chain B,Discount grocery,77380,MCFB retail route,Non-food,55,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-27,Chain B,Discount grocery,77380,MCFB retail route,Produce,125,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-27,Chain B,Discount grocery,77380,MCFB retail route,Dairy,191,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-27,Chain B,Discount grocery,77380,MCFB retail route,Bakery,86,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-27,Chain B,Discount grocery,77380,MCFB retail route,Dry grocery,53,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-27,Chain B,Discount grocery,77380,MCFB retail route,Non-food,18,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-28,Chain B,Discount grocery,77365,Partner P-019,Produce,302,Partner phone call,2026-12-07,5,,yes
+2026-12-02,Wed,S-28,Chain B,Discount grocery,77365,Partner P-019,Dairy,197,Partner phone call,2026-12-07,5,,yes
+2026-12-02,Wed,S-28,Chain B,Discount grocery,77365,Partner P-019,Bakery,269,Paper slip dropped off,2026-12-07,5,,no
+2026-12-02,Wed,S-28,Chain B,Discount grocery,77365,Partner P-019,Dry grocery,148,Partner email,2026-12-07,5,,yes
+2026-12-02,Wed,S-28,Chain B,Discount grocery,77365,Partner P-019,Non-food,72,Partner email,2026-12-07,5,,yes
+2026-12-02,Wed,S-29,Chain B,Discount grocery,77362,MCFB retail route,Produce,177,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-29,Chain B,Discount grocery,77362,MCFB retail route,Dairy,227,Driver's daily sheet,2026-12-02,0,,no
+2026-12-02,Wed,S-29,Chain B,Discount grocery,77362,MCFB retail route,Bakery,229,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-29,Chain B,Discount grocery,77362,MCFB retail route,Dry grocery,134,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-29,Chain B,Discount grocery,77362,MCFB retail route,Non-food,73,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-30,Chain B,Discount grocery,77384,Partner P-011,Dairy,273,Paper slip dropped off,2026-12-03,1,,yes
+2026-12-02,Wed,S-30,Chain B,Discount grocery,77384,Partner P-011,Bakery,325,Partner phone call,2026-12-03,1,,yes
+2026-12-02,Wed,S-30,Chain B,Discount grocery,77384,Partner P-011,Dry grocery,323,Partner email,2026-12-03,1,,yes
+2026-12-02,Wed,S-30,Chain B,Discount grocery,77384,Partner P-011,Non-food,68,Partner text,2026-12-03,1,,yes
+2026-12-02,Wed,S-31,Chain B,Discount grocery,77386,MCFB retail route,Dairy,454,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-31,Chain B,Discount grocery,77386,MCFB retail route,Dry grocery,236,Driver's daily sheet,2026-12-02,0,Weight estimated,yes
+2026-12-02,Wed,S-31,Chain B,Discount grocery,77386,MCFB retail route,Non-food,102,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-33,Chain B,Discount grocery,77381,MCFB retail route,Produce,199,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-33,Chain B,Discount grocery,77381,MCFB retail route,Dairy,165,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-33,Chain B,Discount grocery,77381,MCFB retail route,Bakery,77,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-33,Chain B,Discount grocery,77381,MCFB retail route,Dry grocery,109,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-34,Chain B,Discount grocery,77303,MCFB retail route,Produce,273,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-34,Chain B,Discount grocery,77303,MCFB retail route,Dairy,143,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-34,Chain B,Discount grocery,77303,MCFB retail route,Bakery,116,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-34,Chain B,Discount grocery,77303,MCFB retail route,Non-food,58,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-35,Chain B,Discount grocery,77301,MCFB retail route,Produce,310,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-35,Chain B,Discount grocery,77301,MCFB retail route,Dairy,175,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-35,Chain B,Discount grocery,77301,MCFB retail route,Bakery,228,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-35,Chain B,Discount grocery,77301,MCFB retail route,Dry grocery,87,Driver's daily sheet,2026-12-02,0,,no
+2026-12-02,Wed,S-35,Chain B,Discount grocery,77301,MCFB retail route,Non-food,38,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-36,Chain B,Discount grocery,77303,MCFB retail route,Produce,191,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-36,Chain B,Discount grocery,77303,MCFB retail route,Dairy,153,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-36,Chain B,Discount grocery,77303,MCFB retail route,Bakery,104,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-36,Chain B,Discount grocery,77303,MCFB retail route,Dry grocery,78,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-36,Chain B,Discount grocery,77303,MCFB retail route,Non-food,50,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-39,Chain C,Supercenter,77303,MCFB retail route,Produce,337,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-39,Chain C,Supercenter,77303,MCFB retail route,Dairy,232,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-39,Chain C,Supercenter,77303,MCFB retail route,Meat / protein,170,Driver's daily sheet,2026-12-02,0,,no
+2026-12-02,Wed,S-39,Chain C,Supercenter,77303,MCFB retail route,Dry grocery,168,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-39,Chain C,Supercenter,77303,MCFB retail route,Non-food,71,Driver's daily sheet,2026-12-02,0,,no
+2026-12-02,Wed,S-41,Chain C,Supercenter,77382,MCFB retail route,Produce,710,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-41,Chain C,Supercenter,77382,MCFB retail route,Bakery,366,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-41,Chain C,Supercenter,77382,MCFB retail route,Meat / protein,149,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-41,Chain C,Supercenter,77382,MCFB retail route,Non-food,125,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-42,Chain C,Supercenter,77382,MCFB retail route,Dairy,595,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-42,Chain C,Supercenter,77382,MCFB retail route,Bakery,292,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-42,Chain C,Supercenter,77382,MCFB retail route,Meat / protein,485,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-42,Chain C,Supercenter,77382,MCFB retail route,Dry grocery,173,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-42,Chain C,Supercenter,77382,MCFB retail route,Non-food,162,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-43,Chain C,Supercenter,77380,MCFB retail route,Produce,1073,Driver's daily sheet,2026-12-03,1,,yes
+2026-12-02,Wed,S-43,Chain C,Supercenter,77380,MCFB retail route,Dairy,466,Driver's daily sheet,2026-12-03,1,,yes
+2026-12-02,Wed,S-43,Chain C,Supercenter,77380,MCFB retail route,Bakery,622,Driver's daily sheet,2026-12-03,1,,yes
+2026-12-02,Wed,S-43,Chain C,Supercenter,77380,MCFB retail route,Dry grocery,369,Driver's daily sheet,2026-12-03,1,,yes
+2026-12-02,Wed,S-44,Chain C,Supercenter,77354,MCFB retail route,Dairy,620,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-44,Chain C,Supercenter,77354,MCFB retail route,Bakery,462,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-44,Chain C,Supercenter,77354,MCFB retail route,Meat / protein,357,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-44,Chain C,Supercenter,77354,MCFB retail route,Dry grocery,368,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-44,Chain C,Supercenter,77354,MCFB retail route,Non-food,152,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-46,Chain C,Supercenter,77355,MCFB retail route,Produce,907,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-46,Chain C,Supercenter,77355,MCFB retail route,Bakery,857,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-46,Chain C,Supercenter,77355,MCFB retail route,Meat / protein,597,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-46,Chain C,Supercenter,77355,MCFB retail route,Non-food,192,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-47,Chain D,Drugstore,77382,MCFB retail route,Dry grocery,75,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-47,Chain D,Drugstore,77382,MCFB retail route,Non-food,49,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-48,Chain D,Drugstore,77365,MCFB retail route,Dairy,85,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-49,Chain D,Drugstore,77386,MCFB retail route,Dairy,67,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-49,Chain D,Drugstore,77386,MCFB retail route,Dry grocery,103,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-49,Chain D,Drugstore,77386,MCFB retail route,Non-food,21,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-51,Chain D,Drugstore,77301,MCFB retail route,Dairy,134,Driver's daily sheet,2026-12-03,1,,yes
+2026-12-02,Wed,S-51,Chain D,Drugstore,77301,MCFB retail route,Dry grocery,50,Driver's daily sheet,2026-12-03,1,,yes
+2026-12-02,Wed,S-51,Chain D,Drugstore,77301,MCFB retail route,Non-food,26,Driver's daily sheet,2026-12-03,1,,yes
+2026-12-02,Wed,S-52,Chain D,Drugstore,77301,MCFB retail route,Dairy,148,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-52,Chain D,Drugstore,77301,MCFB retail route,Dry grocery,42,Driver's daily sheet,2026-12-02,0,Weight estimated,no
+2026-12-02,Wed,S-52,Chain D,Drugstore,77301,MCFB retail route,Non-food,16,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-53,Chain D,Drugstore,77306,MCFB retail route,Dairy,107,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-53,Chain D,Drugstore,77306,MCFB retail route,Dry grocery,72,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-53,Chain D,Drugstore,77306,MCFB retail route,Non-food,23,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-55,Chain E,Warehouse club,77384,MCFB retail route,Dairy,325,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-55,Chain E,Warehouse club,77384,MCFB retail route,Bakery,456,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-55,Chain E,Warehouse club,77384,MCFB retail route,Meat / protein,418,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-55,Chain E,Warehouse club,77384,MCFB retail route,Deli / prepared,124,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-57,Chain E,Warehouse club,77303,Partner P-026,Produce,652,Partner text,2026-12-04,2,,yes
+2026-12-02,Wed,S-57,Chain E,Warehouse club,77303,Partner P-026,Dairy,578,Partner email,2026-12-04,2,,no
+2026-12-02,Wed,S-57,Chain E,Warehouse club,77303,Partner P-026,Meat / protein,243,Partner email,2026-12-04,2,,yes
+2026-12-02,Wed,S-57,Chain E,Warehouse club,77303,Partner P-026,Deli / prepared,209,Partner phone call,2026-12-04,2,,yes
+2026-12-02,Wed,S-58,Chain E,Warehouse club,77386,Partner P-018,Produce,494,Partner text,2026-12-04,2,,yes
+2026-12-02,Wed,S-58,Chain E,Warehouse club,77386,Partner P-018,Dairy,243,Partner text,2026-12-04,2,,yes
+2026-12-02,Wed,S-58,Chain E,Warehouse club,77386,Partner P-018,Meat / protein,189,Partner email,2026-12-04,2,,yes
+2026-12-02,Wed,S-58,Chain E,Warehouse club,77386,Partner P-018,Deli / prepared,120,Partner email,2026-12-04,2,,yes
+2026-12-02,Wed,S-59,Chain F,Bakery-cafe,77380,MCFB retail route,Bakery,44,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-60,Chain F,Bakery-cafe,77301,MCFB retail route,Bakery,108,Driver's daily sheet,2026-12-03,1,,yes
+2026-12-02,Wed,S-61,Chain F,Bakery-cafe,77304,MCFB retail route,Bakery,157,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-62,Chain F,Bakery-cafe,77304,MCFB retail route,Bakery,110,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-63,Chain F,Bakery-cafe,77381,MCFB retail route,Bakery,152,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-65,Chain F,Bakery-cafe,77386,MCFB retail route,Bakery,66,Driver's daily sheet,2026-12-02,0,Weight estimated,yes
+2026-12-02,Wed,S-66,Chain F,Bakery-cafe,77384,MCFB retail route,Bakery,98,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-02,Wed,S-67,Chain F,Bakery-cafe,77365,Partner P-044,Bakery,118,Partner email,2026-12-04,2,,yes
+2026-12-02,Wed,S-68,Chain F,Bakery-cafe,77381,Partner P-027,Bakery,76,Partner phone call,2026-12-04,2,,yes
+2026-12-02,Wed,S-69,Chain F,Bakery-cafe,77316,Partner P-009,Bakery,110,Partner phone call,2026-12-07,5,,yes
+2026-12-02,Wed,S-70,Chain F,Bakery-cafe,77303,MCFB retail route,Bakery,70,Driver's daily sheet,2026-12-02,0,,yes
+2026-12-03,Thu,S-01,Chain A,Large grocery,77378,Partner P-032,Bakery,409,Partner text,2026-12-06,3,,yes
+2026-12-03,Thu,S-01,Chain A,Large grocery,77378,Partner P-032,Meat / protein,238,Partner text,2026-12-06,3,Weight estimated,no
+2026-12-03,Thu,S-01,Chain A,Large grocery,77378,Partner P-032,Dry grocery,290,Paper slip dropped off,2026-12-06,3,,yes
+2026-12-03,Thu,S-02,Chain A,Large grocery,77356,MCFB retail route,Dairy,387,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-02,Chain A,Large grocery,77356,MCFB retail route,Bakery,181,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-02,Chain A,Large grocery,77356,MCFB retail route,Meat / protein,388,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-02,Chain A,Large grocery,77356,MCFB retail route,Deli / prepared,186,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-03,Chain A,Large grocery,77354,MCFB retail route,Bakery,216,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-03,Chain A,Large grocery,77354,MCFB retail route,Meat / protein,417,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-03,Chain A,Large grocery,77354,MCFB retail route,Deli / prepared,132,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-03,Chain A,Large grocery,77354,MCFB retail route,Dry grocery,300,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-05,Chain A,Large grocery,77303,MCFB retail route,Produce,386,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-05,Chain A,Large grocery,77303,MCFB retail route,Dairy,476,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-05,Chain A,Large grocery,77303,MCFB retail route,Bakery,241,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-05,Chain A,Large grocery,77303,MCFB retail route,Meat / protein,345,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-05,Chain A,Large grocery,77303,MCFB retail route,Dry grocery,238,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-06,Chain A,Large grocery,77380,Partner P-033,Produce,615,Partner phone call,2026-12-08,5,,no
+2026-12-03,Thu,S-06,Chain A,Large grocery,77380,Partner P-033,Dairy,239,Paper slip dropped off,2026-12-08,5,,no
+2026-12-03,Thu,S-06,Chain A,Large grocery,77380,Partner P-033,Bakery,157,Partner phone call,2026-12-08,5,,no
+2026-12-03,Thu,S-06,Chain A,Large grocery,77380,Partner P-033,Meat / protein,229,Partner email,2026-12-08,5,,no
+2026-12-03,Thu,S-06,Chain A,Large grocery,77380,Partner P-033,Deli / prepared,85,Partner text,2026-12-08,5,,no
+2026-12-03,Thu,S-06,Chain A,Large grocery,77380,Partner P-033,Dry grocery,170,Partner phone call,2026-12-08,5,,no
+2026-12-03,Thu,S-08,Chain A,Large grocery,77304,Partner P-005,Produce,352,Partner phone call,2026-12-08,5,,no
+2026-12-03,Thu,S-08,Chain A,Large grocery,77304,Partner P-005,Dairy,511,Partner email,2026-12-08,5,,no
+2026-12-03,Thu,S-08,Chain A,Large grocery,77304,Partner P-005,Bakery,355,Partner text,2026-12-08,5,Weight estimated,no
+2026-12-03,Thu,S-08,Chain A,Large grocery,77304,Partner P-005,Meat / protein,285,Partner email,2026-12-08,5,,no
+2026-12-03,Thu,S-08,Chain A,Large grocery,77304,Partner P-005,Deli / prepared,80,Paper slip dropped off,2026-12-08,5,,no
+2026-12-03,Thu,S-08,Chain A,Large grocery,77304,Partner P-005,Dry grocery,250,Paper slip dropped off,2026-12-08,5,,no
+2026-12-03,Thu,S-09,Chain A,Large grocery,77304,Partner P-009,Produce,393,Partner phone call,2026-12-05,2,,yes
+2026-12-03,Thu,S-09,Chain A,Large grocery,77304,Partner P-009,Dairy,399,Partner email,2026-12-05,2,,yes
+2026-12-03,Thu,S-09,Chain A,Large grocery,77304,Partner P-009,Bakery,329,Partner phone call,2026-12-05,2,,yes
+2026-12-03,Thu,S-09,Chain A,Large grocery,77304,Partner P-009,Meat / protein,279,Partner text,2026-12-05,2,,yes
+2026-12-03,Thu,S-09,Chain A,Large grocery,77304,Partner P-009,Deli / prepared,113,Partner text,2026-12-05,2,,yes
+2026-12-03,Thu,S-09,Chain A,Large grocery,77304,Partner P-009,Dry grocery,188,Partner text,2026-12-05,2,,yes
+2026-12-03,Thu,S-11,Chain A,Large grocery,77365,MCFB retail route,Produce,466,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-11,Chain A,Large grocery,77365,MCFB retail route,Dairy,271,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-11,Chain A,Large grocery,77365,MCFB retail route,Bakery,420,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-11,Chain A,Large grocery,77365,MCFB retail route,Meat / protein,326,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-11,Chain A,Large grocery,77365,MCFB retail route,Deli / prepared,111,Driver's daily sheet,2026-12-04,1,,no
+2026-12-03,Thu,S-11,Chain A,Large grocery,77365,MCFB retail route,Dry grocery,171,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-12,Chain A,Large grocery,77301,Partner P-041,Produce,481,Partner phone call,2026-12-06,3,,yes
+2026-12-03,Thu,S-12,Chain A,Large grocery,77301,Partner P-041,Bakery,325,Partner text,2026-12-06,3,,yes
+2026-12-03,Thu,S-12,Chain A,Large grocery,77301,Partner P-041,Meat / protein,292,Partner email,2026-12-06,3,,yes
+2026-12-03,Thu,S-12,Chain A,Large grocery,77301,Partner P-041,Deli / prepared,141,Partner email,2026-12-06,3,,no
+2026-12-03,Thu,S-12,Chain A,Large grocery,77301,Partner P-041,Dry grocery,190,Partner text,2026-12-06,3,,yes
+2026-12-03,Thu,S-13,Chain A,Large grocery,77378,MCFB retail route,Produce,415,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-13,Chain A,Large grocery,77378,MCFB retail route,Dairy,137,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-13,Chain A,Large grocery,77378,MCFB retail route,Bakery,115,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-13,Chain A,Large grocery,77378,MCFB retail route,Meat / protein,216,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-13,Chain A,Large grocery,77378,MCFB retail route,Deli / prepared,107,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-13,Chain A,Large grocery,77378,MCFB retail route,Dry grocery,117,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-14,Chain A,Large grocery,77303,MCFB retail route,Dairy,698,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-14,Chain A,Large grocery,77303,MCFB retail route,Bakery,407,Driver's daily sheet,2026-12-03,0,Weight estimated,yes
+2026-12-03,Thu,S-14,Chain A,Large grocery,77303,MCFB retail route,Meat / protein,533,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-14,Chain A,Large grocery,77303,MCFB retail route,Deli / prepared,298,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-15,Chain A,Large grocery,77378,Partner P-031,Produce,259,Partner email,2026-12-06,3,,yes
+2026-12-03,Thu,S-15,Chain A,Large grocery,77378,Partner P-031,Dairy,262,Partner email,2026-12-06,3,,yes
+2026-12-03,Thu,S-15,Chain A,Large grocery,77378,Partner P-031,Bakery,311,Partner text,2026-12-06,3,,yes
+2026-12-03,Thu,S-15,Chain A,Large grocery,77378,Partner P-031,Meat / protein,177,Paper slip dropped off,2026-12-06,3,,no
+2026-12-03,Thu,S-15,Chain A,Large grocery,77378,Partner P-031,Deli / prepared,69,Partner email,2026-12-06,3,,yes
+2026-12-03,Thu,S-15,Chain A,Large grocery,77378,Partner P-031,Dry grocery,211,Partner text,2026-12-06,3,,yes
+2026-12-03,Thu,S-16,Chain A,Large grocery,77302,MCFB retail route,Produce,322,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-16,Chain A,Large grocery,77302,MCFB retail route,Dairy,325,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-16,Chain A,Large grocery,77302,MCFB retail route,Bakery,217,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-16,Chain A,Large grocery,77302,MCFB retail route,Meat / protein,146,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-16,Chain A,Large grocery,77302,MCFB retail route,Deli / prepared,177,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-16,Chain A,Large grocery,77302,MCFB retail route,Dry grocery,193,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-17,Chain A,Large grocery,77306,MCFB retail route,Produce,238,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-17,Chain A,Large grocery,77306,MCFB retail route,Dairy,270,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-17,Chain A,Large grocery,77306,MCFB retail route,Bakery,211,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-17,Chain A,Large grocery,77306,MCFB retail route,Meat / protein,272,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-17,Chain A,Large grocery,77306,MCFB retail route,Deli / prepared,52,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-17,Chain A,Large grocery,77306,MCFB retail route,Dry grocery,180,Driver's daily sheet,2026-12-03,0,Weight estimated,no
+2026-12-03,Thu,S-18,Chain A,Large grocery,77357,MCFB retail route,Produce,668,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-18,Chain A,Large grocery,77357,MCFB retail route,Dairy,220,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-18,Chain A,Large grocery,77357,MCFB retail route,Meat / protein,232,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-18,Chain A,Large grocery,77357,MCFB retail route,Deli / prepared,104,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-18,Chain A,Large grocery,77357,MCFB retail route,Dry grocery,256,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-19,Chain A,Large grocery,77304,MCFB retail route,Produce,630,Driver's daily sheet,2026-12-03,0,,no
+2026-12-03,Thu,S-19,Chain A,Large grocery,77304,MCFB retail route,Dairy,364,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-19,Chain A,Large grocery,77304,MCFB retail route,Bakery,165,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-19,Chain A,Large grocery,77304,MCFB retail route,Meat / protein,168,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-19,Chain A,Large grocery,77304,MCFB retail route,Deli / prepared,112,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-19,Chain A,Large grocery,77304,MCFB retail route,Dry grocery,87,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-21,Chain A,Large grocery,77354,MCFB retail route,Produce,463,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-21,Chain A,Large grocery,77354,MCFB retail route,Dairy,220,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-21,Chain A,Large grocery,77354,MCFB retail route,Bakery,178,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-21,Chain A,Large grocery,77354,MCFB retail route,Meat / protein,165,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-21,Chain A,Large grocery,77354,MCFB retail route,Dry grocery,141,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-22,Chain A,Large grocery,77301,MCFB retail route,Produce,702,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-22,Chain A,Large grocery,77301,MCFB retail route,Dairy,207,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-22,Chain A,Large grocery,77301,MCFB retail route,Bakery,190,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-22,Chain A,Large grocery,77301,MCFB retail route,Deli / prepared,143,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-23,Chain B,Discount grocery,77384,MCFB retail route,Produce,194,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-23,Chain B,Discount grocery,77384,MCFB retail route,Dairy,110,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-23,Chain B,Discount grocery,77384,MCFB retail route,Bakery,46,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-23,Chain B,Discount grocery,77384,MCFB retail route,Dry grocery,67,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-23,Chain B,Discount grocery,77384,MCFB retail route,Non-food,12,Driver's daily sheet,2026-12-04,1,Weight estimated,yes
+2026-12-03,Thu,S-26,Chain B,Discount grocery,77380,MCFB retail route,Produce,323,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-26,Chain B,Discount grocery,77380,MCFB retail route,Dairy,173,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-26,Chain B,Discount grocery,77380,MCFB retail route,Dry grocery,236,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-26,Chain B,Discount grocery,77380,MCFB retail route,Non-food,97,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-27,Chain B,Discount grocery,77380,MCFB retail route,Produce,172,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-27,Chain B,Discount grocery,77380,MCFB retail route,Dairy,170,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-27,Chain B,Discount grocery,77380,MCFB retail route,Bakery,137,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-27,Chain B,Discount grocery,77380,MCFB retail route,Dry grocery,99,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-28,Chain B,Discount grocery,77365,Partner P-019,Produce,254,Paper slip dropped off,2026-12-05,2,,yes
+2026-12-03,Thu,S-28,Chain B,Discount grocery,77365,Partner P-019,Dairy,79,Partner email,2026-12-05,2,,yes
+2026-12-03,Thu,S-28,Chain B,Discount grocery,77365,Partner P-019,Bakery,84,Partner text,2026-12-05,2,,yes
+2026-12-03,Thu,S-28,Chain B,Discount grocery,77365,Partner P-019,Dry grocery,90,Paper slip dropped off,2026-12-05,2,,yes
+2026-12-03,Thu,S-28,Chain B,Discount grocery,77365,Partner P-019,Non-food,52,Partner phone call,2026-12-05,2,,yes
+2026-12-03,Thu,S-29,Chain B,Discount grocery,77362,MCFB retail route,Produce,556,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-29,Chain B,Discount grocery,77362,MCFB retail route,Dry grocery,345,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-29,Chain B,Discount grocery,77362,MCFB retail route,Non-food,73,Driver's daily sheet,2026-12-03,0,Weight estimated,yes
+2026-12-03,Thu,S-30,Chain B,Discount grocery,77384,Partner P-011,Produce,120,Partner text,2026-12-05,2,,yes
+2026-12-03,Thu,S-30,Chain B,Discount grocery,77384,Partner P-011,Dairy,143,Paper slip dropped off,2026-12-05,2,,yes
+2026-12-03,Thu,S-30,Chain B,Discount grocery,77384,Partner P-011,Bakery,113,Partner phone call,2026-12-05,2,,yes
+2026-12-03,Thu,S-30,Chain B,Discount grocery,77384,Partner P-011,Dry grocery,45,Partner text,2026-12-05,2,,yes
+2026-12-03,Thu,S-30,Chain B,Discount grocery,77384,Partner P-011,Non-food,25,Partner email,2026-12-05,2,,yes
+2026-12-03,Thu,S-31,Chain B,Discount grocery,77386,MCFB retail route,Produce,205,Driver's daily sheet,2026-12-03,0,,no
+2026-12-03,Thu,S-31,Chain B,Discount grocery,77386,MCFB retail route,Dairy,166,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-31,Chain B,Discount grocery,77386,MCFB retail route,Bakery,70,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-31,Chain B,Discount grocery,77386,MCFB retail route,Dry grocery,71,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-32,Chain B,Discount grocery,77386,Partner P-050,Produce,198,Partner phone call,2026-12-10,7,,no
+2026-12-03,Thu,S-32,Chain B,Discount grocery,77386,Partner P-050,Dairy,143,Partner phone call,2026-12-10,7,,no
+2026-12-03,Thu,S-32,Chain B,Discount grocery,77386,Partner P-050,Bakery,80,Partner phone call,2026-12-10,7,,no
+2026-12-03,Thu,S-32,Chain B,Discount grocery,77386,Partner P-050,Dry grocery,53,Partner phone call,2026-12-10,7,,no
+2026-12-03,Thu,S-32,Chain B,Discount grocery,77386,Partner P-050,Non-food,40,Partner phone call,2026-12-10,7,,no
+2026-12-03,Thu,S-33,Chain B,Discount grocery,77381,MCFB retail route,Produce,279,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-33,Chain B,Discount grocery,77381,MCFB retail route,Dairy,176,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-33,Chain B,Discount grocery,77381,MCFB retail route,Bakery,178,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-33,Chain B,Discount grocery,77381,MCFB retail route,Dry grocery,159,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-33,Chain B,Discount grocery,77381,MCFB retail route,Non-food,69,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-34,Chain B,Discount grocery,77303,MCFB retail route,Produce,150,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-34,Chain B,Discount grocery,77303,MCFB retail route,Dairy,156,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-34,Chain B,Discount grocery,77303,MCFB retail route,Bakery,162,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-34,Chain B,Discount grocery,77303,MCFB retail route,Dry grocery,133,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-34,Chain B,Discount grocery,77303,MCFB retail route,Non-food,50,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-35,Chain B,Discount grocery,77301,MCFB retail route,Produce,201,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-35,Chain B,Discount grocery,77301,MCFB retail route,Dairy,273,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-35,Chain B,Discount grocery,77301,MCFB retail route,Non-food,28,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-36,Chain B,Discount grocery,77303,MCFB retail route,Produce,168,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-36,Chain B,Discount grocery,77303,MCFB retail route,Dairy,116,Driver's daily sheet,2026-12-03,0,Weight estimated,yes
+2026-12-03,Thu,S-36,Chain B,Discount grocery,77303,MCFB retail route,Bakery,77,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-36,Chain B,Discount grocery,77303,MCFB retail route,Dry grocery,45,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-36,Chain B,Discount grocery,77303,MCFB retail route,Non-food,28,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-37,Chain C,Supercenter,77357,MCFB retail route,Produce,712,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-37,Chain C,Supercenter,77357,MCFB retail route,Dairy,226,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-37,Chain C,Supercenter,77357,MCFB retail route,Bakery,340,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-37,Chain C,Supercenter,77357,MCFB retail route,Dry grocery,255,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-37,Chain C,Supercenter,77357,MCFB retail route,Non-food,49,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-38,Chain C,Supercenter,77384,MCFB retail route,Produce,309,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-38,Chain C,Supercenter,77384,MCFB retail route,Dairy,334,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-38,Chain C,Supercenter,77384,MCFB retail route,Bakery,136,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-38,Chain C,Supercenter,77384,MCFB retail route,Meat / protein,211,Driver's daily sheet,2026-12-03,0,,no
+2026-12-03,Thu,S-38,Chain C,Supercenter,77384,MCFB retail route,Non-food,54,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-39,Chain C,Supercenter,77303,MCFB retail route,Produce,556,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-39,Chain C,Supercenter,77303,MCFB retail route,Dairy,505,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-39,Chain C,Supercenter,77303,MCFB retail route,Bakery,353,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-39,Chain C,Supercenter,77303,MCFB retail route,Meat / protein,471,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-39,Chain C,Supercenter,77303,MCFB retail route,Non-food,162,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-42,Chain C,Supercenter,77382,MCFB retail route,Produce,373,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-42,Chain C,Supercenter,77382,MCFB retail route,Dairy,330,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-42,Chain C,Supercenter,77382,MCFB retail route,Meat / protein,214,Driver's daily sheet,2026-12-03,0,Weight estimated,yes
+2026-12-03,Thu,S-42,Chain C,Supercenter,77382,MCFB retail route,Non-food,78,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-44,Chain C,Supercenter,77354,MCFB retail route,Produce,685,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-44,Chain C,Supercenter,77354,MCFB retail route,Dairy,483,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-44,Chain C,Supercenter,77354,MCFB retail route,Bakery,291,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-44,Chain C,Supercenter,77354,MCFB retail route,Meat / protein,228,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-44,Chain C,Supercenter,77354,MCFB retail route,Dry grocery,357,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-44,Chain C,Supercenter,77354,MCFB retail route,Non-food,112,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-45,Chain C,Supercenter,77301,MCFB retail route,Produce,360,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-45,Chain C,Supercenter,77301,MCFB retail route,Bakery,269,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-45,Chain C,Supercenter,77301,MCFB retail route,Meat / protein,163,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-45,Chain C,Supercenter,77301,MCFB retail route,Dry grocery,168,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-46,Chain C,Supercenter,77355,MCFB retail route,Produce,358,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-46,Chain C,Supercenter,77355,MCFB retail route,Dairy,227,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-46,Chain C,Supercenter,77355,MCFB retail route,Bakery,392,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-46,Chain C,Supercenter,77355,MCFB retail route,Meat / protein,169,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-46,Chain C,Supercenter,77355,MCFB retail route,Dry grocery,203,Driver's daily sheet,2026-12-03,0,,no
+2026-12-03,Thu,S-46,Chain C,Supercenter,77355,MCFB retail route,Non-food,129,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-47,Chain D,Drugstore,77382,MCFB retail route,Dairy,111,Driver's daily sheet,2026-12-03,0,,no
+2026-12-03,Thu,S-47,Chain D,Drugstore,77382,MCFB retail route,Dry grocery,81,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-47,Chain D,Drugstore,77382,MCFB retail route,Non-food,40,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-49,Chain D,Drugstore,77386,MCFB retail route,Dairy,32,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-49,Chain D,Drugstore,77386,MCFB retail route,Dry grocery,37,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-49,Chain D,Drugstore,77386,MCFB retail route,Non-food,19,Driver's daily sheet,2026-12-03,0,Weight estimated,yes
+2026-12-03,Thu,S-51,Chain D,Drugstore,77301,MCFB retail route,Dry grocery,74,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-51,Chain D,Drugstore,77301,MCFB retail route,Non-food,25,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-52,Chain D,Drugstore,77301,MCFB retail route,Dairy,151,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-52,Chain D,Drugstore,77301,MCFB retail route,Dry grocery,31,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-52,Chain D,Drugstore,77301,MCFB retail route,Non-food,15,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-53,Chain D,Drugstore,77306,MCFB retail route,Dairy,40,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-53,Chain D,Drugstore,77306,MCFB retail route,Dry grocery,36,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-53,Chain D,Drugstore,77306,MCFB retail route,Non-food,19,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-55,Chain E,Warehouse club,77384,MCFB retail route,Dairy,458,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-55,Chain E,Warehouse club,77384,MCFB retail route,Bakery,401,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-55,Chain E,Warehouse club,77384,MCFB retail route,Meat / protein,245,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-55,Chain E,Warehouse club,77384,MCFB retail route,Deli / prepared,307,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-56,Chain E,Warehouse club,77304,MCFB retail route,Produce,496,Driver's daily sheet,2026-12-04,1,,no
+2026-12-03,Thu,S-56,Chain E,Warehouse club,77304,MCFB retail route,Dairy,203,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-56,Chain E,Warehouse club,77304,MCFB retail route,Bakery,345,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-56,Chain E,Warehouse club,77304,MCFB retail route,Deli / prepared,120,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-58,Chain E,Warehouse club,77386,Partner P-018,Produce,820,Partner email,2026-12-10,7,,no
+2026-12-03,Thu,S-58,Chain E,Warehouse club,77386,Partner P-018,Bakery,160,Partner text,2026-12-10,7,,no
+2026-12-03,Thu,S-58,Chain E,Warehouse club,77386,Partner P-018,Meat / protein,213,Paper slip dropped off,2026-12-10,7,,no
+2026-12-03,Thu,S-60,Chain F,Bakery-cafe,77301,MCFB retail route,Bakery,138,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-62,Chain F,Bakery-cafe,77304,MCFB retail route,Bakery,126,Driver's daily sheet,2026-12-04,1,,yes
+2026-12-03,Thu,S-64,Chain F,Bakery-cafe,77301,MCFB retail route,Bakery,70,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-66,Chain F,Bakery-cafe,77384,MCFB retail route,Bakery,96,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-03,Thu,S-67,Chain F,Bakery-cafe,77365,Partner P-044,Bakery,160,Partner email,2026-12-05,2,,no
+2026-12-03,Thu,S-68,Chain F,Bakery-cafe,77381,Partner P-027,Bakery,80,Partner phone call,2026-12-05,2,,yes
+2026-12-03,Thu,S-69,Chain F,Bakery-cafe,77316,Partner P-009,Bakery,115,Partner email,2026-12-06,3,,yes
+2026-12-03,Thu,S-70,Chain F,Bakery-cafe,77303,MCFB retail route,Bakery,101,Driver's daily sheet,2026-12-03,0,,yes
+2026-12-04,Fri,S-01,Chain A,Large grocery,77378,Partner P-032,Produce,556,Paper slip dropped off,2026-12-05,1,,yes
+2026-12-04,Fri,S-01,Chain A,Large grocery,77378,Partner P-032,Bakery,163,Partner text,2026-12-05,1,,yes
+2026-12-04,Fri,S-01,Chain A,Large grocery,77378,Partner P-032,Meat / protein,307,Partner email,2026-12-05,1,,yes
+2026-12-04,Fri,S-01,Chain A,Large grocery,77378,Partner P-032,Deli / prepared,118,Partner text,2026-12-05,1,,yes
+2026-12-04,Fri,S-01,Chain A,Large grocery,77378,Partner P-032,Dry grocery,162,Partner text,2026-12-05,1,,yes
+2026-12-04,Fri,S-03,Chain A,Large grocery,77354,MCFB retail route,Produce,483,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-03,Chain A,Large grocery,77354,MCFB retail route,Bakery,261,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-03,Chain A,Large grocery,77354,MCFB retail route,Meat / protein,166,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-03,Chain A,Large grocery,77354,MCFB retail route,Deli / prepared,69,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-03,Chain A,Large grocery,77354,MCFB retail route,Dry grocery,87,Driver's daily sheet,2026-12-04,0,,no
+2026-12-04,Fri,S-04,Chain A,Large grocery,77306,MCFB retail route,Produce,551,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-04,Chain A,Large grocery,77306,MCFB retail route,Dairy,276,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-04,Chain A,Large grocery,77306,MCFB retail route,Bakery,230,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-04,Chain A,Large grocery,77306,MCFB retail route,Meat / protein,197,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-04,Chain A,Large grocery,77306,MCFB retail route,Deli / prepared,130,Driver's daily sheet,2026-12-04,0,Weight estimated,yes
+2026-12-04,Fri,S-04,Chain A,Large grocery,77306,MCFB retail route,Dry grocery,160,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-05,Chain A,Large grocery,77303,MCFB retail route,Produce,873,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-05,Chain A,Large grocery,77303,MCFB retail route,Dairy,401,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-05,Chain A,Large grocery,77303,MCFB retail route,Bakery,287,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-05,Chain A,Large grocery,77303,MCFB retail route,Deli / prepared,211,Driver's daily sheet,2026-12-04,0,Weight estimated,no
+2026-12-04,Fri,S-05,Chain A,Large grocery,77303,MCFB retail route,Dry grocery,115,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-06,Chain A,Large grocery,77380,Partner P-033,Produce,354,Partner email,2026-12-13,9,,no
+2026-12-04,Fri,S-06,Chain A,Large grocery,77380,Partner P-033,Dairy,216,Partner email,2026-12-13,9,,no
+2026-12-04,Fri,S-06,Chain A,Large grocery,77380,Partner P-033,Bakery,268,Partner text,2026-12-13,9,,no
+2026-12-04,Fri,S-06,Chain A,Large grocery,77380,Partner P-033,Meat / protein,211,Partner email,2026-12-13,9,,no
+2026-12-04,Fri,S-06,Chain A,Large grocery,77380,Partner P-033,Deli / prepared,86,Partner text,2026-12-13,9,,no
+2026-12-04,Fri,S-07,Chain A,Large grocery,77381,MCFB retail route,Produce,671,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-07,Chain A,Large grocery,77381,MCFB retail route,Dairy,224,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-07,Chain A,Large grocery,77381,MCFB retail route,Bakery,481,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-07,Chain A,Large grocery,77381,MCFB retail route,Meat / protein,254,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-07,Chain A,Large grocery,77381,MCFB retail route,Deli / prepared,159,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-07,Chain A,Large grocery,77381,MCFB retail route,Dry grocery,210,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-08,Chain A,Large grocery,77304,Partner P-005,Produce,601,Partner email,2026-12-11,7,,no
+2026-12-04,Fri,S-08,Chain A,Large grocery,77304,Partner P-005,Dairy,615,Partner phone call,2026-12-11,7,,no
+2026-12-04,Fri,S-08,Chain A,Large grocery,77304,Partner P-005,Meat / protein,247,Partner email,2026-12-11,7,,no
+2026-12-04,Fri,S-08,Chain A,Large grocery,77304,Partner P-005,Dry grocery,398,Paper slip dropped off,2026-12-11,7,Weight estimated,no
+2026-12-04,Fri,S-09,Chain A,Large grocery,77304,Partner P-009,Dairy,557,Partner email,2026-12-05,1,,no
+2026-12-04,Fri,S-09,Chain A,Large grocery,77304,Partner P-009,Meat / protein,298,Partner phone call,2026-12-05,1,,yes
+2026-12-04,Fri,S-09,Chain A,Large grocery,77304,Partner P-009,Deli / prepared,399,Partner phone call,2026-12-05,1,,yes
+2026-12-04,Fri,S-09,Chain A,Large grocery,77304,Partner P-009,Dry grocery,434,Partner text,2026-12-05,1,,yes
+2026-12-04,Fri,S-10,Chain A,Large grocery,77355,MCFB retail route,Bakery,265,Driver's daily sheet,2026-12-05,1,,yes
+2026-12-04,Fri,S-10,Chain A,Large grocery,77355,MCFB retail route,Meat / protein,345,Driver's daily sheet,2026-12-05,1,,yes
+2026-12-04,Fri,S-10,Chain A,Large grocery,77355,MCFB retail route,Deli / prepared,109,Driver's daily sheet,2026-12-05,1,Weight estimated,yes
+2026-12-04,Fri,S-10,Chain A,Large grocery,77355,MCFB retail route,Dry grocery,185,Driver's daily sheet,2026-12-05,1,,yes
+2026-12-04,Fri,S-11,Chain A,Large grocery,77365,MCFB retail route,Produce,467,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-11,Chain A,Large grocery,77365,MCFB retail route,Meat / protein,296,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-11,Chain A,Large grocery,77365,MCFB retail route,Dry grocery,151,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-12,Chain A,Large grocery,77301,Partner P-041,Produce,401,Partner email,2026-12-07,3,Weight estimated,yes
+2026-12-04,Fri,S-12,Chain A,Large grocery,77301,Partner P-041,Dairy,288,Partner email,2026-12-07,3,,yes
+2026-12-04,Fri,S-12,Chain A,Large grocery,77301,Partner P-041,Bakery,252,Partner phone call,2026-12-07,3,,yes
+2026-12-04,Fri,S-12,Chain A,Large grocery,77301,Partner P-041,Meat / protein,313,Partner email,2026-12-07,3,,yes
+2026-12-04,Fri,S-12,Chain A,Large grocery,77301,Partner P-041,Deli / prepared,152,Partner text,2026-12-07,3,,yes
+2026-12-04,Fri,S-12,Chain A,Large grocery,77301,Partner P-041,Dry grocery,248,Partner phone call,2026-12-07,3,,no
+2026-12-04,Fri,S-13,Chain A,Large grocery,77378,MCFB retail route,Produce,487,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-13,Chain A,Large grocery,77378,MCFB retail route,Bakery,240,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-13,Chain A,Large grocery,77378,MCFB retail route,Meat / protein,130,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-13,Chain A,Large grocery,77378,MCFB retail route,Deli / prepared,61,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-13,Chain A,Large grocery,77378,MCFB retail route,Dry grocery,154,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-15,Chain A,Large grocery,77378,Partner P-031,Produce,443,Paper slip dropped off,2026-12-11,7,,no
+2026-12-04,Fri,S-15,Chain A,Large grocery,77378,Partner P-031,Dairy,117,Paper slip dropped off,2026-12-11,7,,no
+2026-12-04,Fri,S-15,Chain A,Large grocery,77378,Partner P-031,Bakery,98,Partner text,2026-12-11,7,,no
+2026-12-04,Fri,S-15,Chain A,Large grocery,77378,Partner P-031,Deli / prepared,89,Partner text,2026-12-11,7,,no
+2026-12-04,Fri,S-15,Chain A,Large grocery,77378,Partner P-031,Dry grocery,161,Paper slip dropped off,2026-12-11,7,,no
+2026-12-04,Fri,S-17,Chain A,Large grocery,77306,MCFB retail route,Produce,321,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-17,Chain A,Large grocery,77306,MCFB retail route,Dairy,265,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-17,Chain A,Large grocery,77306,MCFB retail route,Bakery,203,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-17,Chain A,Large grocery,77306,MCFB retail route,Deli / prepared,52,Driver's daily sheet,2026-12-04,0,,no
+2026-12-04,Fri,S-17,Chain A,Large grocery,77306,MCFB retail route,Dry grocery,84,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-20,Chain A,Large grocery,77380,MCFB retail route,Produce,743,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-20,Chain A,Large grocery,77380,MCFB retail route,Dairy,221,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-20,Chain A,Large grocery,77380,MCFB retail route,Bakery,204,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-20,Chain A,Large grocery,77380,MCFB retail route,Meat / protein,222,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-20,Chain A,Large grocery,77380,MCFB retail route,Deli / prepared,158,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-20,Chain A,Large grocery,77380,MCFB retail route,Dry grocery,193,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-22,Chain A,Large grocery,77301,MCFB retail route,Produce,423,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-22,Chain A,Large grocery,77301,MCFB retail route,Dairy,411,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-22,Chain A,Large grocery,77301,MCFB retail route,Bakery,384,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-22,Chain A,Large grocery,77301,MCFB retail route,Deli / prepared,191,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-22,Chain A,Large grocery,77301,MCFB retail route,Dry grocery,316,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-23,Chain B,Discount grocery,77384,MCFB retail route,Produce,395,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-23,Chain B,Discount grocery,77384,MCFB retail route,Bakery,187,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-23,Chain B,Discount grocery,77384,MCFB retail route,Dry grocery,111,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-23,Chain B,Discount grocery,77384,MCFB retail route,Non-food,43,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-25,Chain B,Discount grocery,77386,MCFB retail route,Produce,395,Driver's daily sheet,2026-12-04,0,,no
+2026-12-04,Fri,S-25,Chain B,Discount grocery,77386,MCFB retail route,Dairy,223,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-25,Chain B,Discount grocery,77386,MCFB retail route,Bakery,119,Driver's daily sheet,2026-12-04,0,,no
+2026-12-04,Fri,S-25,Chain B,Discount grocery,77386,MCFB retail route,Dry grocery,122,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-25,Chain B,Discount grocery,77386,MCFB retail route,Non-food,48,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-26,Chain B,Discount grocery,77380,MCFB retail route,Produce,196,Driver's daily sheet,2026-12-05,1,,yes
+2026-12-04,Fri,S-26,Chain B,Discount grocery,77380,MCFB retail route,Dairy,164,Driver's daily sheet,2026-12-05,1,,yes
+2026-12-04,Fri,S-26,Chain B,Discount grocery,77380,MCFB retail route,Bakery,199,Driver's daily sheet,2026-12-05,1,,yes
+2026-12-04,Fri,S-28,Chain B,Discount grocery,77365,Partner P-019,Produce,368,Paper slip dropped off,2026-12-06,2,Weight estimated,yes
+2026-12-04,Fri,S-28,Chain B,Discount grocery,77365,Partner P-019,Dairy,198,Partner phone call,2026-12-06,2,,yes
+2026-12-04,Fri,S-28,Chain B,Discount grocery,77365,Partner P-019,Bakery,189,Partner email,2026-12-06,2,Weight estimated,yes
+2026-12-04,Fri,S-28,Chain B,Discount grocery,77365,Partner P-019,Dry grocery,71,Partner email,2026-12-06,2,,yes
+2026-12-04,Fri,S-28,Chain B,Discount grocery,77365,Partner P-019,Non-food,47,Partner phone call,2026-12-06,2,,yes
+2026-12-04,Fri,S-29,Chain B,Discount grocery,77362,MCFB retail route,Produce,469,Driver's daily sheet,2026-12-05,1,,yes
+2026-12-04,Fri,S-29,Chain B,Discount grocery,77362,MCFB retail route,Bakery,98,Driver's daily sheet,2026-12-05,1,,yes
+2026-12-04,Fri,S-29,Chain B,Discount grocery,77362,MCFB retail route,Dry grocery,81,Driver's daily sheet,2026-12-05,1,,yes
+2026-12-04,Fri,S-29,Chain B,Discount grocery,77362,MCFB retail route,Non-food,32,Driver's daily sheet,2026-12-05,1,,yes
+2026-12-04,Fri,S-30,Chain B,Discount grocery,77384,Partner P-011,Produce,236,Partner text,2026-12-07,3,,yes
+2026-12-04,Fri,S-30,Chain B,Discount grocery,77384,Partner P-011,Dairy,145,Partner phone call,2026-12-07,3,,yes
+2026-12-04,Fri,S-30,Chain B,Discount grocery,77384,Partner P-011,Bakery,61,Paper slip dropped off,2026-12-07,3,Weight estimated,yes
+2026-12-04,Fri,S-30,Chain B,Discount grocery,77384,Partner P-011,Dry grocery,77,Partner phone call,2026-12-07,3,,yes
+2026-12-04,Fri,S-33,Chain B,Discount grocery,77381,MCFB retail route,Produce,250,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-33,Chain B,Discount grocery,77381,MCFB retail route,Dairy,209,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-33,Chain B,Discount grocery,77381,MCFB retail route,Bakery,152,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-33,Chain B,Discount grocery,77381,MCFB retail route,Dry grocery,87,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-33,Chain B,Discount grocery,77381,MCFB retail route,Non-food,44,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-34,Chain B,Discount grocery,77303,MCFB retail route,Dairy,107,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-34,Chain B,Discount grocery,77303,MCFB retail route,Bakery,179,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-34,Chain B,Discount grocery,77303,MCFB retail route,Dry grocery,83,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-34,Chain B,Discount grocery,77303,MCFB retail route,Non-food,49,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-35,Chain B,Discount grocery,77301,MCFB retail route,Produce,271,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-35,Chain B,Discount grocery,77301,MCFB retail route,Dairy,148,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-35,Chain B,Discount grocery,77301,MCFB retail route,Bakery,124,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-35,Chain B,Discount grocery,77301,MCFB retail route,Dry grocery,43,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-35,Chain B,Discount grocery,77301,MCFB retail route,Non-food,56,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-36,Chain B,Discount grocery,77303,MCFB retail route,Produce,279,Driver's daily sheet,2026-12-04,0,,no
+2026-12-04,Fri,S-36,Chain B,Discount grocery,77303,MCFB retail route,Dairy,270,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-36,Chain B,Discount grocery,77303,MCFB retail route,Bakery,252,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-36,Chain B,Discount grocery,77303,MCFB retail route,Non-food,37,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-37,Chain C,Supercenter,77357,MCFB retail route,Dairy,1003,Driver's daily sheet,2026-12-05,1,,yes
+2026-12-04,Fri,S-37,Chain C,Supercenter,77357,MCFB retail route,Bakery,615,Driver's daily sheet,2026-12-05,1,,yes
+2026-12-04,Fri,S-37,Chain C,Supercenter,77357,MCFB retail route,Meat / protein,316,Driver's daily sheet,2026-12-05,1,,yes
+2026-12-04,Fri,S-37,Chain C,Supercenter,77357,MCFB retail route,Dry grocery,290,Driver's daily sheet,2026-12-05,1,,yes
+2026-12-04,Fri,S-37,Chain C,Supercenter,77357,MCFB retail route,Non-food,215,Driver's daily sheet,2026-12-05,1,,yes
+2026-12-04,Fri,S-38,Chain C,Supercenter,77384,MCFB retail route,Produce,491,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-38,Chain C,Supercenter,77384,MCFB retail route,Dairy,601,Driver's daily sheet,2026-12-04,0,,no
+2026-12-04,Fri,S-38,Chain C,Supercenter,77384,MCFB retail route,Bakery,318,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-38,Chain C,Supercenter,77384,MCFB retail route,Meat / protein,445,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-38,Chain C,Supercenter,77384,MCFB retail route,Non-food,119,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-40,Chain C,Supercenter,77303,MCFB retail route,Produce,541,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-40,Chain C,Supercenter,77303,MCFB retail route,Dairy,407,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-40,Chain C,Supercenter,77303,MCFB retail route,Bakery,313,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-40,Chain C,Supercenter,77303,MCFB retail route,Dry grocery,179,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-40,Chain C,Supercenter,77303,MCFB retail route,Non-food,108,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-41,Chain C,Supercenter,77382,MCFB retail route,Produce,935,Driver's daily sheet,2026-12-05,1,,yes
+2026-12-04,Fri,S-41,Chain C,Supercenter,77382,MCFB retail route,Dairy,560,Driver's daily sheet,2026-12-05,1,,no
+2026-12-04,Fri,S-41,Chain C,Supercenter,77382,MCFB retail route,Bakery,303,Driver's daily sheet,2026-12-05,1,,yes
+2026-12-04,Fri,S-41,Chain C,Supercenter,77382,MCFB retail route,Meat / protein,173,Driver's daily sheet,2026-12-05,1,,yes
+2026-12-04,Fri,S-41,Chain C,Supercenter,77382,MCFB retail route,Dry grocery,325,Driver's daily sheet,2026-12-05,1,,no
+2026-12-04,Fri,S-41,Chain C,Supercenter,77382,MCFB retail route,Non-food,95,Driver's daily sheet,2026-12-05,1,,yes
+2026-12-04,Fri,S-42,Chain C,Supercenter,77382,MCFB retail route,Produce,967,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-42,Chain C,Supercenter,77382,MCFB retail route,Dairy,289,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-42,Chain C,Supercenter,77382,MCFB retail route,Bakery,254,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-42,Chain C,Supercenter,77382,MCFB retail route,Meat / protein,192,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-42,Chain C,Supercenter,77382,MCFB retail route,Dry grocery,206,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-42,Chain C,Supercenter,77382,MCFB retail route,Non-food,112,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-43,Chain C,Supercenter,77380,MCFB retail route,Dairy,368,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-43,Chain C,Supercenter,77380,MCFB retail route,Bakery,152,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-43,Chain C,Supercenter,77380,MCFB retail route,Meat / protein,272,Driver's daily sheet,2026-12-04,0,,no
+2026-12-04,Fri,S-43,Chain C,Supercenter,77380,MCFB retail route,Dry grocery,158,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-45,Chain C,Supercenter,77301,MCFB retail route,Produce,729,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-45,Chain C,Supercenter,77301,MCFB retail route,Dairy,274,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-45,Chain C,Supercenter,77301,MCFB retail route,Bakery,390,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-45,Chain C,Supercenter,77301,MCFB retail route,Meat / protein,156,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-45,Chain C,Supercenter,77301,MCFB retail route,Dry grocery,140,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-45,Chain C,Supercenter,77301,MCFB retail route,Non-food,95,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-46,Chain C,Supercenter,77355,MCFB retail route,Produce,582,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-46,Chain C,Supercenter,77355,MCFB retail route,Dairy,384,Driver's daily sheet,2026-12-04,0,,no
+2026-12-04,Fri,S-46,Chain C,Supercenter,77355,MCFB retail route,Meat / protein,530,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-46,Chain C,Supercenter,77355,MCFB retail route,Dry grocery,217,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-46,Chain C,Supercenter,77355,MCFB retail route,Non-food,116,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-47,Chain D,Drugstore,77382,MCFB retail route,Dairy,77,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-47,Chain D,Drugstore,77382,MCFB retail route,Dry grocery,24,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-47,Chain D,Drugstore,77382,MCFB retail route,Non-food,15,Driver's daily sheet,2026-12-04,0,,no
+2026-12-04,Fri,S-49,Chain D,Drugstore,77386,MCFB retail route,Dairy,63,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-49,Chain D,Drugstore,77386,MCFB retail route,Dry grocery,71,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-49,Chain D,Drugstore,77386,MCFB retail route,Non-food,16,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-50,Chain D,Drugstore,77381,MCFB retail route,Dairy,45,Driver's daily sheet,2026-12-04,0,,no
+2026-12-04,Fri,S-50,Chain D,Drugstore,77381,MCFB retail route,Dry grocery,27,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-50,Chain D,Drugstore,77381,MCFB retail route,Non-food,9,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-51,Chain D,Drugstore,77301,MCFB retail route,Dairy,184,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-51,Chain D,Drugstore,77301,MCFB retail route,Non-food,49,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-53,Chain D,Drugstore,77306,MCFB retail route,Dairy,91,Driver's daily sheet,2026-12-04,0,Weight estimated,yes
+2026-12-04,Fri,S-53,Chain D,Drugstore,77306,MCFB retail route,Dry grocery,53,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-53,Chain D,Drugstore,77306,MCFB retail route,Non-food,32,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-57,Chain E,Warehouse club,77303,Partner P-026,Produce,608,Partner email,2026-12-07,3,,yes
+2026-12-04,Fri,S-57,Chain E,Warehouse club,77303,Partner P-026,Dairy,283,Paper slip dropped off,2026-12-07,3,,yes
+2026-12-04,Fri,S-57,Chain E,Warehouse club,77303,Partner P-026,Meat / protein,307,Partner text,2026-12-07,3,,no
+2026-12-04,Fri,S-57,Chain E,Warehouse club,77303,Partner P-026,Deli / prepared,143,Partner text,2026-12-07,3,,yes
+2026-12-04,Fri,S-58,Chain E,Warehouse club,77386,Partner P-018,Produce,514,Paper slip dropped off,2026-12-13,9,,no
+2026-12-04,Fri,S-58,Chain E,Warehouse club,77386,Partner P-018,Dairy,249,Partner text,2026-12-13,9,,no
+2026-12-04,Fri,S-58,Chain E,Warehouse club,77386,Partner P-018,Bakery,361,Paper slip dropped off,2026-12-13,9,,no
+2026-12-04,Fri,S-58,Chain E,Warehouse club,77386,Partner P-018,Deli / prepared,176,Partner phone call,2026-12-13,9,,no
+2026-12-04,Fri,S-60,Chain F,Bakery-cafe,77301,MCFB retail route,Bakery,90,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-61,Chain F,Bakery-cafe,77304,MCFB retail route,Bakery,59,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-62,Chain F,Bakery-cafe,77304,MCFB retail route,Bakery,144,Driver's daily sheet,2026-12-05,1,,yes
+2026-12-04,Fri,S-65,Chain F,Bakery-cafe,77386,MCFB retail route,Bakery,106,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-66,Chain F,Bakery-cafe,77384,MCFB retail route,Bakery,154,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-04,Fri,S-67,Chain F,Bakery-cafe,77365,Partner P-044,Bakery,66,Partner phone call,2026-12-05,1,,yes
+2026-12-04,Fri,S-70,Chain F,Bakery-cafe,77303,MCFB retail route,Bakery,118,Driver's daily sheet,2026-12-04,0,,yes
+2026-12-05,Sat,S-01,Chain A,Large grocery,77378,Partner P-032,Produce,341,Partner email,2026-12-07,2,,no
+2026-12-05,Sat,S-01,Chain A,Large grocery,77378,Partner P-032,Dairy,216,Paper slip dropped off,2026-12-07,2,,no
+2026-12-05,Sat,S-01,Chain A,Large grocery,77378,Partner P-032,Bakery,164,Paper slip dropped off,2026-12-07,2,,yes
+2026-12-05,Sat,S-01,Chain A,Large grocery,77378,Partner P-032,Meat / protein,134,Partner email,2026-12-07,2,,yes
+2026-12-05,Sat,S-01,Chain A,Large grocery,77378,Partner P-032,Deli / prepared,70,Paper slip dropped off,2026-12-07,2,,yes
+2026-12-05,Sat,S-01,Chain A,Large grocery,77378,Partner P-032,Dry grocery,118,Partner text,2026-12-07,2,,no
+2026-12-05,Sat,S-02,Chain A,Large grocery,77356,MCFB retail route,Produce,349,Driver's daily sheet,2026-12-06,1,,no
+2026-12-05,Sat,S-02,Chain A,Large grocery,77356,MCFB retail route,Dairy,120,Driver's daily sheet,2026-12-06,1,,no
+2026-12-05,Sat,S-02,Chain A,Large grocery,77356,MCFB retail route,Bakery,254,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-02,Chain A,Large grocery,77356,MCFB retail route,Meat / protein,174,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-02,Chain A,Large grocery,77356,MCFB retail route,Deli / prepared,43,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-02,Chain A,Large grocery,77356,MCFB retail route,Dry grocery,142,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-03,Chain A,Large grocery,77354,MCFB retail route,Dairy,530,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-03,Chain A,Large grocery,77354,MCFB retail route,Bakery,231,Driver's daily sheet,2026-12-05,0,,no
+2026-12-05,Sat,S-03,Chain A,Large grocery,77354,MCFB retail route,Meat / protein,307,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-03,Chain A,Large grocery,77354,MCFB retail route,Deli / prepared,83,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-03,Chain A,Large grocery,77354,MCFB retail route,Dry grocery,150,Driver's daily sheet,2026-12-05,0,,no
+2026-12-05,Sat,S-04,Chain A,Large grocery,77306,MCFB retail route,Produce,381,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-04,Chain A,Large grocery,77306,MCFB retail route,Dairy,453,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-04,Chain A,Large grocery,77306,MCFB retail route,Bakery,421,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-04,Chain A,Large grocery,77306,MCFB retail route,Meat / protein,220,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-04,Chain A,Large grocery,77306,MCFB retail route,Dry grocery,243,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-05,Chain A,Large grocery,77303,MCFB retail route,Produce,384,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-05,Chain A,Large grocery,77303,MCFB retail route,Dairy,153,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-05,Chain A,Large grocery,77303,MCFB retail route,Bakery,184,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-05,Chain A,Large grocery,77303,MCFB retail route,Meat / protein,167,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-05,Chain A,Large grocery,77303,MCFB retail route,Deli / prepared,105,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-05,Chain A,Large grocery,77303,MCFB retail route,Dry grocery,189,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-07,Chain A,Large grocery,77381,MCFB retail route,Produce,419,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-07,Chain A,Large grocery,77381,MCFB retail route,Meat / protein,280,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-07,Chain A,Large grocery,77381,MCFB retail route,Deli / prepared,189,Driver's daily sheet,2026-12-05,0,,no
+2026-12-05,Sat,S-07,Chain A,Large grocery,77381,MCFB retail route,Dry grocery,220,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-09,Chain A,Large grocery,77304,Partner P-009,Produce,381,Paper slip dropped off,2026-12-06,1,,yes
+2026-12-05,Sat,S-09,Chain A,Large grocery,77304,Partner P-009,Dairy,338,Partner email,2026-12-06,1,Weight estimated,yes
+2026-12-05,Sat,S-09,Chain A,Large grocery,77304,Partner P-009,Bakery,283,Partner text,2026-12-06,1,,yes
+2026-12-05,Sat,S-09,Chain A,Large grocery,77304,Partner P-009,Meat / protein,296,Partner phone call,2026-12-06,1,,yes
+2026-12-05,Sat,S-09,Chain A,Large grocery,77304,Partner P-009,Deli / prepared,116,Partner text,2026-12-06,1,,yes
+2026-12-05,Sat,S-09,Chain A,Large grocery,77304,Partner P-009,Dry grocery,233,Partner text,2026-12-06,1,,yes
+2026-12-05,Sat,S-10,Chain A,Large grocery,77355,MCFB retail route,Produce,537,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-10,Chain A,Large grocery,77355,MCFB retail route,Dairy,355,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-10,Chain A,Large grocery,77355,MCFB retail route,Bakery,172,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-10,Chain A,Large grocery,77355,MCFB retail route,Meat / protein,277,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-10,Chain A,Large grocery,77355,MCFB retail route,Deli / prepared,74,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-10,Chain A,Large grocery,77355,MCFB retail route,Dry grocery,150,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-11,Chain A,Large grocery,77365,MCFB retail route,Produce,315,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-11,Chain A,Large grocery,77365,MCFB retail route,Dairy,227,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-11,Chain A,Large grocery,77365,MCFB retail route,Bakery,254,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-11,Chain A,Large grocery,77365,MCFB retail route,Meat / protein,142,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-11,Chain A,Large grocery,77365,MCFB retail route,Dry grocery,181,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-12,Chain A,Large grocery,77301,Partner P-041,Produce,575,Paper slip dropped off,2026-12-06,1,,yes
+2026-12-05,Sat,S-12,Chain A,Large grocery,77301,Partner P-041,Bakery,242,Partner text,2026-12-06,1,,yes
+2026-12-05,Sat,S-12,Chain A,Large grocery,77301,Partner P-041,Meat / protein,197,Partner email,2026-12-06,1,,yes
+2026-12-05,Sat,S-12,Chain A,Large grocery,77301,Partner P-041,Dry grocery,109,Partner text,2026-12-06,1,,yes
+2026-12-05,Sat,S-13,Chain A,Large grocery,77378,MCFB retail route,Produce,405,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-13,Chain A,Large grocery,77378,MCFB retail route,Dairy,157,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-13,Chain A,Large grocery,77378,MCFB retail route,Bakery,298,Driver's daily sheet,2026-12-06,1,Weight estimated,yes
+2026-12-05,Sat,S-13,Chain A,Large grocery,77378,MCFB retail route,Meat / protein,339,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-13,Chain A,Large grocery,77378,MCFB retail route,Deli / prepared,155,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-13,Chain A,Large grocery,77378,MCFB retail route,Dry grocery,128,Driver's daily sheet,2026-12-06,1,Weight estimated,yes
+2026-12-05,Sat,S-14,Chain A,Large grocery,77303,MCFB retail route,Produce,639,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-14,Chain A,Large grocery,77303,MCFB retail route,Dairy,231,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-14,Chain A,Large grocery,77303,MCFB retail route,Bakery,342,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-14,Chain A,Large grocery,77303,MCFB retail route,Meat / protein,108,Driver's daily sheet,2026-12-05,0,,no
+2026-12-05,Sat,S-14,Chain A,Large grocery,77303,MCFB retail route,Deli / prepared,64,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-14,Chain A,Large grocery,77303,MCFB retail route,Dry grocery,82,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-15,Chain A,Large grocery,77378,Partner P-031,Produce,567,Partner email,2026-12-08,3,,no
+2026-12-05,Sat,S-15,Chain A,Large grocery,77378,Partner P-031,Meat / protein,669,Paper slip dropped off,2026-12-08,3,,no
+2026-12-05,Sat,S-15,Chain A,Large grocery,77378,Partner P-031,Deli / prepared,238,Partner phone call,2026-12-08,3,,no
+2026-12-05,Sat,S-15,Chain A,Large grocery,77378,Partner P-031,Dry grocery,292,Partner email,2026-12-08,3,,no
+2026-12-05,Sat,S-16,Chain A,Large grocery,77302,MCFB retail route,Produce,273,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-16,Chain A,Large grocery,77302,MCFB retail route,Dairy,302,Driver's daily sheet,2026-12-06,1,,no
+2026-12-05,Sat,S-16,Chain A,Large grocery,77302,MCFB retail route,Bakery,274,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-16,Chain A,Large grocery,77302,MCFB retail route,Meat / protein,215,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-16,Chain A,Large grocery,77302,MCFB retail route,Dry grocery,134,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-18,Chain A,Large grocery,77357,MCFB retail route,Produce,409,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-18,Chain A,Large grocery,77357,MCFB retail route,Dairy,228,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-18,Chain A,Large grocery,77357,MCFB retail route,Bakery,112,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-18,Chain A,Large grocery,77357,MCFB retail route,Meat / protein,174,Driver's daily sheet,2026-12-05,0,Weight estimated,yes
+2026-12-05,Sat,S-18,Chain A,Large grocery,77357,MCFB retail route,Deli / prepared,37,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-18,Chain A,Large grocery,77357,MCFB retail route,Dry grocery,92,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-19,Chain A,Large grocery,77304,MCFB retail route,Produce,447,Driver's daily sheet,2026-12-05,0,,no
+2026-12-05,Sat,S-19,Chain A,Large grocery,77304,MCFB retail route,Dairy,453,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-19,Chain A,Large grocery,77304,MCFB retail route,Meat / protein,268,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-19,Chain A,Large grocery,77304,MCFB retail route,Deli / prepared,196,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-19,Chain A,Large grocery,77304,MCFB retail route,Dry grocery,198,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-22,Chain A,Large grocery,77301,MCFB retail route,Produce,510,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-22,Chain A,Large grocery,77301,MCFB retail route,Dairy,149,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-22,Chain A,Large grocery,77301,MCFB retail route,Bakery,113,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-22,Chain A,Large grocery,77301,MCFB retail route,Meat / protein,198,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-22,Chain A,Large grocery,77301,MCFB retail route,Deli / prepared,60,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-22,Chain A,Large grocery,77301,MCFB retail route,Dry grocery,130,Driver's daily sheet,2026-12-05,0,,no
+2026-12-05,Sat,S-23,Chain B,Discount grocery,77384,MCFB retail route,Dairy,260,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-23,Chain B,Discount grocery,77384,MCFB retail route,Bakery,276,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-23,Chain B,Discount grocery,77384,MCFB retail route,Dry grocery,81,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-23,Chain B,Discount grocery,77384,MCFB retail route,Non-food,79,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-24,Chain B,Discount grocery,77304,MCFB retail route,Produce,240,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-24,Chain B,Discount grocery,77304,MCFB retail route,Dairy,92,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-24,Chain B,Discount grocery,77304,MCFB retail route,Bakery,58,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-24,Chain B,Discount grocery,77304,MCFB retail route,Dry grocery,45,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-24,Chain B,Discount grocery,77304,MCFB retail route,Non-food,22,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-26,Chain B,Discount grocery,77380,MCFB retail route,Produce,192,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-26,Chain B,Discount grocery,77380,MCFB retail route,Dairy,115,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-26,Chain B,Discount grocery,77380,MCFB retail route,Bakery,120,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-26,Chain B,Discount grocery,77380,MCFB retail route,Dry grocery,95,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-26,Chain B,Discount grocery,77380,MCFB retail route,Non-food,23,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-27,Chain B,Discount grocery,77380,MCFB retail route,Dairy,0,Driver's daily sheet,,,Skipped: not on today's sheet,no
+2026-12-05,Sat,S-27,Chain B,Discount grocery,77380,MCFB retail route,Bakery,0,Driver's daily sheet,,,Skipped: not on today's sheet,no
+2026-12-05,Sat,S-27,Chain B,Discount grocery,77380,MCFB retail route,Dry grocery,0,Driver's daily sheet,,,Skipped: not on today's sheet,no
+2026-12-05,Sat,S-27,Chain B,Discount grocery,77380,MCFB retail route,Non-food,0,Driver's daily sheet,,,Skipped: not on today's sheet,no
+2026-12-05,Sat,S-28,Chain B,Discount grocery,77365,Partner P-019,Produce,280,Partner email,2026-12-06,1,,yes
+2026-12-05,Sat,S-28,Chain B,Discount grocery,77365,Partner P-019,Dairy,220,Paper slip dropped off,2026-12-06,1,,yes
+2026-12-05,Sat,S-28,Chain B,Discount grocery,77365,Partner P-019,Bakery,171,Paper slip dropped off,2026-12-06,1,,yes
+2026-12-05,Sat,S-28,Chain B,Discount grocery,77365,Partner P-019,Dry grocery,166,Partner email,2026-12-06,1,,yes
+2026-12-05,Sat,S-28,Chain B,Discount grocery,77365,Partner P-019,Non-food,81,Partner phone call,2026-12-06,1,,yes
+2026-12-05,Sat,S-29,Chain B,Discount grocery,77362,MCFB retail route,Produce,398,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-29,Chain B,Discount grocery,77362,MCFB retail route,Dairy,206,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-29,Chain B,Discount grocery,77362,MCFB retail route,Bakery,198,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-29,Chain B,Discount grocery,77362,MCFB retail route,Non-food,60,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-30,Chain B,Discount grocery,77384,Partner P-011,Produce,208,Paper slip dropped off,2026-12-08,3,,no
+2026-12-05,Sat,S-30,Chain B,Discount grocery,77384,Partner P-011,Dairy,328,Partner phone call,2026-12-08,3,,no
+2026-12-05,Sat,S-30,Chain B,Discount grocery,77384,Partner P-011,Bakery,212,Paper slip dropped off,2026-12-08,3,,no
+2026-12-05,Sat,S-30,Chain B,Discount grocery,77384,Partner P-011,Dry grocery,74,Partner phone call,2026-12-08,3,,no
+2026-12-05,Sat,S-31,Chain B,Discount grocery,77386,MCFB retail route,Produce,247,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-31,Chain B,Discount grocery,77386,MCFB retail route,Dairy,190,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-31,Chain B,Discount grocery,77386,MCFB retail route,Dry grocery,128,Driver's daily sheet,2026-12-06,1,Weight estimated,yes
+2026-12-05,Sat,S-31,Chain B,Discount grocery,77386,MCFB retail route,Non-food,70,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-32,Chain B,Discount grocery,77386,Partner P-050,Produce,265,Partner email,2026-12-06,1,,yes
+2026-12-05,Sat,S-32,Chain B,Discount grocery,77386,Partner P-050,Bakery,135,Partner email,2026-12-06,1,,yes
+2026-12-05,Sat,S-32,Chain B,Discount grocery,77386,Partner P-050,Dry grocery,148,Paper slip dropped off,2026-12-06,1,,yes
+2026-12-05,Sat,S-32,Chain B,Discount grocery,77386,Partner P-050,Non-food,76,Partner text,2026-12-06,1,,yes
+2026-12-05,Sat,S-33,Chain B,Discount grocery,77381,MCFB retail route,Produce,235,Driver's daily sheet,2026-12-05,0,Weight estimated,yes
+2026-12-05,Sat,S-33,Chain B,Discount grocery,77381,MCFB retail route,Dairy,102,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-33,Chain B,Discount grocery,77381,MCFB retail route,Bakery,98,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-33,Chain B,Discount grocery,77381,MCFB retail route,Non-food,37,Driver's daily sheet,2026-12-05,0,,no
+2026-12-05,Sat,S-34,Chain B,Discount grocery,77303,MCFB retail route,Produce,476,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-34,Chain B,Discount grocery,77303,MCFB retail route,Bakery,114,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-34,Chain B,Discount grocery,77303,MCFB retail route,Dry grocery,159,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-34,Chain B,Discount grocery,77303,MCFB retail route,Non-food,34,Driver's daily sheet,2026-12-05,0,,no
+2026-12-05,Sat,S-35,Chain B,Discount grocery,77301,MCFB retail route,Produce,348,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-35,Chain B,Discount grocery,77301,MCFB retail route,Dairy,168,Driver's daily sheet,2026-12-05,0,Weight estimated,yes
+2026-12-05,Sat,S-35,Chain B,Discount grocery,77301,MCFB retail route,Bakery,112,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-35,Chain B,Discount grocery,77301,MCFB retail route,Dry grocery,85,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-35,Chain B,Discount grocery,77301,MCFB retail route,Non-food,42,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-36,Chain B,Discount grocery,77303,MCFB retail route,Produce,130,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-36,Chain B,Discount grocery,77303,MCFB retail route,Dairy,113,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-36,Chain B,Discount grocery,77303,MCFB retail route,Bakery,89,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-36,Chain B,Discount grocery,77303,MCFB retail route,Dry grocery,60,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-36,Chain B,Discount grocery,77303,MCFB retail route,Non-food,20,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-37,Chain C,Supercenter,77357,MCFB retail route,Produce,328,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-37,Chain C,Supercenter,77357,MCFB retail route,Dairy,229,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-37,Chain C,Supercenter,77357,MCFB retail route,Bakery,123,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-37,Chain C,Supercenter,77357,MCFB retail route,Meat / protein,144,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-37,Chain C,Supercenter,77357,MCFB retail route,Dry grocery,80,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-37,Chain C,Supercenter,77357,MCFB retail route,Non-food,48,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-38,Chain C,Supercenter,77384,MCFB retail route,Produce,832,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-38,Chain C,Supercenter,77384,MCFB retail route,Dairy,177,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-38,Chain C,Supercenter,77384,MCFB retail route,Bakery,339,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-38,Chain C,Supercenter,77384,MCFB retail route,Meat / protein,202,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-38,Chain C,Supercenter,77384,MCFB retail route,Dry grocery,218,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-39,Chain C,Supercenter,77303,MCFB retail route,Produce,1014,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-39,Chain C,Supercenter,77303,MCFB retail route,Dairy,755,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-39,Chain C,Supercenter,77303,MCFB retail route,Dry grocery,339,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-39,Chain C,Supercenter,77303,MCFB retail route,Non-food,102,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-41,Chain C,Supercenter,77382,MCFB retail route,Produce,746,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-41,Chain C,Supercenter,77382,MCFB retail route,Dairy,318,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-41,Chain C,Supercenter,77382,MCFB retail route,Bakery,349,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-41,Chain C,Supercenter,77382,MCFB retail route,Meat / protein,266,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-41,Chain C,Supercenter,77382,MCFB retail route,Dry grocery,380,Driver's daily sheet,2026-12-05,0,Weight estimated,yes
+2026-12-05,Sat,S-41,Chain C,Supercenter,77382,MCFB retail route,Non-food,152,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-43,Chain C,Supercenter,77380,MCFB retail route,Produce,0,Driver's daily sheet,,,Skipped: not on today's sheet,no
+2026-12-05,Sat,S-43,Chain C,Supercenter,77380,MCFB retail route,Dairy,0,Driver's daily sheet,,,Skipped: not on today's sheet,no
+2026-12-05,Sat,S-43,Chain C,Supercenter,77380,MCFB retail route,Bakery,0,Driver's daily sheet,,,Skipped: not on today's sheet,no
+2026-12-05,Sat,S-43,Chain C,Supercenter,77380,MCFB retail route,Meat / protein,0,Driver's daily sheet,,,Skipped: not on today's sheet,no
+2026-12-05,Sat,S-43,Chain C,Supercenter,77380,MCFB retail route,Non-food,0,Driver's daily sheet,,,Skipped: not on today's sheet,no
+2026-12-05,Sat,S-44,Chain C,Supercenter,77354,MCFB retail route,Produce,864,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-44,Chain C,Supercenter,77354,MCFB retail route,Dairy,357,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-44,Chain C,Supercenter,77354,MCFB retail route,Bakery,267,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-44,Chain C,Supercenter,77354,MCFB retail route,Meat / protein,434,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-44,Chain C,Supercenter,77354,MCFB retail route,Dry grocery,313,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-44,Chain C,Supercenter,77354,MCFB retail route,Non-food,117,Driver's daily sheet,2026-12-05,0,Weight estimated,yes
+2026-12-05,Sat,S-45,Chain C,Supercenter,77301,MCFB retail route,Produce,386,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-45,Chain C,Supercenter,77301,MCFB retail route,Dairy,133,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-45,Chain C,Supercenter,77301,MCFB retail route,Bakery,186,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-45,Chain C,Supercenter,77301,MCFB retail route,Meat / protein,120,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-45,Chain C,Supercenter,77301,MCFB retail route,Dry grocery,133,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-45,Chain C,Supercenter,77301,MCFB retail route,Non-food,57,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-46,Chain C,Supercenter,77355,MCFB retail route,Produce,616,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-46,Chain C,Supercenter,77355,MCFB retail route,Dairy,772,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-46,Chain C,Supercenter,77355,MCFB retail route,Bakery,445,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-46,Chain C,Supercenter,77355,MCFB retail route,Meat / protein,286,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-46,Chain C,Supercenter,77355,MCFB retail route,Non-food,209,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-47,Chain D,Drugstore,77382,MCFB retail route,Dairy,58,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-47,Chain D,Drugstore,77382,MCFB retail route,Dry grocery,23,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-47,Chain D,Drugstore,77382,MCFB retail route,Non-food,9,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-50,Chain D,Drugstore,77381,MCFB retail route,Dairy,54,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-50,Chain D,Drugstore,77381,MCFB retail route,Dry grocery,29,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-50,Chain D,Drugstore,77381,MCFB retail route,Non-food,10,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-51,Chain D,Drugstore,77301,MCFB retail route,Dairy,71,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-51,Chain D,Drugstore,77301,MCFB retail route,Dry grocery,58,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-51,Chain D,Drugstore,77301,MCFB retail route,Non-food,16,Driver's daily sheet,2026-12-06,1,,yes
+2026-12-05,Sat,S-52,Chain D,Drugstore,77301,MCFB retail route,Dairy,66,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-52,Chain D,Drugstore,77301,MCFB retail route,Dry grocery,56,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-52,Chain D,Drugstore,77301,MCFB retail route,Non-food,24,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-53,Chain D,Drugstore,77306,MCFB retail route,Dairy,60,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-53,Chain D,Drugstore,77306,MCFB retail route,Dry grocery,21,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-53,Chain D,Drugstore,77306,MCFB retail route,Non-food,22,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-54,Chain D,Drugstore,77378,MCFB retail route,Dairy,60,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-54,Chain D,Drugstore,77378,MCFB retail route,Dry grocery,35,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-54,Chain D,Drugstore,77378,MCFB retail route,Non-food,10,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-56,Chain E,Warehouse club,77304,MCFB retail route,Produce,385,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-56,Chain E,Warehouse club,77304,MCFB retail route,Dairy,144,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-56,Chain E,Warehouse club,77304,MCFB retail route,Bakery,139,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-56,Chain E,Warehouse club,77304,MCFB retail route,Meat / protein,148,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-56,Chain E,Warehouse club,77304,MCFB retail route,Deli / prepared,41,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-57,Chain E,Warehouse club,77303,Partner P-026,Produce,547,Partner text,2026-12-08,3,,no
+2026-12-05,Sat,S-57,Chain E,Warehouse club,77303,Partner P-026,Dairy,349,Partner email,2026-12-08,3,,no
+2026-12-05,Sat,S-57,Chain E,Warehouse club,77303,Partner P-026,Bakery,307,Partner email,2026-12-08,3,,no
+2026-12-05,Sat,S-57,Chain E,Warehouse club,77303,Partner P-026,Deli / prepared,92,Partner phone call,2026-12-08,3,,no
+2026-12-05,Sat,S-58,Chain E,Warehouse club,77386,Partner P-018,Produce,371,Partner text,2026-12-06,1,,yes
+2026-12-05,Sat,S-58,Chain E,Warehouse club,77386,Partner P-018,Dairy,193,Partner phone call,2026-12-06,1,,yes
+2026-12-05,Sat,S-58,Chain E,Warehouse club,77386,Partner P-018,Bakery,211,Paper slip dropped off,2026-12-06,1,Weight estimated,yes
+2026-12-05,Sat,S-58,Chain E,Warehouse club,77386,Partner P-018,Meat / protein,171,Partner text,2026-12-06,1,,yes
+2026-12-05,Sat,S-58,Chain E,Warehouse club,77386,Partner P-018,Deli / prepared,104,Partner text,2026-12-06,1,,yes
+2026-12-05,Sat,S-60,Chain F,Bakery-cafe,77301,MCFB retail route,Bakery,51,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-62,Chain F,Bakery-cafe,77304,MCFB retail route,Bakery,91,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-63,Chain F,Bakery-cafe,77381,MCFB retail route,Bakery,122,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-64,Chain F,Bakery-cafe,77301,MCFB retail route,Bakery,113,Driver's daily sheet,2026-12-05,0,,yes
+2026-12-05,Sat,S-67,Chain F,Bakery-cafe,77365,Partner P-044,Bakery,41,Partner email,2026-12-07,2,,yes
+2026-12-05,Sat,S-68,Chain F,Bakery-cafe,77381,Partner P-027,Bakery,96,Paper slip dropped off,2026-12-08,3,,no
+2026-12-05,Sat,S-69,Chain F,Bakery-cafe,77316,Partner P-009,Bakery,124,Partner text,2026-12-10,5,,no
+2026-12-05,Sat,S-70,Chain F,Bakery-cafe,77303,MCFB retail route,Bakery,157,Driver's daily sheet,2026-12-05,0,,yes

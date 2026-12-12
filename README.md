@@ -1,0 +1,115 @@
+# Near-Date Morning Triage
+
+**Team:** [team name]
+**Problem:** Near-date food (Problem 1)
+**Built at:** Houston Claude Code Impact Lab, December 12, 2026
+
+![What we're building](docs/what-we-build.png)
+
+## In one line
+
+Every morning, this tool tells the Retail Sourcing Coordinator which food dies first and who can take it today.
+
+## Who it's for
+
+**The Retail Sourcing Coordinator** (a role, not a named person). Today, bread, deli and produce that can't wait for the portal's 48-hour order cycle get placed by memory. Someone remembers which pantry might take it and makes calls one at a time; when nobody can, it goes to waste. With this tool, the Coordinator starts the day with a ranked list. Every urgent pallet has up to 3 partners, each with a plain reason. There's a draft message ready to send and a one-page printout for the warehouse lead, who has no screen.
+
+![The problem today](docs/problem-today.png)
+
+## What it does
+
+It reads the morning exports (pallets on hand, partners, distribution calendar, today's truck stops, last week's store pickups) and does four things:
+
+1. **Ranks what dies first.** Pallets with 3 days or less are sorted by days left, then pounds. Same-day food (1–2 days) goes at the top. Food at or past its date goes to a staff food-safety check, never to a partner.
+2. **Suggests who can use it in time.** Partners are ruled out if they don't distribute before the food's last good day, lack the cooler or freezer it needs, said no to same-day loads, can't physically get it in time, or are already full. The rest are ranked on visible points. Example reason: *"Distributes today 4:00 PM (Pantry day, 29 households), has cooler (2 pallet(s)), picks up at dock today, same-day: yes, distributes 5x this week."*
+3. **Never drops a pallet silently.** Anything nobody can take gets a next move: a mobile market, a phone push, or Houston Food Bank. The counts must add up, or the run stops: **matched + covered + no-match + inspect = urgent**.
+4. **Store-direct.** Fresh deli, bakery and produce should skip the warehouse entirely. For each store, it estimates today's perishables from the same weekday last week. It then suggests partners in the same town who can collect at the store and hand the food out in time.
+
+Nothing is sent and nothing is written to Primarius. Staff approve every match.
+
+## How to try it
+
+You need Python 3.9 or later. Nothing to install, no API key, no internet.
+
+1. `git clone <this repo> && cd <repo>`
+2. `python3 triage.py --as-of 2026-12-11`
+3. Open `out/demo.html` to see input and output side by side, and `out/warehouse_pull.html` for the printout.
+4. Approve: open `out/triage.csv` in Excel and fill in `approved_partner` and `response` (e.g. `YES 9:40 AM`).
+5. Print the approved pull sheet: `python3 triage.py --print-approved out/triage.csv` → `out/warehouse_pull_APPROVED.html`.
+
+Console output on the sample data:
+
+```
+urgent pallets (<= 3 days): 48
+  matched with reasons:    32  (20,985 lbs to place)
+  covered by orders:        1
+  no match, next move:      0  (0 lbs)
+  inspect (at/past date):  15
+reconciliation: 32 + 1 + 0 + 15 = 48 == 48  OK
+store-direct (expected today, from last Fri 2026-12-04): 48 stores, 41,552 lbs perishables
+  a nearby partner could collect at the store: 25 stores, 18,067 lbs (skips the dock)
+```
+
+Options: `--data DIR`, `--out DIR`, and `--reply-by "11:00 AM"` (the cutoff printed in offer drafts).
+
+### Outputs (`out/`)
+
+| File | Who uses it |
+|---|---|
+| `triage.csv` | Retail Sourcing Coordinator: every urgent pallet, its top 3 partners with reasons and scores, warnings, and blank approval columns |
+| `offers/<pallet>_<partner>.txt` | Staff send it themselves. Ends with "Reply YES PID… or NO PID…"; if the answer is NO or there's no reply, offer to #2. The staff-only footer shows the score breakdown |
+| `warehouse_pull.html` | Warehouse lead, printed: one page with pull order, pallet ID, rack location, cases, lbs, partner, and checkboxes |
+| `store_direct.csv` | Retail Sourcing Coordinator: which stores' perishables a nearby partner could collect directly |
+| `inspect.csv` / `no_match.csv` | Staff: food-safety checks, and pallets with a suggested next move |
+| `demo.html` | Everyone: input row → decision, for every pallet and store |
+
+## What's real and what's faked
+
+**Works today:**
+
+- The full run from the sample exports to every output, with one command and the count check enforced in code.
+- Hard filters: calendar timing (cancelled distributions skipped), cooler/freezer/dry storage, same-day "no", 12:00 cutoff for today's distributions, truck window, storage space, and lbs per household.
+- **Date-trap flag:** 14 sorted boxes whose donation date is older than the box get flagged. The tool also names the pallet that "oldest first" would wrongly pull first (e.g. PID487170, donated Dec 7 with 5 days left, gets pulled before PID487154, donated Dec 9 with 1 day left).
+- Only the unpromised cases are offered (`cases_on_hand − cases_on_open_orders`).
+- **Tested by hand:** a no-match test (all coolers removed: 20 pallets went to no-match, each with a next move, and the counts still added up) and the approval → printout path.
+
+**Faked, assumed, or stubbed:**
+
+- **Days left** is the sample data's own `est_days_left`, not an MCFB rule. 142 pallets go by category shelf life rather than a label. MCFB's shelf-life guide would replace this.
+- **Store-direct volumes are an estimate** taken from the same weekday last week. There's no live store feed.
+- **Assumptions to confirm with MCFB staff:**
+  - the dock and trucks are closed on weekends;
+  - today's truck stops count only if their window starts at 10:00 or later;
+  - today's distributions need to start at 12:00 or later;
+  - 100 lbs per household is too much for one site;
+  - the reply cutoff is 11:00 AM.
+- **Fairness** only spreads pallets within one run. There's no history of past offers yet.
+- **"Truck already going"** uses `p3_delivery_sheets.csv` (a Problem 3 file) as the stand-in for today's route.
+- **Nothing is sent.** The offer drafts are text files.
+
+**Data:** invented sample data from the Impact Lab repo, in `data/`. No real partners, stores or people. Output uses partner and pallet IDs only; partner names (`label`) are never printed.
+
+## How it works
+
+`triage.py` is about 700 lines of plain Python with no dependencies. The ranking is a deliberate set of rules, not a model, so every suggestion can be explained and checked: each reason and score breakdown is printed. Claude's part is twofold. Claude Code built it with us, from interviewing us on the spec to testing its own output and catching bugs (for example, it first offered food to a pantry whose doors opened at 9 AM). And the Coordinator, who already has Claude, can open `triage.csv` and ask "why P-040 and not P-072?" or "draft this offer in Spanish." No API key is used anywhere.
+
+## What the food bank would need to use this
+
+- **Every morning, from Primarius:** an inventory-on-hand export with the same columns as `p1_inventory_on_hand.csv`. A real best-by/use-by date field would make it much stronger.
+- **From Airtable:** the partner list and distribution calendar exports, refreshed weekly.
+- **Today's delivery sheet** as a CSV, from Transportation.
+- **Store pickup logs** for store-direct.
+- **An owner:** the Retail Sourcing Coordinator runs it each morning and approves. The warehouse lead works from the printed sheet. Partners need someone to reply YES/NO, by text or email.
+- **Confirmation of the assumptions above**, especially weekend operations and truck cutoffs, from the Transportation Supervisor and Operations.
+
+## What we'd build next
+
+1. **Keep the YES/NO replies as an offer history.** That gives real fairness ("took produce last week") and shows which partners actually flip food fast.
+2. **A store-direct morning text to partners.** It would draw on store pickup logs and MCFB's shelf-life guide, so fresh deli and bakery food goes store → pantry the same day and skips the dock entirely.
+
+## Team
+
+- [Name], [what you did]
+- [Name], [what you did]
+
+See [SPEC.md](SPEC.md) for the full rules.

@@ -1,0 +1,438 @@
+date,weekday,partner_id,distribution_type,zip,start_time,food_drop_time,expected_households,pallets_planned,cancelled,cancel_reason
+2026-12-11,Fri,P-039,Pantry day,77354,16:00,,6,,no,
+2026-12-11,Fri,P-040,Pantry day,77301,13:00,,15,,no,
+2026-12-11,Fri,P-041,Pantry day,77354,17:30,,34,,no,
+2026-12-11,Fri,P-042,Pantry day,77316,13:00,,7,,no,
+2026-12-11,Fri,P-044,Pantry day,77356,16:00,,31,,no,
+2026-12-11,Fri,P-048,Pantry day,77378,09:00,,13,,no,
+2026-12-11,Fri,P-049,Pantry day,77302,16:00,,29,,no,
+2026-12-11,Fri,P-050,Pantry day,77302,09:00,,42,,no,
+2026-12-11,Fri,P-052,Pantry day,77386,17:30,,9,,yes,Building issue
+2026-12-11,Fri,P-053,School pantry day,77355,10:00,,35,,no,
+2026-12-11,Fri,P-054,School pantry day,77301,09:00,,15,,no,
+2026-12-11,Fri,P-055,School pantry day,77380,13:00,,24,,no,
+2026-12-11,Fri,P-056,School pantry day,77380,13:00,,30,,no,
+2026-12-11,Fri,P-057,School pantry day,77385,17:30,,54,,no,
+2026-12-11,Fri,P-058,School pantry day,77380,16:00,,22,,no,
+2026-12-11,Fri,P-059,School pantry day,77301,10:00,,63,,no,
+2026-12-11,Fri,P-060,School pantry day,77354,17:30,,21,,no,
+2026-12-11,Fri,P-061,School pantry day,77365,17:30,,52,,no,
+2026-12-11,Fri,P-062,School pantry day,77385,17:30,,74,,no,
+2026-12-11,Fri,P-063,School pantry day,77365,16:00,,60,,no,
+2026-12-11,Fri,P-064,School pantry day,77386,10:00,,81,,no,
+2026-12-11,Fri,P-065,School pantry day,77381,17:30,,27,,no,
+2026-12-11,Fri,P-066,School pantry day,77386,16:00,,33,,no,
+2026-12-11,Fri,P-067,School pantry day,77380,13:00,,47,,no,
+2026-12-11,Fri,P-068,School pantry day,77365,16:00,,25,,no,
+2026-12-11,Fri,P-069,School pantry day,77380,17:30,,58,,no,
+2026-12-11,Fri,P-070,School pantry day,77386,09:00,,31,,no,
+2026-12-11,Fri,P-071,School pantry day,77365,09:00,,17,,no,
+2026-12-11,Fri,P-072,School pantry day,77381,13:00,,84,,no,
+2026-12-11,Fri,P-084,Meal service,77384,10:00,,15,,no,
+2026-12-11,Fri,P-087,Meal service,77302,09:00,,12,,no,
+2026-12-11,Fri,P-092,Mobile market,77362,17:00,16:00,210,8,no,
+2026-12-12,Sat,P-004,Pantry day,77302,16:00,,17,,no,
+2026-12-12,Sat,P-006,Pantry day,77304,09:00,,19,,no,
+2026-12-12,Sat,P-007,Pantry day,77301,16:00,,43,,no,
+2026-12-12,Sat,P-008,Pantry day,77380,10:00,,59,,no,
+2026-12-12,Sat,P-009,Pantry day,77384,10:00,,98,,no,
+2026-12-12,Sat,P-016,Pantry day,77301,17:30,,15,,no,
+2026-12-12,Sat,P-020,Pantry day,77318,13:00,,174,,no,
+2026-12-12,Sat,P-023,Pantry day,77301,17:30,,36,,no,
+2026-12-12,Sat,P-024,Pantry day,77362,17:30,,70,,no,
+2026-12-12,Sat,P-032,Pantry day,77381,17:30,,50,,no,
+2026-12-12,Sat,P-033,Pantry day,77381,10:00,,58,,no,
+2026-12-12,Sat,P-036,Pantry day,77304,16:00,,75,,yes,Volunteers short
+2026-12-12,Sat,P-046,Pantry day,77381,09:00,,10,,no,
+2026-12-12,Sat,P-051,Pantry day,77354,10:00,,21,,no,
+2026-12-12,Sat,P-085,Meal service,77873,16:00,,62,,no,
+2026-12-12,Sat,P-086,Meal service,77356,10:00,,198,,no,
+2026-12-12,Sat,P-088,Meal service,77385,09:00,,27,,no,
+2026-12-14,Mon,P-001,Pantry day,77306,10:00,,30,,no,
+2026-12-14,Mon,P-002,Pantry day,77386,10:00,,32,,no,
+2026-12-14,Mon,P-011,Pantry day,77385,10:00,,40,,no,
+2026-12-14,Mon,P-019,Pantry day,77382,17:30,,74,,no,
+2026-12-14,Mon,P-021,Pantry day,77301,10:00,,29,,no,
+2026-12-14,Mon,P-034,Pantry day,77301,09:00,,87,,no,
+2026-12-14,Mon,P-035,Pantry day,77302,16:00,,47,,no,
+2026-12-14,Mon,P-038,Pantry day,77301,13:00,,110,,no,
+2026-12-14,Mon,P-039,Pantry day,77354,10:00,,6,,no,
+2026-12-14,Mon,P-040,Pantry day,77301,09:00,,15,,yes,Volunteers short
+2026-12-14,Mon,P-041,Pantry day,77354,09:00,,37,,no,
+2026-12-14,Mon,P-042,Pantry day,77316,13:00,,7,,no,
+2026-12-14,Mon,P-044,Pantry day,77356,10:00,,29,,no,
+2026-12-14,Mon,P-048,Pantry day,77378,10:00,,15,,no,
+2026-12-14,Mon,P-049,Pantry day,77302,16:00,,21,,no,
+2026-12-14,Mon,P-050,Pantry day,77302,17:30,,37,,no,
+2026-12-14,Mon,P-052,Pantry day,77386,09:00,,9,,yes,Building issue
+2026-12-14,Mon,P-084,Meal service,77384,09:00,,16,,no,
+2026-12-14,Mon,P-087,Meal service,77302,10:00,,10,,no,
+2026-12-14,Mon,P-089,Mobile market,77380,17:00,16:00,198,10,no,
+2026-12-15,Tue,P-004,Pantry day,77302,13:00,,19,,no,
+2026-12-15,Tue,P-016,Pantry day,77301,16:00,,17,,no,
+2026-12-15,Tue,P-020,Pantry day,77318,16:00,,181,,no,
+2026-12-15,Tue,P-022,Pantry day,77306,17:30,,114,,no,
+2026-12-15,Tue,P-024,Pantry day,77362,17:30,,69,,no,
+2026-12-15,Tue,P-025,Pantry day,77301,09:00,,90,,no,
+2026-12-15,Tue,P-026,Pantry day,77385,17:30,,163,,no,
+2026-12-15,Tue,P-029,Pantry day,77385,10:00,,47,,no,
+2026-12-15,Tue,P-039,Pantry day,77354,17:30,,5,,no,
+2026-12-15,Tue,P-040,Pantry day,77301,13:00,,18,,no,
+2026-12-15,Tue,P-041,Pantry day,77354,09:00,,31,,no,
+2026-12-15,Tue,P-043,Pantry day,77382,16:00,,12,,no,
+2026-12-15,Tue,P-045,Pantry day,77301,16:00,,11,,no,
+2026-12-15,Tue,P-046,Pantry day,77381,10:00,,11,,no,
+2026-12-15,Tue,P-047,Pantry day,77303,10:00,,21,,no,
+2026-12-15,Tue,P-048,Pantry day,77378,17:30,,11,,no,
+2026-12-15,Tue,P-049,Pantry day,77302,09:00,,31,,no,
+2026-12-15,Tue,P-051,Pantry day,77354,13:00,,20,,no,
+2026-12-15,Tue,P-052,Pantry day,77386,13:00,,9,,no,
+2026-12-15,Tue,P-073,Senior box day,77386,16:00,,21,,no,
+2026-12-15,Tue,P-084,Meal service,77384,16:00,,17,,no,
+2026-12-15,Tue,P-087,Meal service,77302,09:00,,11,,no,
+2026-12-16,Wed,P-005,Pantry day,77355,16:00,,102,,no,
+2026-12-16,Wed,P-006,Pantry day,77304,16:00,,22,,no,
+2026-12-16,Wed,P-013,Pantry day,77385,13:00,,215,,no,
+2026-12-16,Wed,P-023,Pantry day,77301,17:30,,35,,no,
+2026-12-16,Wed,P-032,Pantry day,77381,16:00,,52,,no,
+2026-12-16,Wed,P-033,Pantry day,77381,17:30,,57,,no,
+2026-12-16,Wed,P-039,Pantry day,77354,16:00,,7,,no,
+2026-12-16,Wed,P-040,Pantry day,77301,17:30,,14,,no,
+2026-12-16,Wed,P-041,Pantry day,77354,17:30,,34,,no,
+2026-12-16,Wed,P-042,Pantry day,77316,13:00,,8,,no,
+2026-12-16,Wed,P-044,Pantry day,77356,16:00,,32,,no,
+2026-12-16,Wed,P-048,Pantry day,77378,17:30,,12,,no,
+2026-12-16,Wed,P-049,Pantry day,77302,09:00,,25,,no,
+2026-12-16,Wed,P-050,Pantry day,77302,10:00,,42,,no,
+2026-12-16,Wed,P-052,Pantry day,77386,16:00,,8,,no,
+2026-12-16,Wed,P-074,Senior box day,77318,16:00,,102,,no,
+2026-12-16,Wed,P-084,Meal service,77384,09:00,,18,,no,
+2026-12-16,Wed,P-087,Meal service,77302,09:00,,11,,no,
+2026-12-16,Wed,P-090,Mobile market,77303,17:00,16:00,412,10,no,
+2026-12-17,Thu,P-001,Pantry day,77306,09:00,,30,,no,
+2026-12-17,Thu,P-002,Pantry day,77386,17:30,,31,,yes,Volunteers short
+2026-12-17,Thu,P-003,Pantry day,77386,09:00,,101,,no,
+2026-12-17,Thu,P-010,Pantry day,77304,16:00,,34,,no,
+2026-12-17,Thu,P-011,Pantry day,77385,17:30,,50,,no,
+2026-12-17,Thu,P-012,Pantry day,77380,17:30,,131,,no,
+2026-12-17,Thu,P-014,Pantry day,77354,17:30,,137,,no,
+2026-12-17,Thu,P-015,Pantry day,77380,16:00,,40,,no,
+2026-12-17,Thu,P-017,Pantry day,77356,13:00,,27,,yes,Volunteers short
+2026-12-17,Thu,P-018,Pantry day,77354,10:00,,94,,yes,Building issue
+2026-12-17,Thu,P-019,Pantry day,77382,10:00,,62,,no,
+2026-12-17,Thu,P-021,Pantry day,77301,10:00,,32,,no,
+2026-12-17,Thu,P-027,Pantry day,77365,17:30,,105,,no,
+2026-12-17,Thu,P-028,Pantry day,77384,09:00,,158,,no,
+2026-12-17,Thu,P-030,Pantry day,77301,10:00,,114,,no,
+2026-12-17,Thu,P-031,Pantry day,77302,16:00,,100,,no,
+2026-12-17,Thu,P-034,Pantry day,77301,16:00,,105,,no,
+2026-12-17,Thu,P-035,Pantry day,77302,09:00,,42,,no,
+2026-12-17,Thu,P-037,Pantry day,77381,16:00,,168,,no,
+2026-12-17,Thu,P-038,Pantry day,77301,16:00,,135,,no,
+2026-12-17,Thu,P-039,Pantry day,77354,17:30,,6,,no,
+2026-12-17,Thu,P-040,Pantry day,77301,16:00,,15,,yes,Weather
+2026-12-17,Thu,P-041,Pantry day,77354,09:00,,37,,no,
+2026-12-17,Thu,P-043,Pantry day,77382,17:30,,11,,no,
+2026-12-17,Thu,P-045,Pantry day,77301,10:00,,11,,no,
+2026-12-17,Thu,P-046,Pantry day,77381,09:00,,9,,no,
+2026-12-17,Thu,P-047,Pantry day,77303,16:00,,19,,no,
+2026-12-17,Thu,P-048,Pantry day,77378,17:30,,12,,no,
+2026-12-17,Thu,P-049,Pantry day,77302,17:30,,28,,no,
+2026-12-17,Thu,P-051,Pantry day,77354,10:00,,23,,no,
+2026-12-17,Thu,P-052,Pantry day,77386,10:00,,8,,yes,Building issue
+2026-12-17,Thu,P-075,Senior box day,77378,16:00,,69,,no,
+2026-12-17,Thu,P-076,Senior box day,77355,16:00,,77,,no,
+2026-12-17,Thu,P-077,Senior box day,77380,17:30,,39,,no,
+2026-12-17,Thu,P-084,Meal service,77384,13:00,,16,,no,
+2026-12-17,Thu,P-087,Meal service,77302,10:00,,10,,no,
+2026-12-18,Fri,P-039,Pantry day,77354,16:00,,5,,no,
+2026-12-18,Fri,P-040,Pantry day,77301,13:00,,13,,no,
+2026-12-18,Fri,P-041,Pantry day,77354,17:30,,31,,no,
+2026-12-18,Fri,P-042,Pantry day,77316,13:00,,8,,no,
+2026-12-18,Fri,P-044,Pantry day,77356,16:00,,29,,no,
+2026-12-18,Fri,P-048,Pantry day,77378,09:00,,15,,no,
+2026-12-18,Fri,P-049,Pantry day,77302,16:00,,32,,no,
+2026-12-18,Fri,P-050,Pantry day,77302,09:00,,39,,no,
+2026-12-18,Fri,P-052,Pantry day,77386,17:30,,10,,no,
+2026-12-18,Fri,P-053,School pantry day,77355,10:00,,33,,no,
+2026-12-18,Fri,P-054,School pantry day,77301,09:00,,14,,no,
+2026-12-18,Fri,P-055,School pantry day,77380,13:00,,26,,no,
+2026-12-18,Fri,P-056,School pantry day,77380,13:00,,28,,no,
+2026-12-18,Fri,P-057,School pantry day,77385,17:30,,57,,no,
+2026-12-18,Fri,P-058,School pantry day,77380,16:00,,20,,no,
+2026-12-18,Fri,P-059,School pantry day,77301,10:00,,67,,no,
+2026-12-18,Fri,P-060,School pantry day,77354,17:30,,20,,no,
+2026-12-18,Fri,P-061,School pantry day,77365,17:30,,49,,no,
+2026-12-18,Fri,P-062,School pantry day,77385,17:30,,77,,no,
+2026-12-18,Fri,P-063,School pantry day,77365,16:00,,57,,no,
+2026-12-18,Fri,P-064,School pantry day,77386,10:00,,84,,no,
+2026-12-18,Fri,P-065,School pantry day,77381,17:30,,29,,no,
+2026-12-18,Fri,P-066,School pantry day,77386,16:00,,31,,no,
+2026-12-18,Fri,P-067,School pantry day,77380,13:00,,45,,no,
+2026-12-18,Fri,P-068,School pantry day,77365,16:00,,23,,no,
+2026-12-18,Fri,P-069,School pantry day,77380,17:30,,60,,no,
+2026-12-18,Fri,P-070,School pantry day,77386,09:00,,33,,no,
+2026-12-18,Fri,P-071,School pantry day,77365,09:00,,16,,no,
+2026-12-18,Fri,P-072,School pantry day,77381,13:00,,80,,no,
+2026-12-18,Fri,P-084,Meal service,77384,10:00,,14,,no,
+2026-12-18,Fri,P-087,Meal service,77302,09:00,,13,,no,
+2026-12-18,Fri,P-091,Mobile market,77302,17:00,16:00,256,8,no,
+2026-12-19,Sat,P-004,Pantry day,77302,16:00,,15,,no,
+2026-12-19,Sat,P-006,Pantry day,77304,09:00,,17,,no,
+2026-12-19,Sat,P-007,Pantry day,77301,16:00,,46,,no,
+2026-12-19,Sat,P-008,Pantry day,77380,10:00,,56,,no,
+2026-12-19,Sat,P-009,Pantry day,77384,10:00,,104,,no,
+2026-12-19,Sat,P-016,Pantry day,77301,17:30,,16,,yes,Weather
+2026-12-19,Sat,P-020,Pantry day,77318,13:00,,186,,no,
+2026-12-19,Sat,P-023,Pantry day,77301,17:30,,33,,no,
+2026-12-19,Sat,P-024,Pantry day,77362,17:30,,66,,no,
+2026-12-19,Sat,P-032,Pantry day,77381,17:30,,53,,no,
+2026-12-19,Sat,P-033,Pantry day,77381,10:00,,55,,no,
+2026-12-19,Sat,P-036,Pantry day,77304,16:00,,79,,no,
+2026-12-19,Sat,P-046,Pantry day,77381,09:00,,11,,no,
+2026-12-19,Sat,P-051,Pantry day,77354,10:00,,23,,no,
+2026-12-19,Sat,P-085,Meal service,77873,16:00,,65,,no,
+2026-12-19,Sat,P-086,Meal service,77356,10:00,,205,,no,
+2026-12-19,Sat,P-088,Meal service,77385,09:00,,26,,no,
+2026-12-21,Mon,P-001,Pantry day,77306,16:00,,35,,no,
+2026-12-21,Mon,P-002,Pantry day,77386,17:30,,25,,yes,Volunteers short
+2026-12-21,Mon,P-011,Pantry day,77385,10:00,,43,,no,
+2026-12-21,Mon,P-019,Pantry day,77382,16:00,,66,,no,
+2026-12-21,Mon,P-021,Pantry day,77301,17:30,,26,,no,
+2026-12-21,Mon,P-034,Pantry day,77301,13:00,,81,,no,
+2026-12-21,Mon,P-035,Pantry day,77302,17:30,,47,,no,
+2026-12-21,Mon,P-038,Pantry day,77301,17:30,,128,,no,
+2026-12-21,Mon,P-039,Pantry day,77354,10:00,,5,,no,
+2026-12-21,Mon,P-040,Pantry day,77301,09:00,,16,,no,
+2026-12-21,Mon,P-041,Pantry day,77354,16:00,,29,,no,
+2026-12-21,Mon,P-042,Pantry day,77316,17:30,,10,,no,
+2026-12-21,Mon,P-044,Pantry day,77356,09:00,,29,,no,
+2026-12-21,Mon,P-048,Pantry day,77378,09:00,,15,,no,
+2026-12-21,Mon,P-049,Pantry day,77302,16:00,,22,,no,
+2026-12-21,Mon,P-050,Pantry day,77302,17:30,,41,,no,
+2026-12-21,Mon,P-052,Pantry day,77386,10:00,,7,,no,
+2026-12-21,Mon,P-084,Meal service,77384,17:30,,16,,no,
+2026-12-21,Mon,P-087,Meal service,77302,10:00,,10,,no,
+2026-12-21,Mon,P-092,Mobile market,77362,17:00,16:00,195,10,no,
+2026-12-22,Tue,P-004,Pantry day,77302,09:00,,16,,no,
+2026-12-22,Tue,P-016,Pantry day,77301,13:00,,13,,no,
+2026-12-22,Tue,P-020,Pantry day,77318,09:00,,135,,no,
+2026-12-22,Tue,P-022,Pantry day,77306,09:00,,115,,no,
+2026-12-22,Tue,P-024,Pantry day,77362,13:00,,66,,no,
+2026-12-22,Tue,P-025,Pantry day,77301,09:00,,119,,no,
+2026-12-22,Tue,P-026,Pantry day,77385,09:00,,162,,no,
+2026-12-22,Tue,P-029,Pantry day,77385,17:30,,46,,no,
+2026-12-22,Tue,P-039,Pantry day,77354,16:00,,5,,yes,Building issue
+2026-12-22,Tue,P-040,Pantry day,77301,13:00,,17,,no,
+2026-12-22,Tue,P-041,Pantry day,77354,17:30,,34,,no,
+2026-12-22,Tue,P-043,Pantry day,77382,13:00,,14,,no,
+2026-12-22,Tue,P-045,Pantry day,77301,16:00,,10,,no,
+2026-12-22,Tue,P-046,Pantry day,77381,09:00,,11,,no,
+2026-12-22,Tue,P-047,Pantry day,77303,09:00,,19,,no,
+2026-12-22,Tue,P-048,Pantry day,77378,13:00,,11,,no,
+2026-12-22,Tue,P-049,Pantry day,77302,13:00,,31,,no,
+2026-12-22,Tue,P-051,Pantry day,77354,09:00,,27,,no,
+2026-12-22,Tue,P-052,Pantry day,77386,10:00,,7,,no,
+2026-12-22,Tue,P-073,Senior box day,77386,17:30,,24,,no,
+2026-12-22,Tue,P-084,Meal service,77384,13:00,,15,,no,
+2026-12-22,Tue,P-087,Meal service,77302,17:30,,11,,no,
+2026-12-22,Tue,P-093,Mobile market,77306,17:00,16:00,219,8,no,
+2026-12-23,Wed,P-005,Pantry day,77355,10:00,,150,,no,
+2026-12-23,Wed,P-006,Pantry day,77304,17:30,,24,,no,
+2026-12-23,Wed,P-013,Pantry day,77385,10:00,,241,,yes,Weather
+2026-12-23,Wed,P-023,Pantry day,77301,10:00,,33,,no,
+2026-12-23,Wed,P-032,Pantry day,77381,13:00,,48,,no,
+2026-12-23,Wed,P-033,Pantry day,77381,10:00,,58,,no,
+2026-12-23,Wed,P-039,Pantry day,77354,17:30,,5,,no,
+2026-12-23,Wed,P-040,Pantry day,77301,16:00,,18,,no,
+2026-12-23,Wed,P-041,Pantry day,77354,17:30,,34,,no,
+2026-12-23,Wed,P-042,Pantry day,77316,17:30,,7,,no,
+2026-12-23,Wed,P-044,Pantry day,77356,10:00,,27,,no,
+2026-12-23,Wed,P-048,Pantry day,77378,17:30,,14,,no,
+2026-12-23,Wed,P-049,Pantry day,77302,13:00,,26,,no,
+2026-12-23,Wed,P-050,Pantry day,77302,16:00,,47,,no,
+2026-12-23,Wed,P-052,Pantry day,77386,17:30,,8,,no,
+2026-12-23,Wed,P-074,Senior box day,77318,10:00,,92,,no,
+2026-12-23,Wed,P-084,Meal service,77384,17:30,,15,,no,
+2026-12-23,Wed,P-087,Meal service,77302,16:00,,11,,no,
+2026-12-24,Thu,P-001,Pantry day,77306,16:00,,28,,no,
+2026-12-24,Thu,P-002,Pantry day,77386,16:00,,29,,yes,Holiday
+2026-12-24,Thu,P-003,Pantry day,77386,17:30,,119,,no,
+2026-12-24,Thu,P-010,Pantry day,77304,17:30,,34,,yes,Holiday
+2026-12-24,Thu,P-011,Pantry day,77385,17:30,,49,,no,
+2026-12-24,Thu,P-012,Pantry day,77380,17:30,,111,,yes,Holiday
+2026-12-24,Thu,P-014,Pantry day,77354,13:00,,130,,yes,Holiday
+2026-12-24,Thu,P-015,Pantry day,77380,09:00,,42,,yes,Holiday
+2026-12-24,Thu,P-017,Pantry day,77356,13:00,,24,,yes,Holiday
+2026-12-24,Thu,P-018,Pantry day,77354,16:00,,87,,yes,Holiday
+2026-12-24,Thu,P-019,Pantry day,77382,16:00,,82,,no,
+2026-12-24,Thu,P-021,Pantry day,77301,10:00,,33,,yes,Holiday
+2026-12-24,Thu,P-027,Pantry day,77365,10:00,,99,,yes,Holiday
+2026-12-24,Thu,P-028,Pantry day,77384,10:00,,154,,yes,Holiday
+2026-12-24,Thu,P-030,Pantry day,77301,13:00,,153,,yes,Holiday
+2026-12-24,Thu,P-031,Pantry day,77302,09:00,,111,,yes,Holiday
+2026-12-24,Thu,P-034,Pantry day,77301,17:30,,94,,yes,Holiday
+2026-12-24,Thu,P-035,Pantry day,77302,13:00,,41,,yes,Holiday
+2026-12-24,Thu,P-037,Pantry day,77381,10:00,,141,,yes,Holiday
+2026-12-24,Thu,P-038,Pantry day,77301,09:00,,111,,yes,Holiday
+2026-12-24,Thu,P-039,Pantry day,77354,10:00,,6,,yes,Holiday
+2026-12-24,Thu,P-040,Pantry day,77301,10:00,,16,,yes,Holiday
+2026-12-24,Thu,P-041,Pantry day,77354,10:00,,29,,yes,Holiday
+2026-12-24,Thu,P-043,Pantry day,77382,13:00,,15,,yes,Holiday
+2026-12-24,Thu,P-045,Pantry day,77301,13:00,,11,,yes,Holiday
+2026-12-24,Thu,P-046,Pantry day,77381,17:30,,12,,no,
+2026-12-24,Thu,P-047,Pantry day,77303,10:00,,19,,yes,Holiday
+2026-12-24,Thu,P-048,Pantry day,77378,10:00,,13,,yes,Holiday
+2026-12-24,Thu,P-049,Pantry day,77302,13:00,,22,,no,
+2026-12-24,Thu,P-051,Pantry day,77354,17:30,,23,,yes,Holiday
+2026-12-24,Thu,P-052,Pantry day,77386,09:00,,9,,yes,Holiday
+2026-12-24,Thu,P-075,Senior box day,77378,16:00,,69,,no,
+2026-12-24,Thu,P-076,Senior box day,77355,13:00,,72,,yes,Holiday
+2026-12-24,Thu,P-077,Senior box day,77380,09:00,,30,,yes,Holiday
+2026-12-24,Thu,P-084,Meal service,77384,17:30,,16,,yes,Holiday
+2026-12-24,Thu,P-087,Meal service,77302,10:00,,13,,yes,Holiday
+2026-12-24,Thu,P-094,Mobile market,77301,17:00,16:00,286,8,yes,Holiday
+2026-12-25,Fri,P-039,Pantry day,77354,09:00,,5,,yes,Holiday
+2026-12-25,Fri,P-040,Pantry day,77301,16:00,,18,,yes,Holiday
+2026-12-25,Fri,P-041,Pantry day,77354,16:00,,27,,yes,Holiday
+2026-12-25,Fri,P-042,Pantry day,77316,17:30,,10,,yes,Holiday
+2026-12-25,Fri,P-044,Pantry day,77356,13:00,,32,,yes,Holiday
+2026-12-25,Fri,P-048,Pantry day,77378,13:00,,16,,yes,Holiday
+2026-12-25,Fri,P-049,Pantry day,77302,13:00,,24,,yes,Holiday
+2026-12-25,Fri,P-050,Pantry day,77302,16:00,,43,,yes,Holiday
+2026-12-25,Fri,P-052,Pantry day,77386,16:00,,10,,no,
+2026-12-25,Fri,P-053,School pantry day,77355,09:00,,33,,yes,School break
+2026-12-25,Fri,P-054,School pantry day,77301,16:00,,17,,yes,School break
+2026-12-25,Fri,P-055,School pantry day,77380,16:00,,23,,yes,School break
+2026-12-25,Fri,P-056,School pantry day,77380,09:00,,25,,yes,School break
+2026-12-25,Fri,P-057,School pantry day,77385,16:00,,52,,yes,School break
+2026-12-25,Fri,P-058,School pantry day,77380,13:00,,22,,yes,School break
+2026-12-25,Fri,P-059,School pantry day,77301,10:00,,77,,yes,School break
+2026-12-25,Fri,P-060,School pantry day,77354,09:00,,24,,yes,School break
+2026-12-25,Fri,P-061,School pantry day,77365,13:00,,67,,yes,School break
+2026-12-25,Fri,P-062,School pantry day,77385,16:00,,74,,yes,School break
+2026-12-25,Fri,P-063,School pantry day,77365,10:00,,72,,yes,School break
+2026-12-25,Fri,P-064,School pantry day,77386,16:00,,71,,yes,School break
+2026-12-25,Fri,P-065,School pantry day,77381,10:00,,32,,yes,School break
+2026-12-25,Fri,P-066,School pantry day,77386,16:00,,37,,yes,School break
+2026-12-25,Fri,P-067,School pantry day,77380,13:00,,53,,yes,School break
+2026-12-25,Fri,P-068,School pantry day,77365,09:00,,17,,yes,School break
+2026-12-25,Fri,P-069,School pantry day,77380,10:00,,60,,yes,School break
+2026-12-25,Fri,P-070,School pantry day,77386,17:30,,29,,yes,School break
+2026-12-25,Fri,P-071,School pantry day,77365,10:00,,19,,yes,School break
+2026-12-25,Fri,P-072,School pantry day,77381,16:00,,79,,yes,School break
+2026-12-25,Fri,P-084,Meal service,77384,13:00,,19,,yes,Holiday
+2026-12-25,Fri,P-087,Meal service,77302,09:00,,11,,yes,Holiday
+2026-12-26,Sat,P-004,Pantry day,77302,13:00,,18,,no,
+2026-12-26,Sat,P-006,Pantry day,77304,17:30,,19,,no,
+2026-12-26,Sat,P-007,Pantry day,77301,16:00,,33,,no,
+2026-12-26,Sat,P-008,Pantry day,77380,13:00,,59,,no,
+2026-12-26,Sat,P-009,Pantry day,77384,17:30,,104,,no,
+2026-12-26,Sat,P-016,Pantry day,77301,17:30,,13,,no,
+2026-12-26,Sat,P-020,Pantry day,77318,16:00,,139,,no,
+2026-12-26,Sat,P-023,Pantry day,77301,17:30,,29,,no,
+2026-12-26,Sat,P-024,Pantry day,77362,09:00,,65,,no,
+2026-12-26,Sat,P-032,Pantry day,77381,16:00,,48,,no,
+2026-12-26,Sat,P-033,Pantry day,77381,10:00,,42,,no,
+2026-12-26,Sat,P-036,Pantry day,77304,16:00,,77,,no,
+2026-12-26,Sat,P-046,Pantry day,77381,09:00,,10,,no,
+2026-12-26,Sat,P-051,Pantry day,77354,16:00,,22,,no,
+2026-12-26,Sat,P-085,Meal service,77873,16:00,,80,,no,
+2026-12-26,Sat,P-086,Meal service,77356,13:00,,237,,no,
+2026-12-26,Sat,P-088,Meal service,77385,10:00,,22,,no,
+2026-12-28,Mon,P-001,Pantry day,77306,10:00,,27,,no,
+2026-12-28,Mon,P-002,Pantry day,77386,16:00,,31,,no,
+2026-12-28,Mon,P-011,Pantry day,77385,13:00,,36,,no,
+2026-12-28,Mon,P-019,Pantry day,77382,13:00,,71,,no,
+2026-12-28,Mon,P-021,Pantry day,77301,13:00,,26,,yes,Weather
+2026-12-28,Mon,P-034,Pantry day,77301,09:00,,80,,no,
+2026-12-28,Mon,P-035,Pantry day,77302,16:00,,51,,no,
+2026-12-28,Mon,P-038,Pantry day,77301,10:00,,130,,no,
+2026-12-28,Mon,P-039,Pantry day,77354,13:00,,7,,no,
+2026-12-28,Mon,P-040,Pantry day,77301,09:00,,15,,no,
+2026-12-28,Mon,P-041,Pantry day,77354,16:00,,25,,no,
+2026-12-28,Mon,P-042,Pantry day,77316,17:30,,9,,no,
+2026-12-28,Mon,P-044,Pantry day,77356,09:00,,35,,no,
+2026-12-28,Mon,P-048,Pantry day,77378,09:00,,12,,no,
+2026-12-28,Mon,P-049,Pantry day,77302,17:30,,28,,no,
+2026-12-28,Mon,P-050,Pantry day,77302,09:00,,53,,no,
+2026-12-28,Mon,P-052,Pantry day,77386,16:00,,8,,no,
+2026-12-28,Mon,P-084,Meal service,77384,09:00,,18,,no,
+2026-12-28,Mon,P-087,Meal service,77302,13:00,,14,,no,
+2026-12-28,Mon,P-095,Mobile market,77365,17:00,16:00,321,10,no,
+2026-12-29,Tue,P-004,Pantry day,77302,16:00,,15,,no,
+2026-12-29,Tue,P-016,Pantry day,77301,17:30,,16,,no,
+2026-12-29,Tue,P-020,Pantry day,77318,13:00,,142,,no,
+2026-12-29,Tue,P-022,Pantry day,77306,09:00,,134,,no,
+2026-12-29,Tue,P-024,Pantry day,77362,10:00,,68,,no,
+2026-12-29,Tue,P-025,Pantry day,77301,13:00,,97,,no,
+2026-12-29,Tue,P-026,Pantry day,77385,17:30,,166,,yes,Volunteers short
+2026-12-29,Tue,P-029,Pantry day,77385,17:30,,57,,no,
+2026-12-29,Tue,P-039,Pantry day,77354,10:00,,6,,no,
+2026-12-29,Tue,P-040,Pantry day,77301,13:00,,13,,no,
+2026-12-29,Tue,P-041,Pantry day,77354,17:30,,36,,no,
+2026-12-29,Tue,P-043,Pantry day,77382,17:30,,10,,no,
+2026-12-29,Tue,P-045,Pantry day,77301,16:00,,8,,no,
+2026-12-29,Tue,P-046,Pantry day,77381,17:30,,12,,no,
+2026-12-29,Tue,P-047,Pantry day,77303,09:00,,23,,no,
+2026-12-29,Tue,P-048,Pantry day,77378,16:00,,14,,no,
+2026-12-29,Tue,P-049,Pantry day,77302,17:30,,21,,no,
+2026-12-29,Tue,P-051,Pantry day,77354,13:00,,21,,no,
+2026-12-29,Tue,P-052,Pantry day,77386,10:00,,7,,no,
+2026-12-29,Tue,P-073,Senior box day,77386,13:00,,21,,no,
+2026-12-29,Tue,P-084,Meal service,77384,16:00,,13,,no,
+2026-12-29,Tue,P-087,Meal service,77302,17:30,,13,,no,
+2026-12-30,Wed,P-005,Pantry day,77355,09:00,,117,,no,
+2026-12-30,Wed,P-006,Pantry day,77304,13:00,,22,,no,
+2026-12-30,Wed,P-013,Pantry day,77385,13:00,,193,,no,
+2026-12-30,Wed,P-023,Pantry day,77301,13:00,,26,,no,
+2026-12-30,Wed,P-032,Pantry day,77381,10:00,,47,,no,
+2026-12-30,Wed,P-033,Pantry day,77381,17:30,,50,,no,
+2026-12-30,Wed,P-039,Pantry day,77354,16:00,,7,,no,
+2026-12-30,Wed,P-040,Pantry day,77301,09:00,,13,,no,
+2026-12-30,Wed,P-041,Pantry day,77354,09:00,,36,,no,
+2026-12-30,Wed,P-042,Pantry day,77316,13:00,,10,,no,
+2026-12-30,Wed,P-044,Pantry day,77356,16:00,,31,,no,
+2026-12-30,Wed,P-048,Pantry day,77378,10:00,,13,,no,
+2026-12-30,Wed,P-049,Pantry day,77302,09:00,,31,,no,
+2026-12-30,Wed,P-050,Pantry day,77302,09:00,,49,,no,
+2026-12-30,Wed,P-052,Pantry day,77386,17:30,,8,,no,
+2026-12-30,Wed,P-074,Senior box day,77318,10:00,,121,,no,
+2026-12-30,Wed,P-084,Meal service,77384,13:00,,16,,no,
+2026-12-30,Wed,P-087,Meal service,77302,13:00,,11,,no,
+2026-12-31,Thu,P-001,Pantry day,77306,13:00,,26,,yes,Holiday
+2026-12-31,Thu,P-002,Pantry day,77386,09:00,,27,,yes,Holiday
+2026-12-31,Thu,P-003,Pantry day,77386,09:00,,95,,yes,Holiday
+2026-12-31,Thu,P-010,Pantry day,77304,17:30,,44,,no,
+2026-12-31,Thu,P-011,Pantry day,77385,17:30,,39,,yes,Holiday
+2026-12-31,Thu,P-012,Pantry day,77380,10:00,,126,,yes,Holiday
+2026-12-31,Thu,P-014,Pantry day,77354,10:00,,121,,yes,Holiday
+2026-12-31,Thu,P-015,Pantry day,77380,13:00,,32,,no,
+2026-12-31,Thu,P-017,Pantry day,77356,10:00,,21,,no,
+2026-12-31,Thu,P-018,Pantry day,77354,13:00,,115,,yes,Holiday
+2026-12-31,Thu,P-019,Pantry day,77382,13:00,,64,,yes,Holiday
+2026-12-31,Thu,P-021,Pantry day,77301,16:00,,25,,no,
+2026-12-31,Thu,P-027,Pantry day,77365,16:00,,77,,yes,Holiday
+2026-12-31,Thu,P-028,Pantry day,77384,09:00,,144,,no,
+2026-12-31,Thu,P-030,Pantry day,77301,17:30,,143,,yes,Holiday
+2026-12-31,Thu,P-031,Pantry day,77302,09:00,,90,,yes,Holiday
+2026-12-31,Thu,P-034,Pantry day,77301,16:00,,78,,no,
+2026-12-31,Thu,P-035,Pantry day,77302,16:00,,40,,no,
+2026-12-31,Thu,P-037,Pantry day,77381,16:00,,167,,yes,Holiday
+2026-12-31,Thu,P-038,Pantry day,77301,09:00,,94,,yes,Holiday
+2026-12-31,Thu,P-039,Pantry day,77354,09:00,,6,,yes,Holiday
+2026-12-31,Thu,P-040,Pantry day,77301,10:00,,12,,no,
+2026-12-31,Thu,P-041,Pantry day,77354,13:00,,27,,yes,Holiday
+2026-12-31,Thu,P-043,Pantry day,77382,13:00,,12,,yes,Holiday
+2026-12-31,Thu,P-045,Pantry day,77301,09:00,,11,,yes,Holiday
+2026-12-31,Thu,P-046,Pantry day,77381,09:00,,11,,yes,Holiday
+2026-12-31,Thu,P-047,Pantry day,77303,13:00,,22,,yes,Holiday
+2026-12-31,Thu,P-048,Pantry day,77378,17:30,,13,,no,
+2026-12-31,Thu,P-049,Pantry day,77302,16:00,,24,,yes,Holiday
+2026-12-31,Thu,P-051,Pantry day,77354,13:00,,26,,yes,Holiday
+2026-12-31,Thu,P-052,Pantry day,77386,10:00,,8,,yes,Holiday
+2026-12-31,Thu,P-075,Senior box day,77378,09:00,,82,,yes,Holiday
+2026-12-31,Thu,P-076,Senior box day,77355,16:00,,66,,no,
+2026-12-31,Thu,P-077,Senior box day,77380,17:30,,38,,no,
+2026-12-31,Thu,P-084,Meal service,77384,17:30,,19,,yes,Holiday
+2026-12-31,Thu,P-087,Meal service,77302,16:00,,12,,yes,Holiday

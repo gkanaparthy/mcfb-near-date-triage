@@ -1,0 +1,96 @@
+partner_id,label,type,zip,town,orders_placed_by,gets_food_by,usual_order_days,distribution_days,families_per_week,has_cooler,has_freezer,cold_storage_pallets,dry_storage_pallets,pantry_software,reports_monthly_by,can_take_same_day_offer
+P-001,Partner 001,Church pantry,77306,Conroe,"Partner, on the portal",Pickup at MCFB dock,"Mon,Thu","Mon,Thu",62,yes,no,3,1,Paper,Airtable form,yes
+P-002,Partner 002,Church pantry,77386,Spring,"Partner, on the portal",Pickup at MCFB dock,Wed,"Mon,Thu",57,yes,yes,1,1,Paper,Airtable form,call first
+P-003,Partner 003,Church pantry,77386,Spring,"Partner, on the portal",Pickup at MCFB dock,Tue,Thu,105,yes,no,4,3,Other pantry software,Airtable form,
+P-004,Partner 004,Church pantry,77302,Conroe,"Partner, on the portal",Pickup at MCFB dock,Wed,"Tue,Sat",37,no,yes,1,2,Paper,Airtable form,yes
+P-005,Partner 005,Church pantry,77355,Magnolia,"Partner, on the portal",Delivery,Wed,Wed,126,no,no,0,4,Paper,Airtable form,
+P-006,Partner 006,Church pantry,77304,Conroe,"Partner, on the portal",Pickup at MCFB dock,"Mon,Thu","Wed,Sat",42,yes,yes,2,1,Paper,Airtable form,
+P-007,Partner 007,Church pantry,77301,Conroe,"Partner, on the portal",Pickup at MCFB dock,Wed,Sat,41,yes,yes,2,2,Paper,Airtable form,
+P-008,Partner 008,Church pantry,77380,The Woodlands,"Partner, on the portal",Pickup at MCFB dock,Wed,Sat,59,yes,yes,4,3,Link2Feed,Link2Feed (MCFB pulls it),call first
+P-009,Partner 009,Church pantry,77384,Conroe,"Partner, on the portal",Pickup at MCFB dock,Wed,Sat,106,yes,yes,0.5,3,Link2Feed,Link2Feed (MCFB pulls it),yes
+P-010,Partner 010,Church pantry,77304,Conroe,"Partner, on the portal",Delivery,Wed,Thu,41,yes,no,0.5,1,Other pantry software,Airtable form,
+P-011,Partner 011,Church pantry,77385,Conroe,"Partner, on the portal",Pickup at MCFB dock,Mon,"Mon,Thu",87,no,no,0,3,Other pantry software,Airtable form,no
+P-012,Partner 012,Church pantry,77380,The Woodlands,"Partner, on the portal",Pickup at MCFB dock,Wed,Thu,129,yes,yes,2,5,Link2Feed,Link2Feed (MCFB pulls it),yes
+P-013,Partner 013,Church pantry,77385,Conroe,"Partner, on the portal",Delivery,Wed,Wed,203,yes,yes,2,6,Link2Feed,Link2Feed (MCFB pulls it),yes
+P-014,Partner 014,Church pantry,77354,Magnolia,"Partner, on the portal",Delivery,"Tue,Fri",Thu,123,yes,yes,0.5,3,Other pantry software,Airtable form,no
+P-015,Partner 015,Church pantry,77380,The Woodlands,"Partner, on the portal",Delivery,"Mon,Thu",Thu,36,yes,no,2,1,Link2Feed,Link2Feed (MCFB pulls it),call first
+P-016,Partner 016,Church pantry,77301,Conroe,"Partner, on the portal",Delivery,Wed,"Tue,Sat",31,yes,no,2,1,Paper,Airtable form,call first
+P-017,Partner 017,Church pantry,77356,Montgomery,"Partner, on the portal",Pickup at MCFB dock,"Mon,Wed,Fri",Thu,24,yes,no,4,2,Link2Feed,Link2Feed (MCFB pulls it),no
+P-018,Partner 018,Church pantry,77354,Magnolia,"Partner, on the portal",Pickup at MCFB dock,Mon,Thu,98,yes,yes,1,2,Link2Feed,Link2Feed (MCFB pulls it),call first
+P-019,Partner 019,Church pantry,77382,The Woodlands,"Partner, on the portal",Pickup at MCFB dock,Wed,"Mon,Thu",148,no,no,0,5,Paper,Airtable form,yes
+P-020,Partner 020,Church pantry,77318,Willis,"Partner, on the portal",Delivery,Mon,"Tue,Sat",321,yes,yes,4,9,Link2Feed,Link2Feed (MCFB pulls it),yes
+P-021,Partner 021,Church pantry,77301,Conroe,"Partner, on the portal",Pickup at MCFB dock,"Tue,Fri","Mon,Thu",56,yes,yes,0.5,1,Paper,Airtable form,yes
+P-022,Partner 022,Church pantry,77306,Conroe,"Partner, on the portal",Pickup at MCFB dock,"Mon,Thu",Tue,136,no,yes,2,5,Paper,Airtable form,call first
+P-023,Partner 023,Church pantry,77301,Conroe,"Partner, on the portal",Delivery,"Mon,Thu","Wed,Sat",62,yes,no,3,3,Other pantry software,Airtable form,
+P-024,Partner 024,Church pantry,77362,Pinehurst,"Partner, on the portal",Pickup at MCFB dock,"Mon,Wed,Fri","Tue,Sat",153,yes,yes,4,3,Other pantry software,Airtable form,call first
+P-025,Partner 025,Church pantry,77301,Conroe,"Partner, on the portal",Delivery,Mon,Tue,107,yes,yes,3,3,Paper,Airtable form,yes
+P-026,Partner 026,Church pantry,77385,Conroe,"Partner, on the portal",Delivery,Tue,Tue,167,yes,no,1,4,Paper,Airtable form,
+P-027,Partner 027,Church pantry,77365,Porter,"Partner, on the portal",Delivery,Wed,Thu,88,no,no,0,4,Link2Feed,Link2Feed (MCFB pulls it),
+P-028,Partner 028,Church pantry,77384,Conroe,"Partner, on the portal",Delivery,Wed,Thu,142,yes,no,2,5,Other pantry software,Airtable form,yes
+P-029,Partner 029,Church pantry,77385,Conroe,"Partner, on the portal",Delivery,Wed,Tue,51,yes,no,0.5,3,Link2Feed,Link2Feed (MCFB pulls it),
+P-030,Partner 030,Church pantry,77301,Conroe,"Partner, on the portal",Delivery,Mon,Thu,130,yes,yes,2,3,Paper,Airtable form,call first
+P-031,Partner 031,Church pantry,77302,Conroe,"Partner, on the portal",Pickup at MCFB dock,"Mon,Thu",Thu,109,no,yes,1,3,Link2Feed,Link2Feed (MCFB pulls it),
+P-032,Partner 032,Church pantry,77381,The Woodlands,"Partner, on the portal",Pickup at MCFB dock,Tue,"Wed,Sat",108,yes,no,0.5,4,Link2Feed,Link2Feed (MCFB pulls it),yes
+P-033,Partner 033,Church pantry,77381,The Woodlands,"Partner, on the portal",Delivery,"Mon,Wed,Fri","Wed,Sat",101,no,no,0,4,Other pantry software,Airtable form,yes
+P-034,Partner 034,Church pantry,77301,Conroe,"Partner, on the portal",Pickup at MCFB dock,"Mon,Thu","Mon,Thu",182,yes,yes,2,5,Link2Feed,Link2Feed (MCFB pulls it),yes
+P-035,Partner 035,Church pantry,77302,Conroe,"Partner, on the portal",Delivery,Mon,"Mon,Thu",96,yes,yes,4,2,Other pantry software,Airtable form,
+P-036,Partner 036,Church pantry,77304,Conroe,"Partner, on the portal",Pickup at MCFB dock,Mon,Sat,85,yes,yes,0.5,3,Paper,Airtable form,yes
+P-037,Partner 037,Church pantry,77381,The Woodlands,"Partner, on the portal",Pickup at MCFB dock,Tue,Thu,144,no,no,0,4,Link2Feed,Link2Feed (MCFB pulls it),yes
+P-038,Partner 038,Church pantry,77301,Conroe,"Partner, on the portal",Delivery,"Mon,Thu","Mon,Thu",227,yes,yes,0.5,7,Link2Feed,Link2Feed (MCFB pulls it),
+P-039,Partner 039,Community pantry,77354,Magnolia,"Partner, on the portal",Pickup at MCFB dock,"Mon,Wed,Fri",Mon-Fri,32,yes,no,4,1,Other pantry software,Airtable form,yes
+P-040,Partner 040,Community pantry,77301,Conroe,"Partner, on the portal",Pickup at MCFB dock,"Mon,Wed,Fri",Mon-Fri,77,yes,yes,2,3,Paper,Airtable form,yes
+P-041,Partner 041,Community pantry,77354,Magnolia,"Partner, on the portal",Delivery,"Mon,Thu",Mon-Fri,161,yes,yes,0.5,4,Link2Feed,Link2Feed (MCFB pulls it),yes
+P-042,Partner 042,Community pantry,77316,Montgomery,"Partner, on the portal",Pickup at MCFB dock,Tue,"Mon,Wed,Fri",27,no,no,0,1,Other pantry software,Airtable form,call first
+P-043,Partner 043,Community pantry,77382,The Woodlands,"Partner, on the portal",Pickup at MCFB dock,"Tue,Fri","Tue,Thu",27,no,no,0,2,Paper,Airtable form,no
+P-044,Partner 044,Community pantry,77356,Montgomery,"Partner, on the portal",Pickup at MCFB dock,Wed,"Mon,Wed,Fri",92,no,no,0,3,Paper,Airtable form,
+P-045,Partner 045,Community pantry,77301,Conroe,"Partner, on the portal",Pickup at MCFB dock,"Mon,Thu","Tue,Thu",20,yes,no,4,1,Paper,Airtable form,
+P-046,Partner 046,Community pantry,77381,The Woodlands,"Partner, on the portal",Pickup at MCFB dock,"Mon,Thu","Tue,Thu,Sat",33,yes,yes,3,1,Paper,Airtable form,
+P-047,Partner 047,Community pantry,77303,Conroe,"Partner, on the portal",Delivery,Mon,"Tue,Thu",40,yes,no,1,3,Other pantry software,Airtable form,call first
+P-048,Partner 048,Community pantry,77378,Willis,"Partner, on the portal",Pickup at MCFB dock,Mon,Mon-Fri,68,yes,no,1,3,Link2Feed,Link2Feed (MCFB pulls it),call first
+P-049,Partner 049,Community pantry,77302,Conroe,"Partner, on the portal",Delivery,"Mon,Wed,Fri",Mon-Fri,135,yes,yes,2,3,Paper,Airtable form,yes
+P-050,Partner 050,Community pantry,77302,Conroe,"Partner, on the portal",Delivery,"Mon,Wed,Fri","Mon,Wed,Fri",136,yes,no,2,5,Link2Feed,Link2Feed (MCFB pulls it),no
+P-051,Partner 051,Community pantry,77354,Magnolia,"Partner, on the portal",Delivery,"Mon,Thu","Tue,Thu,Sat",72,yes,yes,0.5,3,Other pantry software,Airtable form,call first
+P-052,Partner 052,Community pantry,77386,Spring,"Partner, on the portal",Pickup at MCFB dock,"Mon,Wed,Fri",Mon-Fri,43,no,yes,2,3,Link2Feed,Link2Feed (MCFB pulls it),
+P-053,Partner 053,School pantry,77355,Magnolia,"School counselor, on the portal",Pickup at MCFB dock,"Mon,Thu",Fri,39,yes,no,1,1,Paper,Airtable form,yes
+P-054,Partner 054,School pantry,77301,Conroe,"School counselor, on the portal",Pickup at MCFB dock,"Mon,Wed,Fri",Fri,18,no,no,0,1,Paper,Airtable form,no
+P-055,Partner 055,School pantry,77380,The Woodlands,"School counselor, on the portal",Delivery,"Tue,Fri",Fri,25,yes,yes,0.5,1,Paper,Airtable form,no
+P-056,Partner 056,School pantry,77380,The Woodlands,"School counselor, on the portal",Delivery,Wed,Fri,24,yes,no,2,2,Paper,Airtable form,
+P-057,Partner 057,School pantry,77385,Conroe,"School counselor, on the portal",Pickup at MCFB dock,Wed,Fri,51,no,yes,3,3,Paper,Airtable form,no
+P-058,Partner 058,School pantry,77380,The Woodlands,"School counselor, on the portal",Pickup at MCFB dock,"Mon,Thu",Fri,20,yes,no,3,2,Paper,Airtable form,call first
+P-059,Partner 059,School pantry,77301,Conroe,"School counselor, on the portal",Pickup at MCFB dock,"Tue,Fri",Fri,69,no,no,0,2,Paper,Airtable form,yes
+P-060,Partner 060,School pantry,77354,Magnolia,"School counselor, on the portal",Pickup at MCFB dock,"Tue,Fri",Fri,23,yes,yes,0.5,2,Paper,Airtable form,
+P-061,Partner 061,School pantry,77365,Porter,"School counselor, on the portal",Pickup at MCFB dock,"Mon,Wed,Fri",Fri,57,yes,yes,2,1,Paper,Airtable form,no
+P-062,Partner 062,School pantry,77385,Conroe,"School counselor, on the portal",Pickup at MCFB dock,"Tue,Fri",Fri,82,no,no,0,2,Paper,Airtable form,
+P-063,Partner 063,School pantry,77365,Porter,"School counselor, on the portal",Pickup at MCFB dock,"Mon,Wed,Fri",Fri,63,no,yes,2,1,Paper,Airtable form,call first
+P-064,Partner 064,School pantry,77386,Spring,"School counselor, on the portal",Pickup at MCFB dock,Tue,Fri,73,no,no,0,3,Paper,Airtable form,yes
+P-065,Partner 065,School pantry,77381,The Woodlands,"School counselor, on the portal",Pickup at MCFB dock,Tue,Fri,30,yes,no,2,1,Paper,Airtable form,call first
+P-066,Partner 066,School pantry,77386,Spring,"School counselor, on the portal",Pickup at MCFB dock,"Mon,Thu",Fri,33,no,yes,2,1,Paper,Airtable form,no
+P-067,Partner 067,School pantry,77380,The Woodlands,"School counselor, on the portal",Pickup at MCFB dock,"Mon,Thu",Fri,55,yes,yes,4,1,Paper,Airtable form,yes
+P-068,Partner 068,School pantry,77365,Porter,"School counselor, on the portal",Pickup at MCFB dock,"Mon,Thu",Fri,20,no,yes,4,1,Paper,Airtable form,
+P-069,Partner 069,School pantry,77380,The Woodlands,"School counselor, on the portal",Pickup at MCFB dock,Wed,Fri,55,yes,no,3,1,Paper,Airtable form,no
+P-070,Partner 070,School pantry,77386,Spring,"School counselor, on the portal",Pickup at MCFB dock,Tue,Fri,29,no,yes,3,1,Paper,Airtable form,no
+P-071,Partner 071,School pantry,77365,Porter,"School counselor, on the portal",Delivery,Wed,Fri,19,yes,yes,4,1,Paper,Airtable form,call first
+P-072,Partner 072,School pantry,77381,The Woodlands,"School counselor, on the portal",Pickup at MCFB dock,"Mon,Thu",Fri,88,yes,yes,4,4,Paper,Airtable form,call first
+P-073,Partner 073,Senior housing site,77386,Spring,MCFB Programs places it,Delivery,,Tue,26,no,yes,2,2,Paper,"Airtable form, filled by MCFB staff",no
+P-074,Partner 074,Senior housing site,77318,Willis,MCFB Programs places it,Delivery,,Wed,102,yes,yes,1,4,Paper,"Airtable form, filled by MCFB staff",
+P-075,Partner 075,Senior housing site,77378,Willis,MCFB Programs places it,Delivery,,Thu,76,yes,no,3,3,Paper,"Airtable form, filled by MCFB staff",call first
+P-076,Partner 076,Senior housing site,77355,Magnolia,MCFB Programs places it,Delivery,,Thu,79,no,no,0,2,Paper,"Airtable form, filled by MCFB staff",
+P-077,Partner 077,Senior housing site,77380,The Woodlands,MCFB Programs places it,Delivery,,Thu,37,yes,no,4,2,Paper,"Airtable form, filled by MCFB staff",
+P-078,Partner 078,Shelter or residential program,77378,Willis,"Partner, on the portal",Delivery,Wed,Daily (meals in house),50,no,no,0,3,Paper,Airtable form,
+P-079,Partner 079,Shelter or residential program,77355,Magnolia,"Partner, on the portal",Pickup at MCFB dock,Wed,Daily (meals in house),160,yes,no,2,5,Paper,Airtable form,
+P-080,Partner 080,Shelter or residential program,77362,Pinehurst,"Partner, on the portal",Pickup at MCFB dock,Tue,Daily (meals in house),78,yes,no,2,1,Paper,Airtable form,yes
+P-081,Partner 081,Shelter or residential program,77301,Conroe,"Partner, on the portal",Delivery,"Tue,Fri",Daily (meals in house),230,yes,yes,4,6,Paper,Airtable form,
+P-082,Partner 082,Shelter or residential program,77301,Conroe,"Partner, on the portal",Pickup at MCFB dock,Mon,Daily (meals in house),70,yes,yes,1,3,Paper,Airtable form,
+P-083,Partner 083,Shelter or residential program,77354,Magnolia,"Partner, on the portal",Pickup at MCFB dock,"Mon,Thu",Daily (meals in house),80,no,no,0,2,Paper,Airtable form,call first
+P-084,Partner 084,Meal site,77384,Conroe,"Partner, on the portal",Pickup at MCFB dock,Wed,Mon-Fri lunch,84,no,no,0,3,Paper,Airtable form,yes
+P-085,Partner 085,Meal site,77873,Richards,"Partner, on the portal",Delivery,Mon,Sat lunch,79,no,yes,1,1,Paper,Airtable form,call first
+P-086,Partner 086,Meal site,77356,Montgomery,"Partner, on the portal",Delivery,Wed,Sat lunch,216,yes,yes,1,7,Paper,Airtable form,call first
+P-087,Partner 087,Meal site,77302,Conroe,"Partner, on the portal",Pickup at MCFB dock,"Mon,Thu",Mon-Fri lunch,62,no,no,0,3,Paper,Airtable form,call first
+P-088,Partner 088,Meal site,77385,Conroe,"Partner, on the portal",Delivery,"Tue,Fri",Sat lunch,25,no,yes,0.5,2,Paper,Airtable form,
+P-089,Partner 089,Mobile market host,77380,The Woodlands,MCFB Programs places it,Delivery,,Monthly (see calendar),210,no,no,0,0,Paper,Airtable form,yes
+P-090,Partner 090,Mobile market host,77303,Conroe,MCFB Programs places it,Delivery,,Monthly (see calendar),370,no,no,0,0,Paper,Airtable form,
+P-091,Partner 091,Mobile market host,77302,Conroe,MCFB Programs places it,Delivery,,Monthly (see calendar),249,no,no,0,0,Paper,Airtable form,
+P-092,Partner 092,Mobile market host,77362,Pinehurst,MCFB Programs places it,Delivery,,Monthly (see calendar),191,no,no,0,0,Paper,Airtable form,
+P-093,Partner 093,Mobile market host,77306,Conroe,MCFB Programs places it,Delivery,,Monthly (see calendar),252,no,no,0,0,Paper,Airtable form,
+P-094,Partner 094,Mobile market host,77301,Conroe,MCFB Programs places it,Delivery,,Monthly (see calendar),255,no,no,0,0,Paper,Airtable form,call first
+P-095,Partner 095,Mobile market host,77365,Porter,MCFB Programs places it,Delivery,,Monthly (see calendar),339,no,no,0,0,Paper,Airtable form,yes

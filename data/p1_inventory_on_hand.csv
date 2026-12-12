@@ -1,0 +1,310 @@
+pallet_id,item_code,item_description,category,storage,source,received_date,donation_date_on_record,sorted_on,date_on_label,est_days_left,est_basis,cases_on_hand,lbs,location,posted_to_portal,cases_on_open_orders
+PID487246,P1108,ONIONS YELLOW 50#,Produce,Dry,Distribution center surplus,2026-12-05,2026-12-05,,,26,category shelf life (our estimate),24,1113,D-01-1,yes,10
+PID487623,B3001,BREAD ASST,Bakery,Dry,Retail rescue,2026-12-10,2026-12-10,,,1,category shelf life (our estimate),50,1238,D-01-2,yes,10
+PID487663,B3005,PASTRY/SWEETS ASST,Bakery,Dry,Retail rescue,2026-12-10,2026-12-10,,2026-12-14,3,label,43,840,D-01-3,yes,0
+PID488010,G7001,RICE LONG GRAIN 2#,Dry grocery,Dry,Purchased,2026-09-26,2026-09-26,,2028-04-11,487,label,44,1102,D-02-1,yes,4
+PID488298,G7045,CANNED FRUIT ASST,Dry grocery,Dry,Houston Food Bank,2026-10-07,2026-10-07,,2027-12-24,378,label,59,1427,D-02-2,yes,0
+PID488438,G7060,DRY ASST RETAIL,Dry grocery,Dry,Retail rescue,2026-10-09,2026-10-09,,2026-11-24,-17,label,21,613,D-02-3,no,0
+PID488205,G7030,CEREAL ASST,Dry grocery,Dry,Retail rescue,2026-10-11,2026-10-11,,2027-09-23,286,label,22,319,D-03-1,yes,0
+PID488420,G7060,DRY ASST RETAIL,Dry grocery,Dry,Retail rescue,2026-08-19,2026-08-19,,,141,category shelf life (our estimate),25,705,D-03-1,yes,2
+PID487238,P1108,ONIONS YELLOW 50#,Produce,Dry,Distribution center surplus,2026-11-29,2026-11-29,,,23,category shelf life (our estimate),35,1811,D-03-2,yes,6
+PID488224,G7035,OATS QUICK 42 OZ,Dry grocery,Dry,Purchased,2026-08-26,2026-08-26,,2027-11-03,327,label,17,544,D-03-2,no,0
+PID488379,G7055,TUNA CAN 5 OZ,Dry grocery,Dry,Purchased,2026-09-27,2026-09-27,,2028-01-07,392,label,55,814,D-03-3,yes,1
+PID488612,N9005,DIAPERS ASST,Non-food / mixed goods,Dry,Food drive,2026-12-03,2026-12-03,,,,n/a,54,1216,D-04-2,yes,10
+PID488275,G7041,TEFAP GREEN BEANS CAN,Dry grocery,Dry,TEFAP / USDA,2026-11-23,2026-11-23,,,365,category shelf life (our estimate),41,904,D-04-2,yes,4
+PID488430,G7060,DRY ASST RETAIL,Dry grocery,Dry,Retail rescue,2026-11-06,2026-11-06,,2027-01-16,36,label,12,379,D-04-2,yes,0
+PID488284,G7041,TEFAP GREEN BEANS CAN,Dry grocery,Dry,TEFAP / USDA,2026-12-04,2026-12-04,,2027-12-20,374,label,54,1249,D-04-2,yes,0
+PID488021,G7002,TEFAP RICE 2#,Dry grocery,Dry,TEFAP / USDA,2026-10-10,2026-10-10,,2028-07-11,578,label,47,1098,D-04-3,yes,1
+PID488054,G7002,TEFAP RICE 2#,Dry grocery,Dry,TEFAP / USDA,2026-11-14,2026-11-14,,2028-03-06,451,label,48,1198,D-04-4,yes,6
+PID488336,G7050,SOUP ASST CAN,Dry grocery,Dry,Food drive,2026-09-05,2026-09-05,,,279,category shelf life (our estimate),60,996,D-05-1,yes,4
+PID487986,G7001,RICE LONG GRAIN 2#,Dry grocery,Dry,Purchased,2026-09-23,2026-09-23,,,393,category shelf life (our estimate),59,1379,D-05-1,yes,0
+PID488512,G7080,FLOUR AP 5#,Dry grocery,Dry,Purchased,2026-10-02,2026-10-02,,2027-05-18,158,label,20,840,D-05-1,yes,0
+PID488399,G7060,DRY ASST RETAIL,Dry grocery,Dry,Retail rescue,2026-09-21,2026-09-21,,2027-03-11,90,label,34,984,D-05-1,yes,10
+PID488344,G7050,SOUP ASST CAN,Dry grocery,Dry,Food drive,2026-09-22,2026-09-22,,,522,category shelf life (our estimate),56,960,D-05-2,yes,6
+PID487411,P1185,SWEET POTATOES,Produce,Dry,Houston Food Bank,2026-11-23,2026-11-23,,2026-12-15,4,label,39,1499,D-05-2,no,0
+PID487648,B3005,PASTRY/SWEETS ASST,Bakery,Dry,Retail rescue,2026-12-11,2026-12-11,,2026-12-14,3,label,26,530,D-05-2,yes,1
+PID487215,P1104,POTATOES RUSSET 50#,Produce,Dry,Distribution center surplus,2026-11-26,2026-11-26,,,15,category shelf life (our estimate),21,1067,D-05-3,yes,10
+PID488149,G7011,PASTA ASST,Dry grocery,Dry,Houston Food Bank,2026-09-15,2026-09-15,,2028-08-06,604,label,51,1065,D-05-4,yes,1
+PID488606,N9005,DIAPERS ASST,Non-food / mixed goods,Dry,Food drive,2026-08-24,2026-08-24,,,,n/a,25,546,D-05-4,no,0
+PID488592,N9001,MIXED GOODS,Non-food / mixed goods,Dry,Retail rescue,2026-11-18,2026-11-18,,,,n/a,1,370,D-05-4,yes,0
+PID488293,G7041,TEFAP GREEN BEANS CAN,Dry grocery,Dry,TEFAP / USDA,2026-10-28,2026-10-28,,2028-07-05,572,label,54,1210,D-06-1,yes,10
+PID487226,P1104,POTATOES RUSSET 50#,Produce,Dry,Distribution center surplus,2026-12-03,2026-12-03,,,21,category shelf life (our estimate),30,1450,D-06-1,yes,0
+PID488072,G7005,BEANS PINTO DRY 2#,Dry grocery,Dry,Purchased,2026-09-14,2026-09-14,,,335,category shelf life (our estimate),36,813,D-06-2,yes,6
+PID488544,V8001,WATER 24PK,Beverages,Dry,Retail rescue,2026-08-21,2026-08-21,,2028-06-21,558,label,42,1052,D-06-3,yes,0
+PID488282,G7041,TEFAP GREEN BEANS CAN,Dry grocery,Dry,TEFAP / USDA,2026-11-01,2026-11-01,,2028-07-22,589,label,20,458,D-06-3,yes,1
+PID488571,V8005,JUICE ASST,Beverages,Dry,Houston Food Bank,2026-10-03,2026-10-03,,2027-01-02,22,label,40,1363,D-06-4,yes,1
+PID488296,G7045,CANNED FRUIT ASST,Dry grocery,Dry,Houston Food Bank,2026-09-12,2026-09-12,,2027-10-10,303,label,25,569,D-06-4,yes,2
+PID488232,G7040,CANNED VEG ASST,Dry grocery,Dry,Houston Food Bank,2026-08-23,2026-08-23,,2027-10-03,296,label,32,749,D-06-4,yes,0
+PID488119,G7010,PASTA SPAGHETTI 1#,Dry grocery,Dry,Purchased,2026-09-15,2026-09-15,,2028-09-01,630,label,56,1117,D-07-1,yes,0
+PID488511,G7070,MAC & CHEESE BOX,Dry grocery,Dry,Houston Food Bank,2026-10-04,2026-10-04,,2027-08-11,243,label,53,598,D-07-1,yes,1
+PID488065,G7005,BEANS PINTO DRY 2#,Dry grocery,Dry,Purchased,2026-08-17,2026-08-17,,2028-06-07,544,label,54,1202,D-07-1,yes,10
+PID488090,G7006,TEFAP BEANS BLK CAN,Dry grocery,Dry,TEFAP / USDA,2026-09-29,2026-09-29,,2027-12-30,384,label,33,790,D-07-1,yes,6
+PID487398,P1185,SWEET POTATOES,Produce,Dry,Houston Food Bank,2026-12-09,2026-12-09,,2027-01-21,41,label,22,830,D-07-2,yes,0
+PID488109,G7010,PASTA SPAGHETTI 1#,Dry grocery,Dry,Purchased,2026-10-16,2026-10-16,,2027-12-12,366,label,32,656,D-07-2,no,0
+PID488126,G7010,PASTA SPAGHETTI 1#,Dry grocery,Dry,Purchased,2026-10-19,2026-10-19,,,575,category shelf life (our estimate),34,650,D-07-3,no,0
+PID488385,G7055,TUNA CAN 5 OZ,Dry grocery,Dry,Purchased,2026-08-23,2026-08-23,,,592,category shelf life (our estimate),53,822,D-07-3,yes,0
+PID488252,G7040,CANNED VEG ASST,Dry grocery,Dry,Houston Food Bank,2026-08-23,2026-08-23,,2027-10-27,320,label,51,1177,D-07-3,yes,0
+PID488173,G7020,PEANUT BUTTER 16 OZ,Dry grocery,Dry,TEFAP / USDA,2026-10-27,2026-10-27,,2027-10-03,296,label,47,610,D-07-4,yes,0
+PID488003,G7001,RICE LONG GRAIN 2#,Dry grocery,Dry,Purchased,2026-11-29,2026-11-29,,2028-10-21,680,label,51,1170,D-07-4,yes,10
+PID488633,N9010,HYGIENE ASST,Non-food / mixed goods,Dry,Food drive,2026-11-08,2026-11-08,,,,n/a,40,700,D-08-2,yes,10
+PID487322,P1140,BANANAS,Produce,Dry,Retail rescue,2026-12-11,2026-12-11,,,4,category shelf life (our estimate),31,1257,D-08-2,no,0
+PID487229,P1104,POTATOES RUSSET 50#,Produce,Dry,Distribution center surplus,2026-11-25,2026-11-25,,,6,category shelf life (our estimate),21,1112,D-08-2,yes,0
+PID488371,G7050,SOUP ASST CAN,Dry grocery,Dry,Food drive,2026-11-14,2026-11-14,,,282,category shelf life (our estimate),30,506,D-08-3,yes,2
+PID488454,G7061,FOOD DRIVE ASST,Dry grocery,Dry,Food drive,2026-10-30,2026-10-30,,,297,category shelf life (our estimate),16,442,D-08-3,yes,6
+PID488219,G7030,CEREAL ASST,Dry grocery,Dry,Retail rescue,2026-09-11,2026-09-11,,2027-06-02,173,label,34,445,D-08-4,no,0
+PID487632,B3001,BREAD ASST,Bakery,Dry,Retail rescue,2026-12-10,2026-12-10,,,2,category shelf life (our estimate),27,683,D-08-4,yes,0
+PID488477,G7061,FOOD DRIVE ASST,Dry grocery,Dry,Food drive,2026-12-08,2026-12-08,,,333,category shelf life (our estimate),25,767,D-08-4,yes,0
+PID488432,G7060,DRY ASST RETAIL,Dry grocery,Dry,Retail rescue,2026-11-22,2026-11-22,,,257,category shelf life (our estimate),38,1166,D-09-1,yes,0
+PID487408,P1185,SWEET POTATOES,Produce,Dry,Houston Food Bank,2026-12-05,2026-12-05,,,17,category shelf life (our estimate),37,1487,D-09-1,no,0
+PID487977,G7001,RICE LONG GRAIN 2#,Dry grocery,Dry,Purchased,2026-10-15,2026-10-15,,2028-08-23,621,label,57,1314,D-09-3,yes,6
+PID487591,B3001,BREAD ASST,Bakery,Dry,Retail rescue,2026-12-11,2026-12-11,,,4,category shelf life (our estimate),41,986,D-09-3,yes,1
+PID488497,G7070,MAC & CHEESE BOX,Dry grocery,Dry,Houston Food Bank,2026-09-09,2026-09-09,,2027-08-19,251,label,35,357,D-09-4,yes,0
+PID488363,G7050,SOUP ASST CAN,Dry grocery,Dry,Food drive,2026-09-20,2026-09-20,,,563,category shelf life (our estimate),36,605,D-09-4,yes,10
+PID488083,G7006,TEFAP BEANS BLK CAN,Dry grocery,Dry,TEFAP / USDA,2026-10-28,2026-10-28,,,647,category shelf life (our estimate),55,1323,D-10-1,yes,0
+PID488593,N9001,MIXED GOODS,Non-food / mixed goods,Dry,Retail rescue,2026-08-13,2026-08-13,,,,n/a,1,407,D-10-1,no,0
+PID488231,G7040,CANNED VEG ASST,Dry grocery,Dry,Houston Food Bank,2026-11-05,2026-11-05,,,364,category shelf life (our estimate),49,1136,D-10-1,yes,10
+PID488306,G7045,CANNED FRUIT ASST,Dry grocery,Dry,Houston Food Bank,2026-11-03,2026-11-03,,2028-06-20,557,label,58,1317,D-10-2,yes,1
+PID487260,P1108,ONIONS YELLOW 50#,Produce,Dry,Distribution center surplus,2026-11-25,2026-11-25,,,19,category shelf life (our estimate),22,1144,D-10-2,no,0
+PID488514,G7080,FLOUR AP 5#,Dry grocery,Dry,Purchased,2026-10-03,2026-10-03,,2027-04-02,112,label,26,1072,D-10-3,yes,2
+PID487405,P1185,SWEET POTATOES,Produce,Dry,Houston Food Bank,2026-10-24,2026-10-24,,2026-11-19,-22,label,15,619,D-10-4,yes,0
+PID488056,G7005,BEANS PINTO DRY 2#,Dry grocery,Dry,Purchased,2026-10-09,2026-10-09,,,387,category shelf life (our estimate),56,1346,D-11-1,yes,0
+PID487206,P1104,POTATOES RUSSET 50#,Produce,Dry,Distribution center surplus,2026-11-30,2026-11-30,,,10,category shelf life (our estimate),39,2058,D-11-1,no,0
+PID488537,V8001,WATER 24PK,Beverages,Dry,Retail rescue,2026-10-13,2026-10-13,,,588,category shelf life (our estimate),47,1344,D-11-2,yes,4
+PID488578,V8005,JUICE ASST,Beverages,Dry,Houston Food Bank,2026-10-28,2026-10-28,,2027-01-31,51,label,23,827,D-11-2,yes,10
+PID488594,N9001,MIXED GOODS,Non-food / mixed goods,Dry,Retail rescue,2026-10-09,2026-10-09,,,,n/a,1,393,D-12-1,yes,0
+PID487253,P1108,ONIONS YELLOW 50#,Produce,Dry,Distribution center surplus,2026-11-30,2026-11-30,,,31,category shelf life (our estimate),20,1039,D-12-1,no,0
+PID487237,P1108,ONIONS YELLOW 50#,Produce,Dry,Distribution center surplus,2026-11-28,2026-11-28,,,16,category shelf life (our estimate),32,1504,D-12-2,yes,10
+PID488011,G7002,TEFAP RICE 2#,Dry grocery,Dry,TEFAP / USDA,2026-09-30,2026-09-30,,,309,category shelf life (our estimate),24,582,D-12-2,yes,2
+PID488245,G7040,CANNED VEG ASST,Dry grocery,Dry,Houston Food Bank,2026-09-01,2026-09-01,,2028-07-08,575,label,43,981,D-12-2,yes,4
+PID488261,G7040,CANNED VEG ASST,Dry grocery,Dry,Houston Food Bank,2026-08-15,2026-08-15,,2028-05-07,513,label,27,630,D-12-2,yes,0
+PID487592,B3001,BREAD ASST,Bakery,Dry,Retail rescue,2026-12-11,2026-12-11,,,3,category shelf life (our estimate),30,774,D-12-2,yes,1
+PID487652,B3005,PASTRY/SWEETS ASST,Bakery,Dry,Retail rescue,2026-12-11,2026-12-11,,,3,category shelf life (our estimate),40,741,D-12-3,yes,10
+PID488525,G7090,COOKING OIL 48 OZ,Dry grocery,Dry,TEFAP / USDA,2026-11-20,2026-11-20,,,301,category shelf life (our estimate),23,633,D-12-4,yes,0
+PID487192,P1104,POTATOES RUSSET 50#,Produce,Dry,Distribution center surplus,2026-11-26,2026-11-26,,,17,category shelf life (our estimate),23,1093,D-13-1,no,0
+PID488220,G7035,OATS QUICK 42 OZ,Dry grocery,Dry,Purchased,2026-11-03,2026-11-03,,2028-03-24,469,label,31,1019,D-13-1,yes,1
+PID488068,G7005,BEANS PINTO DRY 2#,Dry grocery,Dry,Purchased,2026-12-03,2026-12-03,,,636,category shelf life (our estimate),49,1241,D-13-1,yes,0
+PID487307,P1140,BANANAS,Produce,Dry,Retail rescue,2026-12-09,2026-12-09,,2026-12-13,2,label,21,852,D-13-1,yes,0
+PID488093,G7006,TEFAP BEANS BLK CAN,Dry grocery,Dry,TEFAP / USDA,2026-12-01,2026-12-01,,2028-08-15,613,label,37,870,D-13-3,yes,0
+PID488504,G7070,MAC & CHEESE BOX,Dry grocery,Dry,Houston Food Bank,2026-08-22,2026-08-22,,2027-10-16,309,label,45,498,D-13-3,no,0
+PID487213,P1104,POTATOES RUSSET 50#,Produce,Dry,Distribution center surplus,2026-12-08,2026-12-08,,,23,category shelf life (our estimate),30,1590,D-13-4,yes,2
+PID488225,G7035,OATS QUICK 42 OZ,Dry grocery,Dry,Purchased,2026-12-04,2026-12-04,,,517,category shelf life (our estimate),21,635,D-14-1,yes,0
+PID488018,G7002,TEFAP RICE 2#,Dry grocery,Dry,TEFAP / USDA,2026-11-10,2026-11-10,,2028-05-07,513,label,30,672,D-14-2,yes,6
+PID488320,G7045,CANNED FRUIT ASST,Dry grocery,Dry,Houston Food Bank,2026-11-28,2026-11-28,,2028-04-07,483,label,35,860,D-14-2,yes,10
+PID488411,G7060,DRY ASST RETAIL,Dry grocery,Dry,Retail rescue,2026-10-04,2026-10-04,,2026-12-07,-4,label,22,695,D-14-2,no,0
+PID487621,B3001,BREAD ASST,Bakery,Dry,Retail rescue,2026-12-11,2026-12-11,,,4,category shelf life (our estimate),43,1096,D-14-3,yes,2
+PID487605,B3001,BREAD ASST,Bakery,Dry,Retail rescue,2026-12-11,2026-12-11,,2026-12-16,5,label,40,1027,D-14-3,yes,0
+PID488213,G7030,CEREAL ASST,Dry grocery,Dry,Retail rescue,2026-09-14,2026-09-14,,,198,category shelf life (our estimate),31,440,D-14-3,yes,1
+PID488384,G7055,TUNA CAN 5 OZ,Dry grocery,Dry,Purchased,2026-12-01,2026-12-01,,2028-03-31,476,label,50,787,D-14-4,yes,10
+PID488588,V8005,JUICE ASST,Beverages,Dry,Houston Food Bank,2026-09-09,2026-09-09,,2027-04-26,136,label,33,1130,D-15-1,yes,4
+PID487659,B3005,PASTRY/SWEETS ASST,Bakery,Dry,Retail rescue,2026-12-10,2026-12-10,,2026-12-13,2,label,38,789,D-15-1,yes,6
+PID488478,G7061,FOOD DRIVE ASST,Dry grocery,Dry,Food drive,2026-09-16,2026-09-16,,,302,category shelf life (our estimate),40,1148,D-15-2,yes,2
+PID488428,G7060,DRY ASST RETAIL,Dry grocery,Dry,Retail rescue,2026-09-11,2026-09-11,,,161,category shelf life (our estimate),13,360,D-15-2,yes,2
+PID487304,P1140,BANANAS,Produce,Dry,Retail rescue,2026-12-09,2026-12-09,,,3,category shelf life (our estimate),26,1074,D-15-2,yes,0
+PID488407,G7060,DRY ASST RETAIL,Dry grocery,Dry,Retail rescue,2026-11-16,2026-11-16,,,260,category shelf life (our estimate),24,710,D-15-3,no,0
+PID488076,G7006,TEFAP BEANS BLK CAN,Dry grocery,Dry,TEFAP / USDA,2026-10-07,2026-10-07,,,336,category shelf life (our estimate),25,611,D-15-3,yes,1
+PID488446,G7061,FOOD DRIVE ASST,Dry grocery,Dry,Food drive,2026-10-28,2026-10-28,,,183,category shelf life (our estimate),29,906,D-15-4,yes,1
+PID488158,G7011,PASTA ASST,Dry grocery,Dry,Houston Food Bank,2026-08-26,2026-08-26,,2028-06-09,546,label,26,505,D-15-4,yes,0
+PID487330,P1140,BANANAS,Produce,Dry,Retail rescue,2026-12-11,2026-12-11,,,5,category shelf life (our estimate),12,475,D-16-3,yes,2
+PID488100,G7006,TEFAP BEANS BLK CAN,Dry grocery,Dry,TEFAP / USDA,2026-08-16,2026-08-16,,,513,category shelf life (our estimate),43,1001,D-16-4,yes,0
+PID488170,G7020,PEANUT BUTTER 16 OZ,Dry grocery,Dry,TEFAP / USDA,2026-11-11,2026-11-11,,2027-11-18,342,label,21,252,D-17-1,yes,10
+PID488534,G7090,COOKING OIL 48 OZ,Dry grocery,Dry,TEFAP / USDA,2026-08-14,2026-08-14,,2027-10-17,310,label,27,749,D-17-1,yes,0
+PID488488,G7070,MAC & CHEESE BOX,Dry grocery,Dry,Houston Food Bank,2026-11-01,2026-11-01,,2028-03-31,476,label,53,571,D-17-1,yes,2
+PID488257,G7040,CANNED VEG ASST,Dry grocery,Dry,Houston Food Bank,2026-09-09,2026-09-09,,,379,category shelf life (our estimate),20,455,D-17-1,yes,0
+PID487315,P1140,BANANAS,Produce,Dry,Retail rescue,2026-11-30,2026-11-30,,2026-12-07,-4,label,13,540,D-17-1,yes,0
+PID488187,G7030,CEREAL ASST,Dry grocery,Dry,Retail rescue,2026-09-16,2026-09-16,,2027-02-15,66,label,41,541,D-17-2,yes,1
+PID488599,N9001,MIXED GOODS,Non-food / mixed goods,Dry,Retail rescue,2026-12-01,2026-12-01,,,,n/a,1,386,D-17-3,yes,1
+PID488291,G7041,TEFAP GREEN BEANS CAN,Dry grocery,Dry,TEFAP / USDA,2026-11-30,2026-11-30,,2027-12-10,364,label,41,867,D-17-3,yes,4
+PID488482,G7061,FOOD DRIVE ASST,Dry grocery,Dry,Food drive,2026-11-21,2026-11-21,,,196,category shelf life (our estimate),35,1109,D-17-4,yes,1
+PID488030,G7002,TEFAP RICE 2#,Dry grocery,Dry,TEFAP / USDA,2026-11-17,2026-11-17,,2028-07-07,574,label,25,596,D-18-1,yes,6
+PID488353,G7050,SOUP ASST CAN,Dry grocery,Dry,Food drive,2026-08-24,2026-08-24,,,548,category shelf life (our estimate),22,352,D-18-2,yes,1
+PID488138,G7011,PASTA ASST,Dry grocery,Dry,Houston Food Bank,2026-09-03,2026-09-03,,2028-07-06,573,label,19,368,D-18-2,yes,2
+PID487250,P1108,ONIONS YELLOW 50#,Produce,Dry,Distribution center surplus,2026-11-24,2026-11-24,,,10,category shelf life (our estimate),38,2004,D-18-2,yes,6
+PID488166,G7020,PEANUT BUTTER 16 OZ,Dry grocery,Dry,TEFAP / USDA,2026-09-17,2026-09-17,,2027-11-02,326,label,23,307,D-18-2,no,0
+PID488586,V8005,JUICE ASST,Beverages,Dry,Houston Food Bank,2026-11-29,2026-11-29,,2027-02-28,79,label,40,1438,D-18-3,yes,2
+PID488038,G7002,TEFAP RICE 2#,Dry grocery,Dry,TEFAP / USDA,2026-08-29,2026-08-29,,2028-01-19,404,label,27,633,D-18-3,no,0
+PID488393,G7060,DRY ASST RETAIL,Dry grocery,Dry,Retail rescue,2026-09-22,2026-09-22,,,64,category shelf life (our estimate),37,1086,D-18-4,yes,10
+PID488116,G7010,PASTA SPAGHETTI 1#,Dry grocery,Dry,Purchased,2026-10-06,2026-10-06,,2028-02-04,420,label,25,527,D-18-4,yes,10
+PID488143,G7011,PASTA ASST,Dry grocery,Dry,Houston Food Bank,2026-09-12,2026-09-12,,,568,category shelf life (our estimate),34,668,D-18-4,yes,4
+PID487614,B3001,BREAD ASST,Bakery,Dry,Retail rescue,2026-12-11,2026-12-11,,2026-12-14,3,label,37,875,D-18-4,no,0
+PID488558,V8001,WATER 24PK,Beverages,Dry,Retail rescue,2026-11-09,2026-11-09,,2028-02-08,424,label,58,1644,D-19-1,yes,0
+PID487222,P1104,POTATOES RUSSET 50#,Produce,Dry,Distribution center surplus,2026-11-27,2026-11-27,,,26,category shelf life (our estimate),27,1250,D-19-1,yes,6
+PID488135,G7010,PASTA SPAGHETTI 1#,Dry grocery,Dry,Purchased,2026-12-03,2026-12-03,,2028-04-16,492,label,36,678,D-19-2,yes,10
+PID488238,G7040,CANNED VEG ASST,Dry grocery,Dry,Houston Food Bank,2026-09-07,2026-09-07,,2027-12-13,367,label,58,1340,D-19-3,yes,0
+PID488329,G7045,CANNED FRUIT ASST,Dry grocery,Dry,Houston Food Bank,2026-10-19,2026-10-19,,2028-07-23,590,label,43,1085,D-20-1,no,0
+PID488466,G7061,FOOD DRIVE ASST,Dry grocery,Dry,Food drive,2026-10-20,2026-10-20,,,197,category shelf life (our estimate),35,1051,D-20-1,yes,0
+PID488311,G7045,CANNED FRUIT ASST,Dry grocery,Dry,Houston Food Bank,2026-11-14,2026-11-14,,2028-01-08,393,label,39,953,D-20-1,yes,2
+PID488045,G7002,TEFAP RICE 2#,Dry grocery,Dry,TEFAP / USDA,2026-09-09,2026-09-09,,,365,category shelf life (our estimate),45,1072,D-20-1,yes,4
+PID488356,G7050,SOUP ASST CAN,Dry grocery,Dry,Food drive,2026-11-20,2026-11-20,,,472,category shelf life (our estimate),20,334,D-20-2,yes,0
+PID487587,B3001,BREAD ASST,Bakery,Dry,Retail rescue,2026-12-10,2026-12-10,,2026-12-16,5,label,27,708,D-20-2,no,0
+PID488201,G7030,CEREAL ASST,Dry grocery,Dry,Retail rescue,2026-10-02,2026-10-02,,,229,category shelf life (our estimate),25,366,D-20-3,yes,2
+PID488516,G7080,FLOUR AP 5#,Dry grocery,Dry,Purchased,2026-08-29,2026-08-29,,2027-04-21,131,label,28,1043,D-20-3,yes,10
+PID488620,N9010,HYGIENE ASST,Non-food / mixed goods,Dry,Food drive,2026-08-27,2026-08-27,,,,n/a,55,1025,D-20-4,yes,6
+PID488040,G7002,TEFAP RICE 2#,Dry grocery,Dry,TEFAP / USDA,2026-09-17,2026-09-17,,2028-06-10,547,label,43,991,D-20-4,yes,2
+PID488095,G7006,TEFAP BEANS BLK CAN,Dry grocery,Dry,TEFAP / USDA,2026-11-14,2026-11-14,,2028-03-05,450,label,36,875,D-20-4,yes,4
+PID488473,G7061,FOOD DRIVE ASST,Dry grocery,Dry,Food drive,2026-10-26,2026-10-26,,,230,category shelf life (our estimate),23,662,D-20-4,yes,0
+PID488524,G7090,COOKING OIL 48 OZ,Dry grocery,Dry,TEFAP / USDA,2026-08-18,2026-08-18,,2027-11-29,353,label,46,1222,D-21-1,yes,1
+PID488550,V8001,WATER 24PK,Beverages,Dry,Retail rescue,2026-09-11,2026-09-11,,2028-02-11,427,label,41,1126,D-21-1,yes,0
+PID488196,G7030,CEREAL ASST,Dry grocery,Dry,Retail rescue,2026-11-12,2026-11-12,,2027-10-20,313,label,28,394,D-21-2,yes,2
+PID488244,G7040,CANNED VEG ASST,Dry grocery,Dry,Houston Food Bank,2026-11-29,2026-11-29,,2028-06-18,555,label,34,823,D-21-4,yes,0
+PID488629,N9010,HYGIENE ASST,Non-food / mixed goods,Dry,Food drive,2026-08-31,2026-08-31,,,,n/a,46,821,D-22-1,yes,2
+PID487331,P1140,BANANAS,Produce,Dry,Retail rescue,2026-12-09,2026-12-09,,2026-12-16,5,label,15,633,D-22-2,yes,1
+PID487995,G7001,RICE LONG GRAIN 2#,Dry grocery,Dry,Purchased,2026-10-08,2026-10-08,,2027-11-22,346,label,34,754,D-22-2,yes,0
+PID488267,G7041,TEFAP GREEN BEANS CAN,Dry grocery,Dry,TEFAP / USDA,2026-09-02,2026-09-02,,,433,category shelf life (our estimate),58,1213,D-22-2,yes,0
+PID488073,G7005,BEANS PINTO DRY 2#,Dry grocery,Dry,Purchased,2026-11-10,2026-11-10,,2028-06-30,567,label,52,1244,D-22-2,no,0
+PID488169,G7020,PEANUT BUTTER 16 OZ,Dry grocery,Dry,TEFAP / USDA,2026-11-10,2026-11-10,,2028-04-29,505,label,47,593,D-22-3,yes,4
+PID487199,P1104,POTATOES RUSSET 50#,Produce,Dry,Distribution center surplus,2026-12-07,2026-12-07,,,31,category shelf life (our estimate),32,1502,D-22-3,no,0
+PID488163,G7011,PASTA ASST,Dry grocery,Dry,Houston Food Bank,2026-08-31,2026-08-31,,2028-04-09,485,label,51,977,D-22-4,yes,0
+PID488613,N9005,DIAPERS ASST,Non-food / mixed goods,Dry,Food drive,2026-12-10,2026-12-10,,,,n/a,36,800,D-23-3,yes,1
+PID488086,G7006,TEFAP BEANS BLK CAN,Dry grocery,Dry,TEFAP / USDA,2026-09-14,2026-09-14,,,460,category shelf life (our estimate),31,818,D-23-3,yes,6
+PID487637,B3005,PASTRY/SWEETS ASST,Bakery,Dry,Retail rescue,2026-12-10,2026-12-10,,,1,category shelf life (our estimate),38,787,D-23-4,yes,6
+PID488460,G7061,FOOD DRIVE ASST,Dry grocery,Dry,Food drive,2026-08-13,2026-08-13,,,10,category shelf life (our estimate),28,804,D-23-4,yes,0
+PID488141,G7011,PASTA ASST,Dry grocery,Dry,Houston Food Bank,2026-11-10,2026-11-10,,2027-12-07,361,label,58,1168,D-24-1,yes,10
+PID488179,G7020,PEANUT BUTTER 16 OZ,Dry grocery,Dry,TEFAP / USDA,2026-10-19,2026-10-19,,2028-04-07,483,label,27,351,D-24-1,yes,6
+PID487636,B3001,BREAD ASST,Bakery,Dry,Retail rescue,2026-12-11,2026-12-11,,,4,category shelf life (our estimate),51,1174,D-24-1,yes,2
+PID487399,P1185,SWEET POTATOES,Produce,Dry,Houston Food Bank,2026-11-26,2026-11-26,,2027-01-10,30,label,23,894,D-24-3,yes,6
+PID487984,G7001,RICE LONG GRAIN 2#,Dry grocery,Dry,Purchased,2026-10-08,2026-10-08,,2028-09-10,639,label,37,921,D-24-4,yes,2
+PID487640,B3005,PASTRY/SWEETS ASST,Bakery,Dry,Retail rescue,2026-12-10,2026-12-10,,,2,category shelf life (our estimate),25,525,D-24-4,yes,10
+PID488657,U9900,UNSORTED RETAIL PALLET,Unsorted,Dry,Retail rescue,2026-12-10,2026-12-10,,2026-12-16,5,label,1,680,DOCK,yes,1
+PID487597,B3001,BREAD ASST,Bakery,Dry,Retail rescue,2026-12-10,2026-12-10,,,4,category shelf life (our estimate),46,1144,DOCK,no,0
+PID488646,U9900,UNSORTED RETAIL PALLET,Unsorted,Dry,Retail rescue,2026-12-10,2026-12-10,,2026-12-16,5,label,1,628,DOCK,yes,1
+PID488645,U9900,UNSORTED RETAIL PALLET,Unsorted,Dry,Retail rescue,2026-12-11,2026-12-11,,2027-01-10,30,label,1,626,DOCK,yes,0
+PID488662,U9900,UNSORTED RETAIL PALLET,Unsorted,Dry,Retail rescue,2026-12-11,2026-12-11,,2027-01-02,22,label,1,599,DOCK,yes,1
+PID488565,V8001,WATER 24PK,Beverages,Dry,Retail rescue,2026-12-10,2026-12-10,,2028-09-29,658,label,34,953,DOCK,no,0
+PID488643,U9900,UNSORTED RETAIL PALLET,Unsorted,Dry,Retail rescue,2026-12-11,2026-12-11,,2026-12-24,13,label,1,631,DOCK,yes,1
+PID488641,U9900,UNSORTED RETAIL PALLET,Unsorted,Dry,Retail rescue,2026-12-09,2026-12-09,,2026-12-30,19,label,1,613,DOCK,yes,1
+PID488653,U9900,UNSORTED RETAIL PALLET,Unsorted,Dry,Retail rescue,2026-12-09,2026-12-09,,2026-12-20,9,label,1,672,DOCK,yes,0
+PID487750,F5001,PROTEIN ASST FRZ,Meat / protein,Frozen,Retail rescue,2026-08-29,2026-08-29,,,34,category shelf life (our estimate),39,1442,F-01-2,yes,2
+PID487887,F5020,TURKEY WHOLE FRZ,Meat / protein,Frozen,Food drive,2026-11-29,2026-11-29,,,276,category shelf life (our estimate),38,1689,F-01-3,yes,0
+PID487801,F5010,TEFAP CHIX LEG QTR 40#,Meat / protein,Frozen,TEFAP / USDA,2026-08-17,2026-08-17,,,91,category shelf life (our estimate),12,465,F-02-1,yes,0
+PID487802,F5010,TEFAP CHIX LEG QTR 40#,Meat / protein,Frozen,TEFAP / USDA,2026-10-13,2026-10-13,,2027-09-20,283,label,31,1168,F-02-1,yes,1
+PID487771,F5001,PROTEIN ASST FRZ,Meat / protein,Frozen,Retail rescue,2026-10-13,2026-10-13,,2027-03-29,108,label,33,1285,F-02-3,yes,6
+PID487835,F5012,TEFAP GRND BEEF 1# CHUB,Meat / protein,Frozen,TEFAP / USDA,2026-11-23,2026-11-23,,2027-11-14,338,label,38,1559,F-03-3,yes,2
+PID487972,Z6005,FRZ VEG ASST,Frozen prepared,Frozen,Houston Food Bank,2026-11-09,2026-11-09,,2027-04-18,128,label,34,397,F-03-3,yes,0
+PID487870,F5020,TURKEY WHOLE FRZ,Meat / protein,Frozen,Food drive,2026-09-14,2026-09-14,,,267,category shelf life (our estimate),21,964,F-03-4,yes,10
+PID487814,F5010,TEFAP CHIX LEG QTR 40#,Meat / protein,Frozen,TEFAP / USDA,2026-10-11,2026-10-11,,2027-09-03,266,label,14,584,F-03-4,yes,2
+PID487916,F5040,FISH FILLET FRZ,Meat / protein,Frozen,Houston Food Bank,2026-09-21,2026-09-21,,2027-04-18,128,label,45,462,F-04-1,yes,10
+PID487810,F5010,TEFAP CHIX LEG QTR 40#,Meat / protein,Frozen,TEFAP / USDA,2026-08-23,2026-08-23,,2027-03-02,81,label,18,702,F-04-2,yes,4
+PID487791,F5010,TEFAP CHIX LEG QTR 40#,Meat / protein,Frozen,TEFAP / USDA,2026-12-08,2026-12-08,,,181,category shelf life (our estimate),25,960,F-04-3,yes,0
+PID487937,Z6001,FROZEN MEALS ASST,Frozen prepared,Frozen,Retail rescue,2026-09-21,2026-09-21,,2026-12-08,-3,label,54,1386,F-05-2,no,0
+PID487954,Z6001,FROZEN MEALS ASST,Frozen prepared,Frozen,Retail rescue,2026-10-02,2026-10-02,,,14,category shelf life (our estimate),53,1335,F-05-3,yes,1
+PID487822,F5010,TEFAP CHIX LEG QTR 40#,Meat / protein,Frozen,TEFAP / USDA,2026-10-04,2026-10-04,,2027-04-15,125,label,35,1455,F-06-2,yes,4
+PID487942,Z6001,FROZEN MEALS ASST,Frozen prepared,Frozen,Retail rescue,2026-11-25,2026-11-25,,,89,category shelf life (our estimate),54,1415,F-06-4,yes,6
+PID487951,Z6001,FROZEN MEALS ASST,Frozen prepared,Frozen,Retail rescue,2026-11-08,2026-11-08,,2027-03-19,98,label,25,650,F-07-3,yes,0
+PID487785,F5001,PROTEIN ASST FRZ,Meat / protein,Frozen,Retail rescue,2026-09-15,2026-09-15,,2027-04-29,139,label,26,1070,F-08-1,yes,0
+PID487975,Z6005,FRZ VEG ASST,Frozen prepared,Frozen,Houston Food Bank,2026-09-11,2026-09-11,,2027-03-22,101,label,36,451,F-08-1,no,0
+PID487755,F5001,PROTEIN ASST FRZ,Meat / protein,Frozen,Retail rescue,2026-11-07,2026-11-07,,,142,category shelf life (our estimate),16,636,F-08-1,no,0
+PID487882,F5020,TURKEY WHOLE FRZ,Meat / protein,Frozen,Food drive,2026-09-07,2026-09-07,,,203,category shelf life (our estimate),12,567,F-08-4,yes,0
+PID487965,Z6005,FRZ VEG ASST,Frozen prepared,Frozen,Houston Food Bank,2026-11-29,2026-11-29,,,255,category shelf life (our estimate),56,677,F-09-1,no,0
+PID487779,F5001,PROTEIN ASST FRZ,Meat / protein,Frozen,Retail rescue,2026-10-16,2026-10-16,,2027-05-14,154,label,22,816,F-09-4,yes,0
+PID487946,Z6001,FROZEN MEALS ASST,Frozen prepared,Frozen,Retail rescue,2026-10-06,2026-10-06,,2026-12-09,-2,label,42,967,F-10-2,yes,0
+PID487919,F5040,FISH FILLET FRZ,Meat / protein,Frozen,Houston Food Bank,2026-10-15,2026-10-15,,,126,category shelf life (our estimate),52,495,F-10-3,yes,0
+PID487973,Z6005,FRZ VEG ASST,Frozen prepared,Frozen,Houston Food Bank,2026-11-29,2026-11-29,,2027-07-04,205,label,28,314,F-10-4,yes,0
+PID487896,F5030,PORK LOIN FRZ,Meat / protein,Frozen,Purchased,2026-10-02,2026-10-02,,2027-06-24,195,label,33,1236,F-10-4,yes,10
+PID487829,F5010,TEFAP CHIX LEG QTR 40#,Meat / protein,Frozen,TEFAP / USDA,2026-08-22,2026-08-22,,2027-08-01,233,label,27,1034,F-11-1,yes,0
+PID487962,Z6005,FRZ VEG ASST,Frozen prepared,Frozen,Houston Food Bank,2026-09-07,2026-09-07,,2027-06-01,172,label,24,281,F-11-2,yes,0
+PID487793,F5010,TEFAP CHIX LEG QTR 40#,Meat / protein,Frozen,TEFAP / USDA,2026-09-14,2026-09-14,,2027-03-24,103,label,32,1281,F-11-2,yes,0
+PID487903,F5030,PORK LOIN FRZ,Meat / protein,Frozen,Purchased,2026-11-25,2026-11-25,,2027-07-21,222,label,26,1002,F-11-4,yes,4
+PID487854,F5012,TEFAP GRND BEEF 1# CHUB,Meat / protein,Frozen,TEFAP / USDA,2026-11-12,2026-11-12,,2027-10-11,304,label,20,766,F-12-2,yes,1
+PID487848,F5012,TEFAP GRND BEEF 1# CHUB,Meat / protein,Frozen,TEFAP / USDA,2026-11-25,2026-11-25,,2027-05-31,171,label,30,1184,F-12-3,no,0
+PID487927,Z6001,FROZEN MEALS ASST,Frozen prepared,Frozen,Retail rescue,2026-08-22,2026-08-22,,2026-12-06,-5,label,19,488,F-13-2,yes,6
+PID487911,F5030,PORK LOIN FRZ,Meat / protein,Frozen,Purchased,2026-12-05,2026-12-05,,2027-09-04,267,label,28,990,F-16-3,no,0
+PID487777,F5001,PROTEIN ASST FRZ,Meat / protein,Frozen,Retail rescue,2026-08-17,2026-08-17,,,-20,category shelf life (our estimate),38,1549,F-17-2,no,0
+PID487765,F5001,PROTEIN ASST FRZ,Meat / protein,Frozen,Retail rescue,2026-10-05,2026-10-05,,,90,category shelf life (our estimate),39,1519,F-17-2,no,0
+PID487759,F5001,PROTEIN ASST FRZ,Meat / protein,Frozen,Retail rescue,2026-11-16,2026-11-16,,2027-02-11,62,label,31,1157,F-17-3,yes,2
+PID487864,F5020,TURKEY WHOLE FRZ,Meat / protein,Frozen,Food drive,2026-10-18,2026-10-18,,,181,category shelf life (our estimate),38,1826,F-20-2,yes,0
+PID487928,Z6001,FROZEN MEALS ASST,Frozen prepared,Frozen,Retail rescue,2026-10-01,2026-10-01,,2026-12-01,-10,label,50,1241,F-21-3,yes,0
+PID487856,F5012,TEFAP GRND BEEF 1# CHUB,Meat / protein,Frozen,TEFAP / USDA,2026-09-02,2026-09-02,,2027-06-27,198,label,23,923,F-22-3,yes,1
+PID487863,F5012,TEFAP GRND BEEF 1# CHUB,Meat / protein,Frozen,TEFAP / USDA,2026-09-23,2026-09-23,,2027-06-19,190,label,32,1245,F-23-3,yes,4
+PID487866,F5020,TURKEY WHOLE FRZ,Meat / protein,Frozen,Food drive,2026-08-13,2026-08-13,,,224,category shelf life (our estimate),23,1143,F-23-3,no,0
+PID487741,F5001,PROTEIN ASST FRZ,Meat / protein,Frozen,Retail rescue,2026-11-07,2026-11-07,,,67,category shelf life (our estimate),35,1402,F-24-1,yes,10
+PID487879,F5020,TURKEY WHOLE FRZ,Meat / protein,Frozen,Food drive,2026-11-12,2026-11-12,,,317,category shelf life (our estimate),29,1335,F-24-1,yes,6
+PID487844,F5012,TEFAP GRND BEEF 1# CHUB,Meat / protein,Frozen,TEFAP / USDA,2026-11-29,2026-11-29,,2027-11-19,343,label,24,916,F-24-1,no,0
+PID487787,F5001,PROTEIN ASST FRZ,Meat / protein,Frozen,Retail rescue,2026-09-07,2026-09-07,,2027-01-17,37,label,21,867,F-24-2,yes,10
+PID487915,F5040,FISH FILLET FRZ,Meat / protein,Frozen,Houston Food Bank,2026-09-27,2026-09-27,,2027-06-14,185,label,52,490,F-24-3,no,0
+PID487148,M3000,MIXED PRODUCE BOX,Produce,Refrigerated,Retail rescue,2026-12-09,2026-12-06,2026-12-09,,-2,category shelf life (our estimate),40,1167,C-01-1,yes,6
+PID487380,P1160,CABBAGE,Produce,Refrigerated,Distribution center surplus,2026-12-07,2026-12-07,,,22,category shelf life (our estimate),25,1270,C-01-1,yes,0
+PID487180,M3000,MIXED PRODUCE BOX,Produce,Refrigerated,Retail rescue,2026-12-09,2026-12-08,2026-12-09,,6,category shelf life (our estimate),30,930,C-01-3,yes,0
+PID487461,D2001,MILK 1 GAL ASST,Dairy,Refrigerated,Retail rescue,2026-12-11,2026-12-11,,2026-12-25,14,label,15,500,C-01-3,yes,10
+PID487425,D2001,MILK 1 GAL ASST,Dairy,Refrigerated,Retail rescue,2026-12-10,2026-12-10,,,12,category shelf life (our estimate),18,663,C-01-4,yes,0
+PID487102,M5500,PRODUCE MIXED PALLET,Produce,Refrigerated,Retail rescue,2026-12-08,2026-12-08,,2026-12-18,7,label,1,924,C-02-1,yes,1
+PID487730,L4005,SANDWICHES/SALADS RTE,Deli / prepared,Refrigerated,Retail rescue,2026-12-11,2026-12-11,,2026-12-13,2,label,33,504,C-02-1,yes,0
+PID487170,M3000,MIXED PRODUCE BOX,Produce,Refrigerated,Retail rescue,2026-12-09,2026-12-07,2026-12-09,,5,category shelf life (our estimate),26,726,C-02-1,yes,2
+PID487434,D2001,MILK 1 GAL ASST,Dairy,Refrigerated,Retail rescue,2026-12-07,2026-12-07,,2026-12-21,10,label,38,1372,C-02-3,yes,0
+PID487504,D2010,YOGURT ASST,Dairy,Refrigerated,Retail rescue,2026-12-11,2026-12-11,,2026-12-23,12,label,46,1187,C-03-1,yes,10
+PID487130,M3000,MIXED PRODUCE BOX,Produce,Refrigerated,Retail rescue,2026-12-11,2026-12-10,2026-12-11,,8,category shelf life (our estimate),31,860,C-03-2,yes,1
+PID487112,M5500,PRODUCE MIXED PALLET,Produce,Refrigerated,Retail rescue,2026-12-09,2026-12-09,,,5,category shelf life (our estimate),1,847,C-03-3,yes,1
+PID487688,L4001,DELI MEALS ASST,Deli / prepared,Refrigerated,Retail rescue,2026-12-11,2026-12-11,,,2,category shelf life (our estimate),48,1010,C-03-3,yes,1
+PID487456,D2001,MILK 1 GAL ASST,Dairy,Refrigerated,Retail rescue,2026-12-09,2026-12-09,,,10,category shelf life (our estimate),22,794,C-03-4,yes,1
+PID487481,D2002,MILK 1/2 GAL,Dairy,Refrigerated,Houston Food Bank,2026-12-07,2026-12-07,,,1,category shelf life (our estimate),28,1050,C-03-4,yes,0
+PID487348,P1152,SALAD MIX BAGGED,Produce,Refrigerated,Retail rescue,2026-12-11,2026-12-11,,,3,category shelf life (our estimate),56,498,C-03-4,yes,10
+PID487706,L4001,DELI MEALS ASST,Deli / prepared,Refrigerated,Retail rescue,2026-12-10,2026-12-10,,2026-12-11,0,label,38,739,C-04-3,yes,2
+PID487519,D2010,YOGURT ASST,Dairy,Refrigerated,Retail rescue,2026-12-05,2026-12-05,,,5,category shelf life (our estimate),57,1536,C-04-3,yes,1
+PID487571,D2031,TEFAP CHEESE LOAF 2#,Dairy,Refrigerated,TEFAP / USDA,2026-11-05,2026-11-05,,2027-02-01,52,label,40,506,C-04-3,no,0
+PID487564,D2020,EGGS 15 DZ,Dairy,Refrigerated,Purchased,2026-12-03,2026-12-03,,2026-12-20,9,label,42,1035,C-04-3,yes,0
+PID487303,P1131,ORANGES 88CT,Produce,Refrigerated,Produce co-op,2026-12-11,2026-12-11,,,20,category shelf life (our estimate),38,1432,C-04-3,yes,6
+PID487105,M5500,PRODUCE MIXED PALLET,Produce,Refrigerated,Retail rescue,2026-12-08,2026-12-08,,,3,category shelf life (our estimate),1,917,C-04-4,yes,1
+PID487532,D2014,CHEESE SHRED ASST,Dairy,Refrigerated,Retail rescue,2026-12-09,2026-12-09,,,25,category shelf life (our estimate),41,285,C-04-4,yes,0
+PID487301,P1131,ORANGES 88CT,Produce,Refrigerated,Produce co-op,2026-12-05,2026-12-05,,,21,category shelf life (our estimate),14,589,C-05-1,yes,10
+PID487129,M5500,PRODUCE MIXED PALLET,Produce,Refrigerated,Retail rescue,2026-12-09,2026-12-09,,,6,category shelf life (our estimate),1,842,C-05-2,yes,1
+PID487509,D2010,YOGURT ASST,Dairy,Refrigerated,Retail rescue,2026-12-07,2026-12-07,,2026-12-17,6,label,57,1508,C-05-3,yes,0
+PID487511,D2010,YOGURT ASST,Dairy,Refrigerated,Retail rescue,2026-12-11,2026-12-11,,2026-12-30,19,label,40,1066,C-05-3,yes,4
+PID487185,M3000,MIXED PRODUCE BOX,Produce,Refrigerated,Retail rescue,2026-12-08,2026-12-05,2026-12-08,,0,category shelf life (our estimate),29,909,C-06-2,yes,10
+PID487366,P1160,CABBAGE,Produce,Refrigerated,Distribution center surplus,2026-12-07,2026-12-07,,,22,category shelf life (our estimate),30,1424,C-07-3,yes,0
+PID487668,B3010,TORTILLAS ASST,Bakery,Refrigerated,Retail rescue,2026-12-03,2026-12-03,,2026-12-16,5,label,21,358,C-08-1,yes,2
+PID487357,P1152,SALAD MIX BAGGED,Produce,Refrigerated,Retail rescue,2026-12-10,2026-12-10,,2026-12-15,4,label,56,500,C-08-1,yes,0
+PID487441,D2001,MILK 1 GAL ASST,Dairy,Refrigerated,Retail rescue,2026-12-07,2026-12-07,,,8,category shelf life (our estimate),20,698,C-08-2,yes,0
+PID487686,L4001,DELI MEALS ASST,Deli / prepared,Refrigerated,Retail rescue,2026-12-10,2026-12-10,,,2,category shelf life (our estimate),48,934,C-08-3,no,0
+PID487584,D2031,TEFAP CHEESE LOAF 2#,Dairy,Refrigerated,TEFAP / USDA,2026-11-01,2026-11-01,,2027-01-25,45,label,55,680,C-08-3,yes,1
+PID487556,D2020,EGGS 15 DZ,Dairy,Refrigerated,Purchased,2026-12-02,2026-12-02,,2026-12-18,7,label,51,1133,C-08-4,yes,10
+PID487728,L4005,SANDWICHES/SALADS RTE,Deli / prepared,Refrigerated,Retail rescue,2026-12-11,2026-12-11,,2026-12-13,2,label,36,500,C-09-2,yes,2
+PID487719,L4005,SANDWICHES/SALADS RTE,Deli / prepared,Refrigerated,Retail rescue,2026-12-11,2026-12-11,,2026-12-13,2,label,37,549,C-09-3,yes,1
+PID487141,M3000,MIXED PRODUCE BOX,Produce,Refrigerated,Retail rescue,2026-12-08,2026-12-07,2026-12-08,,1,category shelf life (our estimate),32,886,C-09-4,yes,10
+PID487528,D2014,CHEESE SHRED ASST,Dairy,Refrigerated,Retail rescue,2026-12-07,2026-12-07,,,38,category shelf life (our estimate),22,146,C-09-4,no,0
+PID487153,M3000,MIXED PRODUCE BOX,Produce,Refrigerated,Retail rescue,2026-12-11,2026-12-08,2026-12-11,,5,category shelf life (our estimate),30,920,C-10-1,no,0
+PID487297,P1131,ORANGES 88CT,Produce,Refrigerated,Produce co-op,2026-12-05,2026-12-05,,,13,category shelf life (our estimate),14,555,C-11-2,yes,6
+PID487154,M3000,MIXED PRODUCE BOX,Produce,Refrigerated,Retail rescue,2026-12-11,2026-12-09,2026-12-11,,1,category shelf life (our estimate),13,380,C-11-4,yes,4
+PID487585,D2031,TEFAP CHEESE LOAF 2#,Dairy,Refrigerated,TEFAP / USDA,2026-08-15,2026-08-15,,2026-11-30,-11,label,44,525,C-11-4,yes,0
+PID487495,D2010,YOGURT ASST,Dairy,Refrigerated,Retail rescue,2026-12-09,2026-12-09,,2026-12-29,18,label,52,1306,C-12-2,no,0
+PID487472,D2002,MILK 1/2 GAL,Dairy,Refrigerated,Houston Food Bank,2026-12-09,2026-12-09,,2026-12-23,12,label,38,1378,C-12-4,yes,2
+PID487697,L4001,DELI MEALS ASST,Deli / prepared,Refrigerated,Retail rescue,2026-12-10,2026-12-10,,,3,category shelf life (our estimate),25,500,C-13-3,yes,1
+PID487463,D2002,MILK 1/2 GAL,Dairy,Refrigerated,Houston Food Bank,2026-12-09,2026-12-09,,2026-12-18,7,label,27,996,C-13-3,yes,0
+PID487274,P1120,APPLES ASST,Produce,Refrigerated,Produce co-op,2026-12-11,2026-12-11,,,18,category shelf life (our estimate),32,1294,C-13-4,yes,0
+PID487666,B3010,TORTILLAS ASST,Bakery,Refrigerated,Retail rescue,2026-12-03,2026-12-03,,,11,category shelf life (our estimate),18,305,C-14-1,yes,6
+PID487475,D2002,MILK 1/2 GAL,Dairy,Refrigerated,Houston Food Bank,2026-12-11,2026-12-11,,2026-12-18,7,label,32,1214,C-14-2,yes,4
+PID487135,M3000,MIXED PRODUCE BOX,Produce,Refrigerated,Retail rescue,2026-12-11,2026-12-09,2026-12-11,,4,category shelf life (our estimate),38,1077,C-14-2,yes,0
+PID487122,M5500,PRODUCE MIXED PALLET,Produce,Refrigerated,Retail rescue,2026-12-11,2026-12-11,,2026-12-17,6,label,1,918,C-14-2,yes,0
+PID487417,D2001,MILK 1 GAL ASST,Dairy,Refrigerated,Retail rescue,2026-12-11,2026-12-11,,,6,category shelf life (our estimate),26,912,C-14-3,yes,0
+PID487375,P1160,CABBAGE,Produce,Refrigerated,Distribution center surplus,2026-11-10,2026-11-10,,,-3,category shelf life (our estimate),33,1737,C-14-4,yes,6
+PID487162,M3000,MIXED PRODUCE BOX,Produce,Refrigerated,Retail rescue,2026-12-09,2026-12-06,2026-12-09,,1,category shelf life (our estimate),24,696,C-14-4,yes,0
+PID487689,L4001,DELI MEALS ASST,Deli / prepared,Refrigerated,Retail rescue,2026-12-11,2026-12-11,,2026-12-15,4,label,54,1025,C-15-3,yes,10
+PID487545,D2014,CHEESE SHRED ASST,Dairy,Refrigerated,Retail rescue,2026-12-02,2026-12-02,,,35,category shelf life (our estimate),40,268,C-15-4,yes,2
+PID487381,P1160,CABBAGE,Produce,Refrigerated,Distribution center surplus,2026-12-09,2026-12-09,,,27,category shelf life (our estimate),25,1298,C-16-1,yes,10
+PID487283,P1120,APPLES ASST,Produce,Refrigerated,Produce co-op,2026-12-01,2026-12-01,,,6,category shelf life (our estimate),21,836,C-16-2,yes,0
+PID487577,D2031,TEFAP CHEESE LOAF 2#,Dairy,Refrigerated,TEFAP / USDA,2026-10-09,2026-10-09,,2026-12-19,8,label,53,647,C-16-3,yes,6
+PID487332,P1152,SALAD MIX BAGGED,Produce,Refrigerated,Retail rescue,2026-12-10,2026-12-10,,,5,category shelf life (our estimate),54,450,C-16-3,yes,0
+PID487273,P1120,APPLES ASST,Produce,Refrigerated,Produce co-op,2026-12-05,2026-12-05,,,13,category shelf life (our estimate),34,1331,C-16-4,yes,0
+PID487446,D2001,MILK 1 GAL ASST,Dairy,Refrigerated,Retail rescue,2026-12-07,2026-12-07,,,4,category shelf life (our estimate),33,1074,C-17-1,yes,4
+PID487176,M3000,MIXED PRODUCE BOX,Produce,Refrigerated,Retail rescue,2026-12-08,2026-12-06,2026-12-08,,1,category shelf life (our estimate),15,463,C-17-1,no,0
+PID487491,D2010,YOGURT ASST,Dairy,Refrigerated,Retail rescue,2026-12-06,2026-12-06,,,3,category shelf life (our estimate),51,1235,C-17-3,yes,10
+PID487386,P1171,BERRIES ASST CLAMSHELL,Produce,Refrigerated,Retail rescue,2026-12-10,2026-12-10,,2026-12-13,2,label,38,369,C-17-3,yes,1
+PID487175,M3000,MIXED PRODUCE BOX,Produce,Refrigerated,Retail rescue,2026-12-11,2026-12-08,2026-12-11,,2,category shelf life (our estimate),23,719,C-17-4,yes,4
+PID487677,B3010,TORTILLAS ASST,Bakery,Refrigerated,Retail rescue,2026-12-03,2026-12-03,,,17,category shelf life (our estimate),32,606,C-17-4,yes,4
+PID487268,P1120,APPLES ASST,Produce,Refrigerated,Produce co-op,2026-12-01,2026-12-01,,,19,category shelf life (our estimate),24,990,C-17-4,yes,0
+PID487292,P1131,ORANGES 88CT,Produce,Refrigerated,Produce co-op,2026-12-02,2026-12-02,,,7,category shelf life (our estimate),14,577,C-17-4,yes,10
+PID487445,D2001,MILK 1 GAL ASST,Dairy,Refrigerated,Retail rescue,2026-12-08,2026-12-08,,,6,category shelf life (our estimate),21,723,C-17-4,yes,0
+PID487164,M3000,MIXED PRODUCE BOX,Produce,Refrigerated,Retail rescue,2026-12-08,2026-12-06,2026-12-08,,-2,category shelf life (our estimate),40,1132,C-18-3,yes,2
+PID487392,P1171,BERRIES ASST CLAMSHELL,Produce,Refrigerated,Retail rescue,2026-12-11,2026-12-11,,2026-12-15,4,label,53,509,C-18-3,yes,0
+PID487395,P1171,BERRIES ASST CLAMSHELL,Produce,Refrigerated,Retail rescue,2026-12-10,2026-12-10,,,1,category shelf life (our estimate),59,609,C-18-3,yes,6
+PID487488,D2002,MILK 1/2 GAL,Dairy,Refrigerated,Houston Food Bank,2026-12-07,2026-12-07,,2026-12-20,9,label,37,1462,C-19-1,yes,4
+PID487394,P1171,BERRIES ASST CLAMSHELL,Produce,Refrigerated,Retail rescue,2026-12-11,2026-12-11,,,2,category shelf life (our estimate),45,458,C-20-1,yes,2
+PID487536,D2014,CHEESE SHRED ASST,Dairy,Refrigerated,Retail rescue,2026-12-04,2026-12-04,,,33,category shelf life (our estimate),34,235,C-20-2,no,0
+PID487549,D2020,EGGS 15 DZ,Dairy,Refrigerated,Purchased,2026-12-10,2026-12-10,,2027-01-02,22,label,48,1161,C-20-2,no,0
+PID487150,M3000,MIXED PRODUCE BOX,Produce,Refrigerated,Retail rescue,2026-12-11,2026-12-10,2026-12-11,,4,category shelf life (our estimate),12,358,C-21-1,yes,4
+PID487714,L4001,DELI MEALS ASST,Deli / prepared,Refrigerated,Retail rescue,2026-12-10,2026-12-10,,2026-12-13,2,label,42,793,C-21-4,yes,2
+PID487271,P1120,APPLES ASST,Produce,Refrigerated,Produce co-op,2026-12-09,2026-12-09,,,12,category shelf life (our estimate),31,1148,C-22-1,yes,6
+PID487114,M5500,PRODUCE MIXED PALLET,Produce,Refrigerated,Retail rescue,2026-12-08,2026-12-08,,,6,category shelf life (our estimate),1,931,C-22-4,yes,1
+PID487341,P1152,SALAD MIX BAGGED,Produce,Refrigerated,Retail rescue,2026-12-10,2026-12-10,,,3,category shelf life (our estimate),50,435,C-23-3,no,0
+PID487675,B3010,TORTILLAS ASST,Bakery,Refrigerated,Retail rescue,2026-12-02,2026-12-02,,2026-12-26,15,label,37,651,C-23-3,yes,0
+PID487359,P1152,SALAD MIX BAGGED,Produce,Refrigerated,Retail rescue,2026-12-11,2026-12-11,,,6,category shelf life (our estimate),57,474,C-23-4,yes,0
+PID487447,D2001,MILK 1 GAL ASST,Dairy,Refrigerated,Retail rescue,2026-12-07,2026-12-07,,,5,category shelf life (our estimate),26,934,C-24-2,yes,0
+PID487733,L4005,SANDWICHES/SALADS RTE,Deli / prepared,Refrigerated,Retail rescue,2026-12-10,2026-12-10,,2026-12-13,2,label,48,691,DOCK,no,0
