@@ -24,8 +24,8 @@ Thank you,
 [Staff name], Retail Sourcing, Montgomery County Food Bank
 
 ---- STAFF ONLY, delete before sending ----
-Why this partner: Distributes tomorrow (Sat) 10:00 AM (Pantry day, 98 households), dry space for 3 pallet(s), collects at store S-23 today, same-day: yes, same ZIP as the store, already offered 1 pallet(s) today.
-Score: 65 (distribution tomorrow (Sat) +20; same-day 'yes' +20; size 13 lbs/household +15; room for 2+ pallets +5; same ZIP as store +20; already offered 1 today -15)
+Why this partner: Distributes tomorrow (Sat) 10:00 AM (Pantry day, 98 households), dry space for 3 pallet(s), collects at store S-23 today, same-day: yes, same ZIP as the store, already offered 2 pallet(s) today.
+Score: 50 (distribution tomorrow (Sat) +20; same-day 'yes' +20; size 21 lbs/household +15; room for 2+ pallets +5; same ZIP as store +20; already offered 2 today -30)
 Pounds are an estimate from the same weekday last week (2026-12-04).
 Currently collected by: MCFB retail route. If the partner says YES, tell the store who is coming.
 Only take this stop off today's MCFB retail truck sheet once the partner has confirmed a pickup time.

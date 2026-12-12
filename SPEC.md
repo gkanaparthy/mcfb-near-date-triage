@@ -60,6 +60,15 @@
    - Warehouse pallets are matched first (that food is already on hand), and store loads share the same fairness and space counters.
    - If nobody fits: "keep on the MCFB retail truck route". If a partner already collects there but can't flip it, the row is flagged "check: should this come to the warehouse?"
 
+9. **In-field partner pickups** (`field/field_pickups.csv`, one row per category of a load a partner already picked up and logged by staff from its text, call or photo).
+   - The food sits at the collecting partner's site. Other partners must be in the same town, unless they are first-call partners. Their distribution must start at least 60 minutes after the report.
+   - Hand out by: deli today, meat +1 day, bakery and produce +2, dairy +3, dry and frozen +7 (our assumption).
+   - Lines over 900 lbs are split into near-equal shares. The collecting partner's kept share is recorded, never offered.
+   - Non-food → "Needs a person" (non-food list). No taker → MCFB refrigerated truck if cold, 500+ lbs or a big load (over 4,000 lbs left), else rule 6.
+   - Matched after warehouse pallets and before store-direct estimates, sharing the same counters.
+   - Reconciliation: first-call + matched + no-match + needs a person + kept lines = lines, and kept + placed + moved lbs = reported lbs.
+10. **First-call partners** (`field/first_call.csv`: partner, categories, max lbs a day). Applies to every way in. If every category fits and today's lbs stay under the cap: +40 and the reason says "First-call partner (standing yes ...)". Their drafts are heads-ups ("reply STOP if you can't"), not questions.
+
 ## Outputs (`out/`)
 - `triage.csv`: one row per urgent pallet. Columns: group, pallet ID, item, lbs to place, days left, date flag, top-3 partner IDs + reasons, and blank `approved_partner` / `response` columns staff fill in.
 - `offers/<pallet>_<partner>.txt`: a draft per #1 match. It ends with *"Reply YES PID… or NO PID… by 11:00 AM."* If the reply is NO or there's no answer, staff offer it to #2. Nothing is sent by the tool.
@@ -69,6 +78,7 @@
 - `store_direct.csv`: one row per store, with expected lbs and mix, what storage is needed, top 3 nearby partners with reasons, and blank approval columns.
 - `store_offers/<store>_<partner>.txt`: a draft per store's #1 partner. It names the store ID, town and ZIP, expected lbs and mix, and the vehicle needed. It ends with *"Reply YES S-07 or NO S-07"* and asks the partner to report the pounds collected (for poundage credit). Staff fill in the address, pickup time and contact (not in the data). The staff-only footer says whether to drop the MCFB retail-truck stop or tell the current collector.
 - `store_direct_today.html`: one printable page for the Coordinator and dispatch, with proposed store → partner pairs, backups, truck stops to drop (only once the partner confirms a pickup time), and boxes for partner YES, pickup time, store told, picked up, and lbs reported. No-show rule: if no pickup time is confirmed by 12:00 noon, or a confirmed time passes without pickup, call the partner; if there's no answer, send the MCFB truck.
+- `field_pickups.csv` (one row per in-field share, top 3, next move, approval columns), `daily_loads_report.csv` (one row per store and category for staff to enter into Primarius; non-food kept out of food pounds), `offers/FIELD_*.txt` (in-field offers with a 30-minute reply window, plus one draft to the collecting partner).
 - `no_match.csv`, `inspect.csv`, and `demo.html`: input rows on the left, decisions on the right, plus the reconciliation counts.
 
 ## What a person still decides

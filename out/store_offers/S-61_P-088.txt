@@ -1,9 +1,9 @@
-Subject: Fresh food to collect from store S-61 today for your school pantry day
+Subject: Fresh food to collect from store S-61 today for your meal service
 
-Hello P-062 team,
+Hello P-088 team,
 
 Store S-61 (Bakery-cafe, Conroe 77304) usually donates about 59 lbs of fresh food on Fridays: bakery ~59 lbs.
-It would go straight from the store to your school pantry day today at 5:30 PM, without coming through our warehouse.
+It would go straight from the store to your meal service tomorrow (Sat) at 9:00 AM, without coming through our warehouse.
 
 Pickup details:
    Address:      [staff: store address]
@@ -24,8 +24,8 @@ Thank you,
 [Staff name], Retail Sourcing, Montgomery County Food Bank
 
 ---- STAFF ONLY, delete before sending ----
-Why this partner: Distributes today 5:30 PM (School pantry day, 74 households), dry space for 2 pallet(s), collects at store S-61 today, same-day: unknown, same town (Conroe), already offered 1 pallet(s) today.
-Score: 45 (distribution today +30; same-day 'unknown' +0; size 8 lbs/household +15; room for 2+ pallets +5; same town as store +10; already offered 1 today -15)
+Why this partner: Distributes tomorrow (Sat) 9:00 AM (Meal service, 27 households), dry space for 2 pallet(s), collects at store S-61 today, same-day: unknown, same town (Conroe), already offered 1 pallet(s) today.
+Score: 35 (distribution tomorrow (Sat) +20; same-day 'unknown' +0; size 34 lbs/household +15; room for 2+ pallets +5; same town as store +10; already offered 1 today -15)
 Pounds are an estimate from the same weekday last week (2026-12-04).
 Currently collected by: MCFB retail route. If the partner says YES, tell the store who is coming.
 Only take this stop off today's MCFB retail truck sheet once the partner has confirmed a pickup time.

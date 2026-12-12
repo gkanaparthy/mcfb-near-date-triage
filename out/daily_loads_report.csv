@@ -1,0 +1,11 @@
+pickup_date,load_id,store_id,store_type,collected_by,how_reported,category,reported_lbs,weight_basis,counts_as_food_lbs,kept_by_collector,proposed_destination,status,picked_up_100pct,entered_in_primarius,staff_initials
+2026-12-11,L-1211-027-01,S-68,Bakery-cafe,P-027,text,Bakery,160,estimated,yes,60,60 kept by P-027; 100 to Mobile market,No match,yes,,
+2026-12-11,L-1211-026-01,S-57,Warehouse club,P-026,text + photo,Non-food,,not weighed,no,0,Non-food list,Needs a person,yes,,
+2026-12-11,L-1211-026-01,S-57,Warehouse club,P-026,text + photo,Bakery,900,estimated,yes,450,450 kept by P-026; 450 to P-049 (proposed),Matched,yes,,
+2026-12-11,L-1211-026-01,S-57,Warehouse club,P-026,text + photo,Produce,900,estimated,yes,0,900 to P-049 (proposed),Assigned (first call),yes,,
+2026-12-11,L-1211-026-01,S-57,Warehouse club,P-026,text + photo,Dairy,900,estimated,yes,0,900 to P-016 (proposed),Matched,yes,,
+2026-12-11,L-1211-031-01,S-15,Large grocery,P-031,phone call,Deli / prepared,900,estimated,yes,0,900 to MCFB truck,No match,yes,,
+2026-12-11,L-1211-031-01,S-15,Large grocery,P-031,phone call,Meat / protein,1000,estimated,yes,0,500 to P-004 (proposed); 500 to P-006 (proposed),Matched,yes,,
+2026-12-11,L-1211-031-01,S-15,Large grocery,P-031,phone call,Produce,4400,estimated,yes,900,900 kept by P-031; 875 to P-023 (proposed); 875 to P-007 (proposed); 875 to P-023 (proposed); 875 to P-023 (proposed),Matched,yes,,
+2026-12-11,L-1211-031-01,S-15,Large grocery,P-031,phone call,Bakery,2000,estimated,yes,300,300 kept by P-031; 850 to P-009 (proposed); 850 to P-088 (proposed),Matched,yes,,
+2026-12-11,L-1211-031-01,S-15,Large grocery,P-031,phone call,Dairy,2700,estimated,yes,0,900 to P-001 (proposed); 900 to P-034 (proposed); 900 to P-034 (proposed),Matched,yes,,

@@ -1,0 +1,21 @@
+Subject: Food offer for today: Bakery, about 450 lbs (L-1211-026-01#1)
+
+Hello P-049 team,
+
+Partner P-026 picked up food at a store today and has more than it can use: bakery, about 450 lbs (dry). It should be handed out by Sun Dec 13.
+We thought of you for your pantry day today at 4:00 PM.
+Pick it up from P-026 in Conroe (after 3:10 PM today). We'll confirm the time with both of you.
+Some boxes weren't checked all the way down, so please look it over before handing it out.
+
+Can you take it? Just reply:
+   YES L-1211-026-01#1   to take it
+   NO L-1211-026-01#1    if you can't
+Please reply by 2:40 PM so we can offer it to another partner if needed.
+
+Thank you,
+[Staff name], Retail Sourcing, Montgomery County Food Bank
+
+---- STAFF ONLY, delete before sending ----
+Why this partner: Distributes today 4:00 PM (Pantry day, 29 households), dry space for 3 pallet(s), collects from P-026 (Conroe) today, same town as the load (Conroe), same-day: yes, distributes 5x this week.
+Score: 95 (distribution today +30; same-day 'yes' +20; size 16 lbs/household +15; room for 2+ pallets +5; distributes 5x this week +15; same town as the load (Conroe) +10)
+If NO (or STOP) or no reply, offer to choice #2 on field_pickups.csv.
