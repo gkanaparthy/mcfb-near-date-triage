@@ -4,7 +4,7 @@
 **Problem:** Near-date food (Problem 1)
 **Built at:** Houston Claude Code Impact Lab, December 12, 2026
 
-▶ **[Watch the 90-second demo video](https://cdn.jsdelivr.net/gh/gkanaparthy/mcfb-near-date-triage@main/docs/demo-video.mp4)**
+▶ **[Watch the demo video (1:34)](https://cdn.jsdelivr.net/gh/gkanaparthy/mcfb-near-date-triage@91b74718f453d9ff15dc8d4b687ad8e6d7df0bbb/docs/demo-video.mp4)**
 
 ![What we're building](docs/what-we-build.png)
 
